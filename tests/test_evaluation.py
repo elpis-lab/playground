@@ -1,0 +1,96 @@
+"""Checks for benchmark scoring, episode boundaries, and agent loading."""
+
+import unittest
+from unittest.mock import patch
+
+import gymnasium as gym
+import numpy as np
+
+from agents.random_agent.main import Agent
+from evaluation_cluttered_retrieval import (
+    ENV_ID, EpisodeResult, evaluate, load_agent, main, summarize,
+)
+
+
+class SmallEnv(gym.Env):
+    """Seed 0 succeeds after two actions; other seeds require truncation."""
+
+    def __init__(self):
+        self.observation_space = gym.spaces.Box(-10, 10, shape=(1,))
+        self.action_space = gym.spaces.Box(-1, 1, shape=(1,))
+        self.seeds = []
+        self.closed = False
+
+    def reset(self, *, seed=None, options=None):
+        super().reset(seed=seed)
+        self.seeds.append(seed)
+        self.steps = 0
+        return np.array([seed], dtype=np.float32), {}
+
+    def step(self, action):
+        self.steps += 1
+        success = self.seeds[-1] == 0 and self.steps == 2
+        return np.zeros(1, dtype=np.float32), 2.0, success, False, {}
+
+    def close(self):
+        self.closed = True
+
+
+class EvaluationTests(unittest.TestCase):
+    def test_returns_seeds_success_and_timeout(self):
+        env = SmallEnv()
+        factory = unittest.mock.Mock(side_effect=Agent)
+        with patch("kinder.register_all_environments"), patch(
+            "kinder.make", return_value=gym.wrappers.TimeLimit(env, max_episode_steps=3)
+        ) as make:
+            results = evaluate(factory, episodes=2, max_steps=3, progress=False)
+        make.assert_called_once_with(ENV_ID, max_episode_steps=3)
+        self.assertEqual(env.seeds, [0, 1])
+        self.assertEqual(factory.call_count, 2)
+        self.assertEqual([r.reward for r in results], [4.0, 6.0])
+        self.assertEqual([r.steps for r in results], [2, 3])
+        self.assertEqual([r.terminated for r in results], [True, False])
+        self.assertEqual([r.truncated for r in results], [False, True])
+        self.assertEqual(summarize(results)["average_reward"], 5.0)
+        self.assertEqual(summarize(results)["success_rate"], 0.5)
+        self.assertTrue(env.closed)
+
+    def test_closes_environment_when_agent_fails(self):
+        env = SmallEnv()
+        with patch("kinder.register_all_environments"), patch("kinder.make", return_value=env):
+            with self.assertRaisesRegex(RuntimeError, "agent failed"):
+                evaluate(unittest.mock.Mock(side_effect=RuntimeError("agent failed")))
+        self.assertTrue(env.closed)
+
+    def test_random_agent_is_reproducible(self):
+        agents = [
+            Agent(
+                observation_space=None,
+                action_space=gym.spaces.Box(-1, 1, shape=(5,)),
+                seed=42,
+            )
+            for _ in range(2)
+        ]
+        for _ in range(10):
+            np.testing.assert_array_equal(agents[0].act(None, {}), agents[1].act(None, {}))
+
+    def test_agent_discovery_and_invalid_settings(self):
+        self.assertIs(load_agent("random"), Agent)
+        for name in ("../random", "missing"):
+            with self.assertRaises(ValueError):
+                load_agent(name)
+        for settings in ({"episodes": 0}, {"max_steps": 0}, {"workers": 0}, {"seed": -1}):
+            with self.assertRaises(ValueError):
+                evaluate(Agent, **settings)
+
+    def test_command_defaults_to_ten_scenes(self):
+        result = EpisodeResult(seed=0, reward=-1000.0, steps=1000, terminated=False, truncated=True)
+        with patch("sys.argv", ["evaluation_cluttered_retrieval", "--agent", "random"]), patch(
+            "evaluation_cluttered_retrieval.evaluate", return_value=[result]
+        ) as run, patch("builtins.print"):
+            main()
+        run.assert_called_once_with(Agent, episodes=10, max_steps=1000, seed=0, workers=1)
+
+
+if __name__ == "__main__":
+    unittest.main()

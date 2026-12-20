@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kinder-local-benchmark"
+version = "0.1.0"
+description = "Evaluate agents on KinDER ClutteredRetrieval2D"
+requires-python = ">=3.10,<3.13"
+dependencies = ["kindergarden"]
+
+[project.scripts]
+evaluation_cluttered_retrieval = "evaluation_cluttered_retrieval:main"
+
+[tool.setuptools]
+py-modules = ["evaluation_cluttered_retrieval"]
+
+[tool.setuptools.packages.find]
+include = ["agents", "agents.*"]

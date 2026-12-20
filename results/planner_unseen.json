@@ -1,0 +1,86 @@
+{
+  "environment": "kinder/ClutteredRetrieval2D-o10-v0",
+  "agent": "planner",
+  "first_seed": 10,
+  "max_steps": 1000,
+  "workers": 4,
+  "summary": {
+    "episodes": 10,
+    "average_reward": -58.2,
+    "reward_std": 21.63238313270177,
+    "success_rate": 1.0,
+    "average_steps": 58.2
+  },
+  "episodes": [
+    {
+      "seed": 10,
+      "reward": -64.0,
+      "steps": 64,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 11,
+      "reward": -74.0,
+      "steps": 74,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 12,
+      "reward": -80.0,
+      "steps": 80,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 13,
+      "reward": -96.0,
+      "steps": 96,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 14,
+      "reward": -34.0,
+      "steps": 34,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 15,
+      "reward": -65.0,
+      "steps": 65,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 16,
+      "reward": -22.0,
+      "steps": 22,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 17,
+      "reward": -35.0,
+      "steps": 35,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 18,
+      "reward": -57.0,
+      "steps": 57,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 19,
+      "reward": -55.0,
+      "steps": 55,
+      "terminated": true,
+      "truncated": false
+    }
+  ]
+}
