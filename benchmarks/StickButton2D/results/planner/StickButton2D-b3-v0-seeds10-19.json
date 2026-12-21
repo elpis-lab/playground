@@ -1,0 +1,99 @@
+{
+  "environment": "kinder/StickButton2D-b3-v0",
+  "kindergarden": "0.2.5",
+  "agent": "planner",
+  "first_seed": 10,
+  "seeds": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "max_steps": 200,
+  "workers": 2,
+  "summary": {
+    "episodes": 10,
+    "average_reward": -72.7,
+    "reward_std": 28.979475495598603,
+    "success_rate": 1.0,
+    "average_steps": 73.7
+  },
+  "episodes": [
+    {
+      "seed": 10,
+      "reward": -74.0,
+      "steps": 75,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 11,
+      "reward": -98.0,
+      "steps": 99,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 12,
+      "reward": -104.0,
+      "steps": 105,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 13,
+      "reward": -74.0,
+      "steps": 75,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 14,
+      "reward": -31.0,
+      "steps": 32,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 15,
+      "reward": -82.0,
+      "steps": 83,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 16,
+      "reward": -52.0,
+      "steps": 53,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 17,
+      "reward": -33.0,
+      "steps": 34,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 18,
+      "reward": -55.0,
+      "steps": 56,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 19,
+      "reward": -124.0,
+      "steps": 125,
+      "terminated": true,
+      "truncated": false
+    }
+  ]
+}

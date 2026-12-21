@@ -11,6 +11,10 @@ planner, demo, geometry tests, and historical measurements.
 planner that solved all 20 tested seven-block scenes with a 1,000-action limit.
 [PushPullHook2D](benchmarks/PushPullHook2D/) includes a planner that grasps
 the hook and pushes or pulls the movable button onto its target.
+Observation-based planners are also available for
+[Motion2D](benchmarks/Motion2D/README.md),
+[Obstruction2D](benchmarks/Obstruction2D/README.md), and
+[StickButton2D](benchmarks/StickButton2D/README.md).
 
 ## Setup
 
@@ -67,10 +71,10 @@ Any benchmark-local agent can be selected with `--agent`.
 ```bash
 source .venv/bin/activate
 kinder-bench --env kinder/ClutteredStorage2D-b7-v0 --agent random --render --max-steps 100
-kinder-bench --env kinder/Motion2D-p3-v0 --agent random --render --max-steps 100
-kinder-bench --env kinder/Obstruction2D-o2-v0 --agent random --render --max-steps 100
+kinder-bench --env kinder/Motion2D-p3-v0 --agent planner --render --max-steps 200
+kinder-bench --env kinder/Obstruction2D-o2-v0 --agent planner --render --max-steps 200
 kinder-bench --env kinder/PushPullHook2D-v0 --agent planner --render --max-steps 100
-kinder-bench --env kinder/StickButton2D-b3-v0 --agent random --render --max-steps 100
+kinder-bench --env kinder/StickButton2D-b3-v0 --agent planner --render --max-steps 200
 ```
 
 Space pauses/resumes, N advances one action and pauses, and Esc or closing the

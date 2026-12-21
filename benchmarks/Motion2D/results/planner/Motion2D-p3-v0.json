@@ -1,0 +1,99 @@
+{
+  "environment": "kinder/Motion2D-p3-v0",
+  "kindergarden": "0.2.5",
+  "agent": "planner",
+  "first_seed": 0,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "max_steps": 200,
+  "workers": 2,
+  "summary": {
+    "episodes": 10,
+    "average_reward": -80.8,
+    "reward_std": 16.83923988783342,
+    "success_rate": 1.0,
+    "average_steps": 80.8
+  },
+  "episodes": [
+    {
+      "seed": 0,
+      "reward": -69.0,
+      "steps": 69,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 1,
+      "reward": -66.0,
+      "steps": 66,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 2,
+      "reward": -53.0,
+      "steps": 53,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 3,
+      "reward": -68.0,
+      "steps": 68,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 4,
+      "reward": -76.0,
+      "steps": 76,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 5,
+      "reward": -84.0,
+      "steps": 84,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 6,
+      "reward": -101.0,
+      "steps": 101,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 7,
+      "reward": -107.0,
+      "steps": 107,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 8,
+      "reward": -83.0,
+      "steps": 83,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 9,
+      "reward": -101.0,
+      "steps": 101,
+      "terminated": true,
+      "truncated": false
+    }
+  ]
+}
