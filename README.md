@@ -59,6 +59,30 @@ and `seed`. The evaluator checks each action against the environment's action
 space. Larger agents can use a `<name>_agent/` package exporting `Agent` from
 `__init__.py`, as in [the planner](benchmarks/ClutteredRetrieval2D/planner_agent/).
 
+## Kinematic3D planners
+
+Each of these benchmarks has its own `planner` agent. Use the full environment
+ID to select the variant the planner was designed for. To run all five on
+the same ten scenes per variant as the random baselines, use
+
+```bash
+for variant in BaseMotion3D-v0 KinematicShelf3D-o3-v0 Obstruction3D-o2-v0 Packing3D-p2-v0 PrplLab3D-o2-v0
+do
+    kinder-bench --env "kinder/$variant" --agent planner --max-steps 100
+done
+```
+
+See the benchmark folders for the algorithms, test commands, and limits of
+each planner.
+
+| Benchmark | Task | Results by seed |
+| --- | --- | --- |
+| [BaseMotion3D](benchmarks/BaseMotion3D/) | Navigate the mobile base to the target disk. | [Planner](benchmarks/BaseMotion3D/results/planner/BaseMotion3D-v0.json) · [Random](benchmarks/BaseMotion3D/results/random/BaseMotion3D-v0.json) |
+| [KinematicShelf3D](benchmarks/KinematicShelf3D/) | Place three books on the shelf. | [Planner](benchmarks/KinematicShelf3D/results/planner/KinematicShelf3D-o3-v0.json) · [Random](benchmarks/KinematicShelf3D/results/random/KinematicShelf3D-o3-v0.json) |
+| [Obstruction3D](benchmarks/Obstruction3D/) | Clear the target area and place the block inside it. | [Planner](benchmarks/Obstruction3D/results/planner/Obstruction3D-o2-v0.json) · [Random](benchmarks/Obstruction3D/results/random/Obstruction3D-o2-v0.json) |
+| [Packing3D](benchmarks/Packing3D/) | Fit both parts into the rack. | [Planner](benchmarks/Packing3D/results/planner/Packing3D-p2-v0.json) · [Random](benchmarks/Packing3D/results/random/Packing3D-p2-v0.json) |
+| [PrplLab3D](benchmarks/PrplLab3D/) | Move two cubes from the floor to the countertop. | [Planner](benchmarks/PrplLab3D/results/planner/PrplLab3D-o2-v0.json) · [Random](benchmarks/PrplLab3D/results/random/PrplLab3D-o2-v0.json) |
+
 ## Visualize agents
 
 Use `--render` (or `--visualize`) from a desktop terminal to open a live viewer.
@@ -71,6 +95,7 @@ kinder-bench --env kinder/Motion2D-p3-v0 --agent random --render --max-steps 100
 kinder-bench --env kinder/Obstruction2D-o2-v0 --agent random --render --max-steps 100
 kinder-bench --env kinder/PushPullHook2D-v0 --agent planner --render --max-steps 100
 kinder-bench --env kinder/StickButton2D-b3-v0 --agent random --render --max-steps 100
+kinder-bench --env kinder/KinematicShelf3D-o3-v0 --agent planner --render --seeds 1 --fps 10
 ```
 
 Space pauses/resumes, N advances one action and pauses, and Esc or closing the
