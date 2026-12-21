@@ -1,0 +1,5 @@
+pybullet build time: Mar 13 2026 19:11:15
+Recording SweepSimple3D-o5-sweep_the_blocks_to_the_left_side_of_the_kitchen_island-v0: step 250
+Recording SweepSimple3D-o5-sweep_the_blocks_to_the_left_side_of_the_kitchen_island-v0: step 500
+Video saved to vidoes/SweepSimple3D-o5-sweep_the_blocks_to_the_left_side_of_the_kitchen_island-v0_planner_seed-0.mp4
+{"environment": "kinder/SweepSimple3D-o5-sweep_the_blocks_to_the_left_side_of_the_kitchen_island-v0", "seed": 0, "outcome": "success", "steps": 507, "matches_expected": true}

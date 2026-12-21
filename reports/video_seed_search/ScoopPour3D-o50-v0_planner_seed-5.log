@@ -1,0 +1,15 @@
+pybullet build time: Mar 13 2026 19:11:15
+Environment: kinder/ScoopPour3D-o50-v0
+Agent: planner
+pybullet build time: Mar 13 2026 19:11:15
+/home/constantinos/.config/matplotlib is not a writable directory
+Matplotlib created a temporary cache directory at /tmp/matplotlib-m_5x9oip because there was an issue with the default path (/home/constantinos/.config/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+Problem: A 3D task where the robot must transfer a pile of objects from one bin to another.
+Variant: Transfer 50 cubes from a source bin to a target bin on the kitchen island.
+[  1/1] seed=5 reward=-3091.0 steps=3091 scene timeout
+Average reward (total per episode): -3091.00
+Reward standard deviation: 0.00
+Success rate: 0.0%
+Average steps: 3091.0
+Scene timeouts: 1
+Results saved to /home/constantinos/code/playground/reports/video_seed_search/ScoopPour3D-o50-v0_planner_seed-5.json

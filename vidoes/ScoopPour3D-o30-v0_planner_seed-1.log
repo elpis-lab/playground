@@ -1,0 +1,25 @@
+pybullet build time: Mar 13 2026 19:11:15
+Recording ScoopPour3D-o30-v0: step 250
+Recording ScoopPour3D-o30-v0: step 500
+Recording ScoopPour3D-o30-v0: step 750
+Recording ScoopPour3D-o30-v0: step 1000
+Recording ScoopPour3D-o30-v0: step 1250
+Recording ScoopPour3D-o30-v0: step 1500
+Recording ScoopPour3D-o30-v0: step 1750
+Recording ScoopPour3D-o30-v0: step 2000
+Recording ScoopPour3D-o30-v0: step 2250
+Recording ScoopPour3D-o30-v0: step 2500
+Recording ScoopPour3D-o30-v0: step 2750
+Recording ScoopPour3D-o30-v0: step 3000
+Recording ScoopPour3D-o30-v0: step 3250
+Recording ScoopPour3D-o30-v0: step 3500
+Recording ScoopPour3D-o30-v0: step 3750
+Recording ScoopPour3D-o30-v0: step 4000
+Recording ScoopPour3D-o30-v0: step 4250
+Recording ScoopPour3D-o30-v0: step 4500
+Recording ScoopPour3D-o30-v0: step 4750
+Recording ScoopPour3D-o30-v0: step 5000
+Recording ScoopPour3D-o30-v0: step 5250
+Recording ScoopPour3D-o30-v0: step 5500
+Video saved to /home/constantinos/code/playground/.venv/video_staging/ScoopPour3D-o30-v0_planner_seed-1/ScoopPour3D-o30-v0_planner_seed-1.mp4
+{"environment": "kinder/ScoopPour3D-o30-v0", "seed": 1, "outcome": "scene_timeout", "steps": 5639, "matches_expected": true}

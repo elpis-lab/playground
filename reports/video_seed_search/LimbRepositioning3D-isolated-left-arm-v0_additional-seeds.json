@@ -1,0 +1,129 @@
+{
+  "environment": "kinder/LimbRepositioning3D-isolated-left-arm-v0",
+  "kindergarden": "0.2.5",
+  "agent": "planner",
+  "first_seed": 0,
+  "seeds": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "max_steps": 7000,
+  "workers": 2,
+  "summary": {
+    "episodes": 12,
+    "average_reward": -373.0833333333333,
+    "reward_std": 168.57216967485732,
+    "success_rate": 1.0,
+    "average_steps": 373.0833333333333,
+    "scene_timeouts": 0
+  },
+  "episodes": [
+    {
+      "seed": 0,
+      "reward": -309.0,
+      "steps": 309,
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false
+    },
+    {
+      "seed": 2,
+      "reward": -219.0,
+      "steps": 219,
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false
+    },
+    {
+      "seed": 3,
+      "reward": -299.0,
+      "steps": 299,
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false
+    },
+    {
+      "seed": 4,
+      "reward": -220.0,
+      "steps": 220,
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false
+    },
+    {
+      "seed": 5,
+      "reward": -566.0,
+      "steps": 566,
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false
+    },
+    {
+      "seed": 6,
+      "reward": -294.0,
+      "steps": 294,
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false
+    },
+    {
+      "seed": 7,
+      "reward": -500.0,
+      "steps": 500,
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false
+    },
+    {
+      "seed": 8,
+      "reward": -539.0,
+      "steps": 539,
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false
+    },
+    {
+      "seed": 9,
+      "reward": -271.0,
+      "steps": 271,
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false
+    },
+    {
+      "seed": 10,
+      "reward": -764.0,
+      "steps": 764,
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false
+    },
+    {
+      "seed": 11,
+      "reward": -212.0,
+      "steps": 212,
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false
+    },
+    {
+      "seed": 12,
+      "reward": -284.0,
+      "steps": 284,
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false
+    }
+  ],
+  "timeout_seconds": 420.0
+}

@@ -1,0 +1,5 @@
+pybullet build time: Mar 13 2026 19:11:15
+b3Warning[examples/Importers/ImportURDFDemo/BulletUrdfImporter.cpp,126]:
+No inertial data for link, using mass=1, localinertiadiagonal = 1,1,1, identity local inertial frameb3Warning[examples/Importers/ImportURDFDemo/BulletUrdfImporter.cpp,126]:
+base_rootVideo saved to /home/constantinos/code/playground/.venv/video_staging/KinematicShelf3D-o5-v0_planner_seed-0/KinematicShelf3D-o5-v0_planner_seed-0.mp4
+{"environment": "kinder/KinematicShelf3D-o5-v0", "seed": 0, "outcome": "success", "steps": 119, "matches_expected": true}

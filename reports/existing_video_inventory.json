@@ -1,0 +1,3811 @@
+{
+  "generated_at_utc": "2026-12-21T16:26:25.096275+00:00",
+  "directory": "vidoes",
+  "validation": "ffprobe -count_frames validates all frames and metadata; outcomes are taken from each associated JSON rollout report",
+  "summary": {
+    "registered_families": 33,
+    "registered_variants": 125,
+    "video_files": 31,
+    "complete_videos": 30,
+    "valid_mp4_files": 30,
+    "success_variants_covered": 29,
+    "failure_variants_covered": 1,
+    "incomplete_video_files": [
+      "tmpsgrc38i5.partial.mp4"
+    ],
+    "videos_with_issues": [
+      "tmpsgrc38i5.partial.mp4"
+    ]
+  },
+  "covered": {
+    "success": [
+      "kinder/BalanceBeam3D-o3-v0",
+      "kinder/BaseMotion3D-v0",
+      "kinder/ClutteredRetrieval2D-o10-v0",
+      "kinder/ClutteredStorage2D-b7-v0",
+      "kinder/ConstrainedCupboard3D-o1-v0",
+      "kinder/DynObstruction2D-o2-v0",
+      "kinder/DynPushPullHook2D-o1-v0",
+      "kinder/DynPushT2D-t1-v0",
+      "kinder/DynScoopPour2D-o30-v0",
+      "kinder/Dynamo3D-o3-v0",
+      "kinder/KinematicShelf3D-o3-v0",
+      "kinder/LimbRepositioning3D-wheelchair-left-arm-v0",
+      "kinder/Motion2D-p3-v0",
+      "kinder/Obstruction2D-o2-v0",
+      "kinder/Obstruction3D-o2-v0",
+      "kinder/Packing3D-p2-v0",
+      "kinder/PrplLab3D-o2-v0",
+      "kinder/PushPullHook2D-v0",
+      "kinder/Rearrange3D-o2-put_the_boxed_drink_on_the_left_and_the_can_on_the_right_side_of_the_bowl-v0",
+      "kinder/ScoopPour3D-o10-v0",
+      "kinder/Shelf3D-o2-v0",
+      "kinder/SortClutteredBlocks3D-o4-sort_the_cluttered_blocks_into_bins-v0",
+      "kinder/StickButton2D-b3-v0",
+      "kinder/SweepIntoDrawer3D-o5-v0",
+      "kinder/Table3D-o2-v0",
+      "kinder/Tossing3D-o1-v0",
+      "kinder/Transport3D-o2-v0",
+      "kinder/VegaMotion3D-v0",
+      "kinder/VegaPickPlace3D-v0"
+    ],
+    "failure": [
+      "kinder/ScoopPour3D-o100-v0"
+    ]
+  },
+  "missing_success_variants": [
+    "kinder/ClutteredRetrieval2D-o1-v0",
+    "kinder/ClutteredRetrieval2D-o25-v0",
+    "kinder/ClutteredStorage2D-b1-v0",
+    "kinder/ClutteredStorage2D-b15-v0",
+    "kinder/ClutteredStorage2D-b3-v0",
+    "kinder/ConstrainedCupboard3D-o2-v0",
+    "kinder/ConstrainedCupboard3D-o3-v0",
+    "kinder/ConstrainedCupboard3D-o4-v0",
+    "kinder/ConstrainedCupboard3D-o5-v0",
+    "kinder/ConstrainedCupboard3D-o6-v0",
+    "kinder/DynObstruction2D-o0-v0",
+    "kinder/DynObstruction2D-o1-v0",
+    "kinder/DynObstruction2D-o3-v0",
+    "kinder/DynPushPullHook2D-o0-v0",
+    "kinder/DynPushPullHook2D-o5-v0",
+    "kinder/DynScoopPour2D-o10-v0",
+    "kinder/DynScoopPour2D-o20-v0",
+    "kinder/DynScoopPour2D-o50-v0",
+    "kinder/Dynamo3D-o1-v0",
+    "kinder/Dynamo3D-o12-v0",
+    "kinder/FrankaPickPlace3D-o1-v0",
+    "kinder/KinematicCylinderShelf3D-o1-v0",
+    "kinder/KinematicCylinderShelf3D-o2-v0",
+    "kinder/KinematicCylinderShelf3D-o3-v0",
+    "kinder/KinematicShelf3D-o1-v0",
+    "kinder/KinematicShelf3D-o10-v0",
+    "kinder/KinematicShelf3D-o2-v0",
+    "kinder/KinematicShelf3D-o5-v0",
+    "kinder/LimbRepositioning3D-bed-left-arm-v0",
+    "kinder/LimbRepositioning3D-bed-left-leg-v0",
+    "kinder/LimbRepositioning3D-bed-right-arm-v0",
+    "kinder/LimbRepositioning3D-bed-right-leg-v0",
+    "kinder/LimbRepositioning3D-human-left-arm-v0",
+    "kinder/LimbRepositioning3D-human-left-leg-v0",
+    "kinder/LimbRepositioning3D-human-right-arm-v0",
+    "kinder/LimbRepositioning3D-human-right-leg-v0",
+    "kinder/LimbRepositioning3D-isolated-left-arm-v0",
+    "kinder/LimbRepositioning3D-isolated-left-leg-v0",
+    "kinder/LimbRepositioning3D-isolated-right-arm-v0",
+    "kinder/LimbRepositioning3D-isolated-right-leg-v0",
+    "kinder/LimbRepositioning3D-wheelchair-left-leg-v0",
+    "kinder/LimbRepositioning3D-wheelchair-right-arm-v0",
+    "kinder/LimbRepositioning3D-wheelchair-right-leg-v0",
+    "kinder/Motion2D-p0-v0",
+    "kinder/Motion2D-p1-v0",
+    "kinder/Motion2D-p2-v0",
+    "kinder/Motion2D-p4-v0",
+    "kinder/Motion2D-p5-v0",
+    "kinder/Obstruction2D-o0-v0",
+    "kinder/Obstruction2D-o1-v0",
+    "kinder/Obstruction2D-o3-v0",
+    "kinder/Obstruction2D-o4-v0",
+    "kinder/Obstruction3D-o0-v0",
+    "kinder/Obstruction3D-o1-v0",
+    "kinder/Obstruction3D-o3-v0",
+    "kinder/Obstruction3D-o4-v0",
+    "kinder/Packing3D-p1-v0",
+    "kinder/Packing3D-p3-v0",
+    "kinder/PickPlace3D-o1-v0",
+    "kinder/PrplLab3D-o1-v0",
+    "kinder/Rearrange3D-o1-put_the_boxed_drink_behind_the_bowl-v0",
+    "kinder/Rearrange3D-o1-put_the_boxed_drink_in_front_of_the_bowl-v0",
+    "kinder/Rearrange3D-o1-put_the_boxed_drink_next_to_the_bowl-v0",
+    "kinder/Rearrange3D-o1-put_the_boxed_drink_on_the_left_side_of_the_bowl-v0",
+    "kinder/Rearrange3D-o1-put_the_boxed_drink_on_the_right_side_of_the_bowl-v0",
+    "kinder/Rearrange3D-o2-put_the_boxed_drink_and_the_can_next_to_the_bowl-v0",
+    "kinder/Rearrange3D-o2-put_the_boxed_drink_in_front_of_and_the_can_behind_the_bowl-v0",
+    "kinder/Rearrange3D-o2-put_the_can_in_front_of_and_the_boxed_drink_behind_the_bowl-v0",
+    "kinder/Rearrange3D-o2-put_the_can_on_the_left_and_the_boxed_drink_on_the_right_side_of_the_bowl-v0",
+    "kinder/ScoopPour3D-o100-v0",
+    "kinder/ScoopPour3D-o20-v0",
+    "kinder/ScoopPour3D-o30-v0",
+    "kinder/ScoopPour3D-o40-v0",
+    "kinder/ScoopPour3D-o50-v0",
+    "kinder/Shelf3D-o1-v0",
+    "kinder/Shelf3D-o3-v0",
+    "kinder/Shelf3D-o4-v0",
+    "kinder/Shelf3D-o6-v0",
+    "kinder/Shelf3D-o8-v0",
+    "kinder/SortClutteredBlocks3D-o12-sort_the_blocks_into_the_cupboard-v0",
+    "kinder/SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bins-v0",
+    "kinder/SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0",
+    "kinder/StickButton2D-b1-v0",
+    "kinder/StickButton2D-b10-v0",
+    "kinder/StickButton2D-b2-v0",
+    "kinder/StickButton2D-b5-v0",
+    "kinder/SweepSimple3D-o1-sweep_the_blocks_to_the_left_side_of_the_kitchen_island-v0",
+    "kinder/SweepSimple3D-o10-sweep_the_blocks_to_the_left_side_of_the_kitchen_island-v0",
+    "kinder/SweepSimple3D-o5-sweep_the_blocks_to_the_left_side_of_the_kitchen_island-v0",
+    "kinder/SweepSimple3D-o50-sweep_the_blocks_to_the_left_side_of_the_kitchen_island-v0",
+    "kinder/SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_counter-v0",
+    "kinder/SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0",
+    "kinder/Table3D-o1-v0",
+    "kinder/Table3D-o3-v0",
+    "kinder/Tossing3D-o2-v0",
+    "kinder/Transport3D-o1-v0"
+  ],
+  "videos": [
+    {
+      "path": "vidoes/BalanceBeam3D-o3-v0_planner_seed-0.mp4",
+      "sha256": "a1639330038f6483d0096cd01f624b697a9137e70bcb6e42f265d4677c503f81",
+      "size_bytes": 906397,
+      "mtime_ns": 1797867249351175357,
+      "video": "BalanceBeam3D-o3-v0_planner_seed-0.mp4",
+      "partial": false,
+      "environment": "kinder/BalanceBeam3D-o3-v0",
+      "seed": 0,
+      "outcome": "success",
+      "steps": 683,
+      "max_steps": 1500,
+      "fps": 60.0,
+      "duration_seconds": 14.384,
+      "report": "vidoes/BalanceBeam3D-o3-v0_planner_seed-0.json",
+      "issues": [],
+      "report_data": {
+        "environment": "kinder/BalanceBeam3D-o3-v0",
+        "kindergarden": "0.2.5",
+        "agent": "planner",
+        "first_seed": 0,
+        "seeds": [
+          0
+        ],
+        "max_steps": 1500,
+        "workers": 1,
+        "summary": {
+          "episodes": 1,
+          "average_reward": -683.0,
+          "reward_std": 0.0,
+          "success_rate": 1.0,
+          "average_steps": 683.0
+        },
+        "episodes": [
+          {
+            "seed": 0,
+            "reward": -683.0,
+            "steps": 683,
+            "terminated": true,
+            "truncated": false
+          }
+        ]
+      },
+      "agent": "planner",
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false,
+      "failure_kind": null,
+      "ffprobe_exit_code": 0,
+      "ffprobe": {
+        "programs": [],
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 640,
+            "height": 568,
+            "avg_frame_rate": "60/1",
+            "duration": "14.383333",
+            "nb_frames": "863",
+            "nb_read_frames": "863"
+          }
+        ],
+        "format": {
+          "duration": "14.384000",
+          "size": "906397"
+        }
+      },
+      "valid_mp4": true,
+      "frames": 863,
+      "dimensions": [
+        640,
+        568
+      ],
+      "expected_frames_from_report": 863,
+      "complete": true,
+      "index_record": {
+        "environment": "kinder/BalanceBeam3D-o3-v0",
+        "seed": 0,
+        "fps": 60,
+        "max_steps": 1500,
+        "video": "BalanceBeam3D-o3-v0_planner_seed-0.mp4",
+        "report": "BalanceBeam3D-o3-v0_planner_seed-0.json",
+        "steps": 683,
+        "poster": "BalanceBeam3D-o3-v0_planner_seed-0.jpg",
+        "duration_seconds": 14.38,
+        "outcome": "Solved"
+      }
+    },
+    {
+      "path": "vidoes/BaseMotion3D-v0_planner_seed-0.mp4",
+      "sha256": "f37449f687c6d7960d9ed2e842f98859234484cd99cc3e1637fbe2ed2c0eac88",
+      "size_bytes": 77224,
+      "mtime_ns": 1797867249352175387,
+      "video": "BaseMotion3D-v0_planner_seed-0.mp4",
+      "partial": false,
+      "environment": "kinder/BaseMotion3D-v0",
+      "seed": 0,
+      "outcome": "success",
+      "steps": 3,
+      "max_steps": 1000,
+      "fps": 60.0,
+      "duration_seconds": 3.05,
+      "report": "vidoes/BaseMotion3D-v0_planner_seed-0.json",
+      "issues": [],
+      "report_data": {
+        "environment": "kinder/BaseMotion3D-v0",
+        "kindergarden": "0.2.5",
+        "agent": "planner",
+        "first_seed": 0,
+        "seeds": [
+          0
+        ],
+        "max_steps": 1000,
+        "workers": 1,
+        "summary": {
+          "episodes": 1,
+          "average_reward": -3.0,
+          "reward_std": 0.0,
+          "success_rate": 1.0,
+          "average_steps": 3.0
+        },
+        "episodes": [
+          {
+            "seed": 0,
+            "reward": -3.0,
+            "steps": 3,
+            "terminated": true,
+            "truncated": false
+          }
+        ]
+      },
+      "agent": "planner",
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false,
+      "failure_kind": null,
+      "ffprobe_exit_code": 0,
+      "ffprobe": {
+        "programs": [],
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 640,
+            "height": 448,
+            "avg_frame_rate": "60/1",
+            "duration": "3.050000",
+            "nb_frames": "183",
+            "nb_read_frames": "183"
+          }
+        ],
+        "format": {
+          "duration": "3.050000",
+          "size": "77224"
+        }
+      },
+      "valid_mp4": true,
+      "frames": 183,
+      "dimensions": [
+        640,
+        448
+      ],
+      "expected_frames_from_report": 183,
+      "complete": true,
+      "index_record": {
+        "environment": "kinder/BaseMotion3D-v0",
+        "seed": 0,
+        "fps": 60,
+        "max_steps": 1000,
+        "video": "BaseMotion3D-v0_planner_seed-0.mp4",
+        "report": "BaseMotion3D-v0_planner_seed-0.json",
+        "steps": 3,
+        "poster": "BaseMotion3D-v0_planner_seed-0.jpg",
+        "duration_seconds": 3.05,
+        "outcome": "Solved"
+      }
+    },
+    {
+      "path": "vidoes/ClutteredRetrieval2D-o10-v0_planner_seed-0.mp4",
+      "sha256": "d8e9e4bbc7113322c9876233994144628c2cd5eb3821a3afdbc846ab7008df3e",
+      "size_bytes": 66309,
+      "mtime_ns": 1797867249352175387,
+      "video": "ClutteredRetrieval2D-o10-v0_planner_seed-0.mp4",
+      "partial": false,
+      "environment": "kinder/ClutteredRetrieval2D-o10-v0",
+      "seed": 0,
+      "outcome": "success",
+      "steps": 56,
+      "max_steps": 1000,
+      "fps": 60.0,
+      "duration_seconds": 3.934,
+      "report": "vidoes/ClutteredRetrieval2D-o10-v0_planner_seed-0.json",
+      "issues": [],
+      "report_data": {
+        "environment": "kinder/ClutteredRetrieval2D-o10-v0",
+        "kindergarden": "0.2.5",
+        "agent": "planner",
+        "first_seed": 0,
+        "seeds": [
+          0
+        ],
+        "max_steps": 1000,
+        "workers": 1,
+        "summary": {
+          "episodes": 1,
+          "average_reward": -56.0,
+          "reward_std": 0.0,
+          "success_rate": 1.0,
+          "average_steps": 56.0
+        },
+        "episodes": [
+          {
+            "seed": 0,
+            "reward": -56.0,
+            "steps": 56,
+            "terminated": true,
+            "truncated": false
+          }
+        ]
+      },
+      "agent": "planner",
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false,
+      "failure_kind": null,
+      "ffprobe_exit_code": 0,
+      "ffprobe": {
+        "programs": [],
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 750,
+            "height": 838,
+            "avg_frame_rate": "60/1",
+            "duration": "3.933333",
+            "nb_frames": "236",
+            "nb_read_frames": "236"
+          }
+        ],
+        "format": {
+          "duration": "3.934000",
+          "size": "66309"
+        }
+      },
+      "valid_mp4": true,
+      "frames": 236,
+      "dimensions": [
+        750,
+        838
+      ],
+      "expected_frames_from_report": 236,
+      "complete": true,
+      "index_record": {
+        "environment": "kinder/ClutteredRetrieval2D-o10-v0",
+        "seed": 0,
+        "fps": 60,
+        "max_steps": 1000,
+        "video": "ClutteredRetrieval2D-o10-v0_planner_seed-0.mp4",
+        "report": "ClutteredRetrieval2D-o10-v0_planner_seed-0.json",
+        "steps": 56,
+        "poster": "ClutteredRetrieval2D-o10-v0_planner_seed-0.jpg",
+        "duration_seconds": 3.93,
+        "outcome": "Solved"
+      }
+    },
+    {
+      "path": "vidoes/ClutteredStorage2D-b7-v0_planner_seed-0.mp4",
+      "sha256": "20d76945b239db6d145966d4fa9e8f81afae6e2c563be9949ab19b5f4235afdd",
+      "size_bytes": 362021,
+      "mtime_ns": 1797867249353175417,
+      "video": "ClutteredStorage2D-b7-v0_planner_seed-0.mp4",
+      "partial": false,
+      "environment": "kinder/ClutteredStorage2D-b7-v0",
+      "seed": 0,
+      "outcome": "success",
+      "steps": 373,
+      "max_steps": 1000,
+      "fps": 60.0,
+      "duration_seconds": 9.217,
+      "report": "vidoes/ClutteredStorage2D-b7-v0_planner_seed-0.json",
+      "issues": [],
+      "report_data": {
+        "environment": "kinder/ClutteredStorage2D-b7-v0",
+        "kindergarden": "0.2.5",
+        "agent": "planner",
+        "first_seed": 0,
+        "seeds": [
+          0
+        ],
+        "max_steps": 1000,
+        "workers": 1,
+        "summary": {
+          "episodes": 1,
+          "average_reward": -373.0,
+          "reward_std": 0.0,
+          "success_rate": 1.0,
+          "average_steps": 373.0
+        },
+        "episodes": [
+          {
+            "seed": 0,
+            "reward": -373.0,
+            "steps": 373,
+            "terminated": true,
+            "truncated": false
+          }
+        ]
+      },
+      "agent": "planner",
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false,
+      "failure_kind": null,
+      "ffprobe_exit_code": 0,
+      "ffprobe": {
+        "programs": [],
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1500,
+            "height": 988,
+            "avg_frame_rate": "60/1",
+            "duration": "9.216667",
+            "nb_frames": "553",
+            "nb_read_frames": "553"
+          }
+        ],
+        "format": {
+          "duration": "9.217000",
+          "size": "362021"
+        }
+      },
+      "valid_mp4": true,
+      "frames": 553,
+      "dimensions": [
+        1500,
+        988
+      ],
+      "expected_frames_from_report": 553,
+      "complete": true,
+      "index_record": {
+        "environment": "kinder/ClutteredStorage2D-b7-v0",
+        "seed": 0,
+        "fps": 60,
+        "max_steps": 1000,
+        "video": "ClutteredStorage2D-b7-v0_planner_seed-0.mp4",
+        "report": "ClutteredStorage2D-b7-v0_planner_seed-0.json",
+        "steps": 373,
+        "poster": "ClutteredStorage2D-b7-v0_planner_seed-0.jpg",
+        "duration_seconds": 9.22,
+        "outcome": "Solved"
+      }
+    },
+    {
+      "path": "vidoes/ConstrainedCupboard3D-o1-v0_planner_seed-0.mp4",
+      "sha256": "f0f2c05c7b7fdd05a18791092b7a0d891c66a30720e70e34547aa61f07ddebb7",
+      "size_bytes": 224289,
+      "mtime_ns": 1797867249354175447,
+      "video": "ConstrainedCupboard3D-o1-v0_planner_seed-0.mp4",
+      "partial": false,
+      "environment": "kinder/ConstrainedCupboard3D-o1-v0",
+      "seed": 0,
+      "outcome": "success",
+      "steps": 332,
+      "max_steps": 1000,
+      "fps": 60.0,
+      "duration_seconds": 8.534,
+      "report": "vidoes/ConstrainedCupboard3D-o1-v0_planner_seed-0.json",
+      "issues": [],
+      "report_data": {
+        "environment": "kinder/ConstrainedCupboard3D-o1-v0",
+        "kindergarden": "0.2.5",
+        "agent": "planner",
+        "first_seed": 0,
+        "seeds": [
+          0
+        ],
+        "max_steps": 1000,
+        "workers": 1,
+        "summary": {
+          "episodes": 1,
+          "average_reward": -332.0,
+          "reward_std": 0.0,
+          "success_rate": 1.0,
+          "average_steps": 332.0
+        },
+        "episodes": [
+          {
+            "seed": 0,
+            "reward": -332.0,
+            "steps": 332,
+            "terminated": true,
+            "truncated": false
+          }
+        ]
+      },
+      "agent": "planner",
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false,
+      "failure_kind": null,
+      "ffprobe_exit_code": 0,
+      "ffprobe": {
+        "programs": [],
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 640,
+            "height": 568,
+            "avg_frame_rate": "60/1",
+            "duration": "8.533333",
+            "nb_frames": "512",
+            "nb_read_frames": "512"
+          }
+        ],
+        "format": {
+          "duration": "8.534000",
+          "size": "224289"
+        }
+      },
+      "valid_mp4": true,
+      "frames": 512,
+      "dimensions": [
+        640,
+        568
+      ],
+      "expected_frames_from_report": 512,
+      "complete": true,
+      "index_record": {
+        "environment": "kinder/ConstrainedCupboard3D-o1-v0",
+        "seed": 0,
+        "fps": 60,
+        "max_steps": 1000,
+        "video": "ConstrainedCupboard3D-o1-v0_planner_seed-0.mp4",
+        "report": "ConstrainedCupboard3D-o1-v0_planner_seed-0.json",
+        "steps": 332,
+        "poster": "ConstrainedCupboard3D-o1-v0_planner_seed-0.jpg",
+        "duration_seconds": 8.53,
+        "outcome": "Solved"
+      }
+    },
+    {
+      "path": "vidoes/DynObstruction2D-o2-v0_planner_seed-0.mp4",
+      "sha256": "9ecc42930661732c6fb9432929b9884f03a0ff77295be4a2af3d93d2213c1495",
+      "size_bytes": 59267,
+      "mtime_ns": 1797867249354175447,
+      "video": "DynObstruction2D-o2-v0_planner_seed-0.mp4",
+      "partial": false,
+      "environment": "kinder/DynObstruction2D-o2-v0",
+      "seed": 0,
+      "outcome": "success",
+      "steps": 31,
+      "max_steps": 1000,
+      "fps": 60.0,
+      "duration_seconds": 3.517,
+      "report": "vidoes/DynObstruction2D-o2-v0_planner_seed-0.json",
+      "issues": [],
+      "report_data": {
+        "environment": "kinder/DynObstruction2D-o2-v0",
+        "kindergarden": "0.2.5",
+        "agent": "planner",
+        "first_seed": 0,
+        "seeds": [
+          0
+        ],
+        "max_steps": 1000,
+        "workers": 1,
+        "summary": {
+          "episodes": 1,
+          "average_reward": -31.0,
+          "reward_std": 0.0,
+          "success_rate": 1.0,
+          "average_steps": 31.0
+        },
+        "episodes": [
+          {
+            "seed": 0,
+            "reward": -31.0,
+            "steps": 31,
+            "terminated": true,
+            "truncated": false
+          }
+        ]
+      },
+      "agent": "planner",
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false,
+      "failure_kind": null,
+      "ffprobe_exit_code": 0,
+      "ffprobe": {
+        "programs": [],
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 810,
+            "height": 588,
+            "avg_frame_rate": "60/1",
+            "duration": "3.516667",
+            "nb_frames": "211",
+            "nb_read_frames": "211"
+          }
+        ],
+        "format": {
+          "duration": "3.517000",
+          "size": "59267"
+        }
+      },
+      "valid_mp4": true,
+      "frames": 211,
+      "dimensions": [
+        810,
+        588
+      ],
+      "expected_frames_from_report": 211,
+      "complete": true,
+      "index_record": {
+        "environment": "kinder/DynObstruction2D-o2-v0",
+        "seed": 0,
+        "fps": 60,
+        "max_steps": 1000,
+        "video": "DynObstruction2D-o2-v0_planner_seed-0.mp4",
+        "report": "DynObstruction2D-o2-v0_planner_seed-0.json",
+        "steps": 31,
+        "poster": "DynObstruction2D-o2-v0_planner_seed-0.jpg",
+        "duration_seconds": 3.52,
+        "outcome": "Solved"
+      }
+    },
+    {
+      "path": "vidoes/DynPushPullHook2D-o1-v0_planner_seed-0.mp4",
+      "sha256": "ac825369b0a2b2fd4ac461cd1c36b562d6e3c7f9d583c79094935dd9b5014f77",
+      "size_bytes": 144999,
+      "mtime_ns": 1797867249355175477,
+      "video": "DynPushPullHook2D-o1-v0_planner_seed-0.mp4",
+      "partial": false,
+      "environment": "kinder/DynPushPullHook2D-o1-v0",
+      "seed": 0,
+      "outcome": "success",
+      "steps": 55,
+      "max_steps": 1000,
+      "fps": 60.0,
+      "duration_seconds": 3.917,
+      "report": "vidoes/DynPushPullHook2D-o1-v0_planner_seed-0.json",
+      "issues": [],
+      "report_data": {
+        "environment": "kinder/DynPushPullHook2D-o1-v0",
+        "kindergarden": "0.2.5",
+        "agent": "planner",
+        "first_seed": 0,
+        "seeds": [
+          0
+        ],
+        "max_steps": 1000,
+        "workers": 1,
+        "summary": {
+          "episodes": 1,
+          "average_reward": -55.0,
+          "reward_std": 0.0,
+          "success_rate": 1.0,
+          "average_steps": 55.0
+        },
+        "episodes": [
+          {
+            "seed": 0,
+            "reward": -55.0,
+            "steps": 55,
+            "terminated": true,
+            "truncated": false
+          }
+        ]
+      },
+      "agent": "planner",
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false,
+      "failure_kind": null,
+      "ffprobe_exit_code": 0,
+      "ffprobe": {
+        "programs": [],
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 876,
+            "height": 964,
+            "avg_frame_rate": "60/1",
+            "duration": "3.916667",
+            "nb_frames": "235",
+            "nb_read_frames": "235"
+          }
+        ],
+        "format": {
+          "duration": "3.917000",
+          "size": "144999"
+        }
+      },
+      "valid_mp4": true,
+      "frames": 235,
+      "dimensions": [
+        876,
+        964
+      ],
+      "expected_frames_from_report": 235,
+      "complete": true,
+      "index_record": {
+        "environment": "kinder/DynPushPullHook2D-o1-v0",
+        "seed": 0,
+        "fps": 60,
+        "max_steps": 1000,
+        "video": "DynPushPullHook2D-o1-v0_planner_seed-0.mp4",
+        "report": "DynPushPullHook2D-o1-v0_planner_seed-0.json",
+        "steps": 55,
+        "poster": "DynPushPullHook2D-o1-v0_planner_seed-0.jpg",
+        "duration_seconds": 3.92,
+        "outcome": "Solved"
+      }
+    },
+    {
+      "path": "vidoes/DynPushT2D-t1-v0_planner_seed-0.mp4",
+      "sha256": "d07ca2971dda9906d58f916a1141a7c20835b6ed2d84b185d05c2e595b69319d",
+      "size_bytes": 102568,
+      "mtime_ns": 1797867249355175477,
+      "video": "DynPushT2D-t1-v0_planner_seed-0.mp4",
+      "partial": false,
+      "environment": "kinder/DynPushT2D-t1-v0",
+      "seed": 0,
+      "outcome": "success",
+      "steps": 260,
+      "max_steps": 2000,
+      "fps": 60.0,
+      "duration_seconds": 7.334,
+      "report": "vidoes/DynPushT2D-t1-v0_planner_seed-0.json",
+      "issues": [],
+      "report_data": {
+        "environment": "kinder/DynPushT2D-t1-v0",
+        "kindergarden": "0.2.5",
+        "agent": "planner",
+        "first_seed": 0,
+        "seeds": [
+          0
+        ],
+        "max_steps": 2000,
+        "workers": 1,
+        "summary": {
+          "episodes": 1,
+          "average_reward": -260.0,
+          "reward_std": 0.0,
+          "success_rate": 1.0,
+          "average_steps": 260.0
+        },
+        "episodes": [
+          {
+            "seed": 0,
+            "reward": -260.0,
+            "steps": 260,
+            "terminated": true,
+            "truncated": false
+          }
+        ]
+      },
+      "agent": "planner",
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false,
+      "failure_kind": null,
+      "ffprobe_exit_code": 0,
+      "ffprobe": {
+        "programs": [],
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 640,
+            "height": 338,
+            "avg_frame_rate": "60/1",
+            "duration": "7.333333",
+            "nb_frames": "440",
+            "nb_read_frames": "440"
+          }
+        ],
+        "format": {
+          "duration": "7.334000",
+          "size": "102568"
+        }
+      },
+      "valid_mp4": true,
+      "frames": 440,
+      "dimensions": [
+        640,
+        338
+      ],
+      "expected_frames_from_report": 440,
+      "complete": true,
+      "index_record": {
+        "environment": "kinder/DynPushT2D-t1-v0",
+        "seed": 0,
+        "fps": 60,
+        "max_steps": 2000,
+        "video": "DynPushT2D-t1-v0_planner_seed-0.mp4",
+        "report": "DynPushT2D-t1-v0_planner_seed-0.json",
+        "steps": 260,
+        "poster": "DynPushT2D-t1-v0_planner_seed-0.jpg",
+        "duration_seconds": 7.33,
+        "outcome": "Solved"
+      }
+    },
+    {
+      "path": "vidoes/DynScoopPour2D-o30-v0_planner_seed-0.mp4",
+      "sha256": "aff928da64ea0a0414f36501fdb3660f9c141eae379955336e13806e01fa64da",
+      "size_bytes": 696940,
+      "mtime_ns": 1797867249357175538,
+      "video": "DynScoopPour2D-o30-v0_planner_seed-0.mp4",
+      "partial": false,
+      "environment": "kinder/DynScoopPour2D-o30-v0",
+      "seed": 0,
+      "outcome": "success",
+      "steps": 1204,
+      "max_steps": 2500,
+      "fps": 60.0,
+      "duration_seconds": 23.067,
+      "report": "vidoes/DynScoopPour2D-o30-v0_planner_seed-0.json",
+      "issues": [],
+      "report_data": {
+        "environment": "kinder/DynScoopPour2D-o30-v0",
+        "kindergarden": "0.2.5",
+        "agent": "planner",
+        "first_seed": 0,
+        "seeds": [
+          0
+        ],
+        "max_steps": 2500,
+        "workers": 1,
+        "summary": {
+          "episodes": 1,
+          "average_reward": -1204.0,
+          "reward_std": 0.0,
+          "success_rate": 1.0,
+          "average_steps": 1204.0
+        },
+        "episodes": [
+          {
+            "seed": 0,
+            "reward": -1204.0,
+            "steps": 1204,
+            "terminated": true,
+            "truncated": false
+          }
+        ]
+      },
+      "agent": "planner",
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false,
+      "failure_kind": null,
+      "ffprobe_exit_code": 0,
+      "ffprobe": {
+        "programs": [],
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 640,
+            "height": 388,
+            "avg_frame_rate": "60/1",
+            "duration": "23.066667",
+            "nb_frames": "1384",
+            "nb_read_frames": "1384"
+          }
+        ],
+        "format": {
+          "duration": "23.067000",
+          "size": "696940"
+        }
+      },
+      "valid_mp4": true,
+      "frames": 1384,
+      "dimensions": [
+        640,
+        388
+      ],
+      "expected_frames_from_report": 1384,
+      "complete": true,
+      "index_record": {
+        "environment": "kinder/DynScoopPour2D-o30-v0",
+        "seed": 0,
+        "fps": 60,
+        "max_steps": 2500,
+        "video": "DynScoopPour2D-o30-v0_planner_seed-0.mp4",
+        "report": "DynScoopPour2D-o30-v0_planner_seed-0.json",
+        "steps": 1204,
+        "poster": "DynScoopPour2D-o30-v0_planner_seed-0.jpg",
+        "duration_seconds": 23.07,
+        "outcome": "Solved"
+      }
+    },
+    {
+      "path": "vidoes/Dynamo3D-o3-v0_planner_seed-0.mp4",
+      "sha256": "2c940e2e814e01f95e28e51117bc8a4804900c87a8b5354e366febfc022a7392",
+      "size_bytes": 77711,
+      "mtime_ns": 1797867249358175568,
+      "video": "Dynamo3D-o3-v0_planner_seed-0.mp4",
+      "partial": false,
+      "environment": "kinder/Dynamo3D-o3-v0",
+      "seed": 0,
+      "outcome": "success",
+      "steps": 86,
+      "max_steps": 1000,
+      "fps": 60.0,
+      "duration_seconds": 4.434,
+      "report": "vidoes/Dynamo3D-o3-v0_planner_seed-0.json",
+      "issues": [],
+      "report_data": {
+        "environment": "kinder/Dynamo3D-o3-v0",
+        "kindergarden": "0.2.5",
+        "agent": "planner",
+        "first_seed": 0,
+        "seeds": [
+          0
+        ],
+        "max_steps": 1000,
+        "workers": 1,
+        "summary": {
+          "episodes": 1,
+          "average_reward": -86.0,
+          "reward_std": 0.0,
+          "success_rate": 1.0,
+          "average_steps": 86.0
+        },
+        "episodes": [
+          {
+            "seed": 0,
+            "reward": -86.0,
+            "steps": 86,
+            "terminated": true,
+            "truncated": false
+          }
+        ]
+      },
+      "agent": "planner",
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false,
+      "failure_kind": null,
+      "ffprobe_exit_code": 0,
+      "ffprobe": {
+        "programs": [],
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 640,
+            "height": 568,
+            "avg_frame_rate": "60/1",
+            "duration": "4.433333",
+            "nb_frames": "266",
+            "nb_read_frames": "266"
+          }
+        ],
+        "format": {
+          "duration": "4.434000",
+          "size": "77711"
+        }
+      },
+      "valid_mp4": true,
+      "frames": 266,
+      "dimensions": [
+        640,
+        568
+      ],
+      "expected_frames_from_report": 266,
+      "complete": true,
+      "index_record": {
+        "environment": "kinder/Dynamo3D-o3-v0",
+        "seed": 0,
+        "fps": 60,
+        "max_steps": 1000,
+        "video": "Dynamo3D-o3-v0_planner_seed-0.mp4",
+        "report": "Dynamo3D-o3-v0_planner_seed-0.json",
+        "steps": 86,
+        "poster": "Dynamo3D-o3-v0_planner_seed-0.jpg",
+        "duration_seconds": 4.43,
+        "outcome": "Solved"
+      }
+    },
+    {
+      "path": "vidoes/KinematicShelf3D-o3-v0_planner_seed-0.mp4",
+      "sha256": "2fbcdba7d28fb51c6cf65f9c70c2ebcbf4c7ff22eee0a6bbd9dc085592c137c1",
+      "size_bytes": 214355,
+      "mtime_ns": 1797867249358175568,
+      "video": "KinematicShelf3D-o3-v0_planner_seed-0.mp4",
+      "partial": false,
+      "environment": "kinder/KinematicShelf3D-o3-v0",
+      "seed": 0,
+      "outcome": "success",
+      "steps": 71,
+      "max_steps": 1000,
+      "fps": 60.0,
+      "duration_seconds": 4.184,
+      "report": "vidoes/KinematicShelf3D-o3-v0_planner_seed-0.json",
+      "issues": [],
+      "report_data": {
+        "environment": "kinder/KinematicShelf3D-o3-v0",
+        "kindergarden": "0.2.5",
+        "agent": "planner",
+        "first_seed": 0,
+        "seeds": [
+          0
+        ],
+        "max_steps": 1000,
+        "workers": 1,
+        "summary": {
+          "episodes": 1,
+          "average_reward": -71.0,
+          "reward_std": 0.0,
+          "success_rate": 1.0,
+          "average_steps": 71.0
+        },
+        "episodes": [
+          {
+            "seed": 0,
+            "reward": -71.0,
+            "steps": 71,
+            "terminated": true,
+            "truncated": false
+          }
+        ]
+      },
+      "agent": "planner",
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false,
+      "failure_kind": null,
+      "ffprobe_exit_code": 0,
+      "ffprobe": {
+        "programs": [],
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 640,
+            "height": 448,
+            "avg_frame_rate": "60/1",
+            "duration": "4.183333",
+            "nb_frames": "251",
+            "nb_read_frames": "251"
+          }
+        ],
+        "format": {
+          "duration": "4.184000",
+          "size": "214355"
+        }
+      },
+      "valid_mp4": true,
+      "frames": 251,
+      "dimensions": [
+        640,
+        448
+      ],
+      "expected_frames_from_report": 251,
+      "complete": true,
+      "index_record": {
+        "environment": "kinder/KinematicShelf3D-o3-v0",
+        "seed": 0,
+        "fps": 60,
+        "max_steps": 1000,
+        "video": "KinematicShelf3D-o3-v0_planner_seed-0.mp4",
+        "report": "KinematicShelf3D-o3-v0_planner_seed-0.json",
+        "steps": 71,
+        "poster": "KinematicShelf3D-o3-v0_planner_seed-0.jpg",
+        "duration_seconds": 4.18,
+        "outcome": "Solved"
+      }
+    },
+    {
+      "path": "vidoes/LimbRepositioning3D-wheelchair-left-arm-v0_planner_seed-0.mp4",
+      "sha256": "1e0b567baacdd0634354105223a4af712e0c575e5e5ad1c44d01fee46c505ffe",
+      "size_bytes": 295899,
+      "mtime_ns": 1797867249359175598,
+      "video": "LimbRepositioning3D-wheelchair-left-arm-v0_planner_seed-0.mp4",
+      "partial": false,
+      "environment": "kinder/LimbRepositioning3D-wheelchair-left-arm-v0",
+      "seed": 0,
+      "outcome": "success",
+      "steps": 259,
+      "max_steps": 1000,
+      "fps": 60.0,
+      "duration_seconds": 7.317,
+      "report": "vidoes/LimbRepositioning3D-wheelchair-left-arm-v0_planner_seed-0.json",
+      "issues": [],
+      "report_data": {
+        "environment": "kinder/LimbRepositioning3D-wheelchair-left-arm-v0",
+        "kindergarden": "0.2.5",
+        "agent": "planner",
+        "first_seed": 0,
+        "seeds": [
+          0
+        ],
+        "max_steps": 1000,
+        "workers": 1,
+        "summary": {
+          "episodes": 1,
+          "average_reward": -259.0,
+          "reward_std": 0.0,
+          "success_rate": 1.0,
+          "average_steps": 259.0
+        },
+        "episodes": [
+          {
+            "seed": 0,
+            "reward": -259.0,
+            "steps": 259,
+            "terminated": true,
+            "truncated": false
+          }
+        ]
+      },
+      "agent": "planner",
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false,
+      "failure_kind": null,
+      "ffprobe_exit_code": 0,
+      "ffprobe": {
+        "programs": [],
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 640,
+            "height": 600,
+            "avg_frame_rate": "60/1",
+            "duration": "7.316667",
+            "nb_frames": "439",
+            "nb_read_frames": "439"
+          }
+        ],
+        "format": {
+          "duration": "7.317000",
+          "size": "295899"
+        }
+      },
+      "valid_mp4": true,
+      "frames": 439,
+      "dimensions": [
+        640,
+        600
+      ],
+      "expected_frames_from_report": 439,
+      "complete": true,
+      "index_record": {
+        "environment": "kinder/LimbRepositioning3D-wheelchair-left-arm-v0",
+        "seed": 0,
+        "fps": 60,
+        "max_steps": 1000,
+        "video": "LimbRepositioning3D-wheelchair-left-arm-v0_planner_seed-0.mp4",
+        "report": "LimbRepositioning3D-wheelchair-left-arm-v0_planner_seed-0.json",
+        "steps": 259,
+        "poster": "LimbRepositioning3D-wheelchair-left-arm-v0_planner_seed-0.jpg",
+        "duration_seconds": 7.32,
+        "outcome": "Solved"
+      }
+    },
+    {
+      "path": "vidoes/Motion2D-p3-v0_planner_seed-0.mp4",
+      "sha256": "e3fb44887fe639ed5af78eac53fb4075370022da90f7b425fcf65b06b08293cd",
+      "size_bytes": 46260,
+      "mtime_ns": 1797867249359175598,
+      "video": "Motion2D-p3-v0_planner_seed-0.mp4",
+      "partial": false,
+      "environment": "kinder/Motion2D-p3-v0",
+      "seed": 0,
+      "outcome": "success",
+      "steps": 69,
+      "max_steps": 1000,
+      "fps": 60.0,
+      "duration_seconds": 4.15,
+      "report": "vidoes/Motion2D-p3-v0_planner_seed-0.json",
+      "issues": [],
+      "report_data": {
+        "environment": "kinder/Motion2D-p3-v0",
+        "kindergarden": "0.2.5",
+        "agent": "planner",
+        "first_seed": 0,
+        "seeds": [
+          0
+        ],
+        "max_steps": 1000,
+        "workers": 1,
+        "summary": {
+          "episodes": 1,
+          "average_reward": -69.0,
+          "reward_std": 0.0,
+          "success_rate": 1.0,
+          "average_steps": 69.0
+        },
+        "episodes": [
+          {
+            "seed": 0,
+            "reward": -69.0,
+            "steps": 69,
+            "terminated": true,
+            "truncated": false
+          }
+        ]
+      },
+      "agent": "planner",
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false,
+      "failure_kind": null,
+      "ffprobe_exit_code": 0,
+      "ffprobe": {
+        "programs": [],
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 750,
+            "height": 838,
+            "avg_frame_rate": "60/1",
+            "duration": "4.150000",
+            "nb_frames": "249",
+            "nb_read_frames": "249"
+          }
+        ],
+        "format": {
+          "duration": "4.150000",
+          "size": "46260"
+        }
+      },
+      "valid_mp4": true,
+      "frames": 249,
+      "dimensions": [
+        750,
+        838
+      ],
+      "expected_frames_from_report": 249,
+      "complete": true,
+      "index_record": {
+        "environment": "kinder/Motion2D-p3-v0",
+        "seed": 0,
+        "fps": 60,
+        "max_steps": 1000,
+        "video": "Motion2D-p3-v0_planner_seed-0.mp4",
+        "report": "Motion2D-p3-v0_planner_seed-0.json",
+        "steps": 69,
+        "poster": "Motion2D-p3-v0_planner_seed-0.jpg",
+        "duration_seconds": 4.15,
+        "outcome": "Solved"
+      }
+    },
+    {
+      "path": "vidoes/Obstruction2D-o2-v0_planner_seed-0.mp4",
+      "sha256": "a63661f34f7b9ae0238287c41467c15b1092f5b43e2dcaa57def4a3e95545441",
+      "size_bytes": 57290,
+      "mtime_ns": 1797867249360175629,
+      "video": "Obstruction2D-o2-v0_planner_seed-0.mp4",
+      "partial": false,
+      "environment": "kinder/Obstruction2D-o2-v0",
+      "seed": 0,
+      "outcome": "success",
+      "steps": 86,
+      "max_steps": 1000,
+      "fps": 60.0,
+      "duration_seconds": 4.434,
+      "report": "vidoes/Obstruction2D-o2-v0_planner_seed-0.json",
+      "issues": [],
+      "report_data": {
+        "environment": "kinder/Obstruction2D-o2-v0",
+        "kindergarden": "0.2.5",
+        "agent": "planner",
+        "first_seed": 0,
+        "seeds": [
+          0
+        ],
+        "max_steps": 1000,
+        "workers": 1,
+        "summary": {
+          "episodes": 1,
+          "average_reward": -86.0,
+          "reward_std": 0.0,
+          "success_rate": 1.0,
+          "average_steps": 86.0
+        },
+        "episodes": [
+          {
+            "seed": 0,
+            "reward": -86.0,
+            "steps": 86,
+            "terminated": true,
+            "truncated": false
+          }
+        ]
+      },
+      "agent": "planner",
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false,
+      "failure_kind": null,
+      "ffprobe_exit_code": 0,
+      "ffprobe": {
+        "programs": [],
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 640,
+            "height": 338,
+            "avg_frame_rate": "60/1",
+            "duration": "4.433333",
+            "nb_frames": "266",
+            "nb_read_frames": "266"
+          }
+        ],
+        "format": {
+          "duration": "4.434000",
+          "size": "57290"
+        }
+      },
+      "valid_mp4": true,
+      "frames": 266,
+      "dimensions": [
+        640,
+        338
+      ],
+      "expected_frames_from_report": 266,
+      "complete": true,
+      "index_record": {
+        "environment": "kinder/Obstruction2D-o2-v0",
+        "seed": 0,
+        "fps": 60,
+        "max_steps": 1000,
+        "video": "Obstruction2D-o2-v0_planner_seed-0.mp4",
+        "report": "Obstruction2D-o2-v0_planner_seed-0.json",
+        "steps": 86,
+        "poster": "Obstruction2D-o2-v0_planner_seed-0.jpg",
+        "duration_seconds": 4.43,
+        "outcome": "Solved"
+      }
+    },
+    {
+      "path": "vidoes/Obstruction3D-o2-v0_planner_seed-0.mp4",
+      "sha256": "ea082c353b927505b52a5904f7a51772a4ca61d5ef8e8f94507961357c47456f",
+      "size_bytes": 126550,
+      "mtime_ns": 1797867249360175629,
+      "video": "Obstruction3D-o2-v0_planner_seed-0.mp4",
+      "partial": false,
+      "environment": "kinder/Obstruction3D-o2-v0",
+      "seed": 0,
+      "outcome": "success",
+      "steps": 44,
+      "max_steps": 1000,
+      "fps": 60.0,
+      "duration_seconds": 3.734,
+      "report": "vidoes/Obstruction3D-o2-v0_planner_seed-0.json",
+      "issues": [],
+      "report_data": {
+        "environment": "kinder/Obstruction3D-o2-v0",
+        "kindergarden": "0.2.5",
+        "agent": "planner",
+        "first_seed": 0,
+        "seeds": [
+          0
+        ],
+        "max_steps": 1000,
+        "workers": 1,
+        "summary": {
+          "episodes": 1,
+          "average_reward": -44.0,
+          "reward_std": 0.0,
+          "success_rate": 1.0,
+          "average_steps": 44.0
+        },
+        "episodes": [
+          {
+            "seed": 0,
+            "reward": -44.0,
+            "steps": 44,
+            "terminated": true,
+            "truncated": false
+          }
+        ]
+      },
+      "agent": "planner",
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false,
+      "failure_kind": null,
+      "ffprobe_exit_code": 0,
+      "ffprobe": {
+        "programs": [],
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 640,
+            "height": 448,
+            "avg_frame_rate": "60/1",
+            "duration": "3.733333",
+            "nb_frames": "224",
+            "nb_read_frames": "224"
+          }
+        ],
+        "format": {
+          "duration": "3.734000",
+          "size": "126550"
+        }
+      },
+      "valid_mp4": true,
+      "frames": 224,
+      "dimensions": [
+        640,
+        448
+      ],
+      "expected_frames_from_report": 224,
+      "complete": true,
+      "index_record": {
+        "environment": "kinder/Obstruction3D-o2-v0",
+        "seed": 0,
+        "fps": 60,
+        "max_steps": 1000,
+        "video": "Obstruction3D-o2-v0_planner_seed-0.mp4",
+        "report": "Obstruction3D-o2-v0_planner_seed-0.json",
+        "steps": 44,
+        "poster": "Obstruction3D-o2-v0_planner_seed-0.jpg",
+        "duration_seconds": 3.73,
+        "outcome": "Solved"
+      }
+    },
+    {
+      "path": "vidoes/Packing3D-p2-v0_planner_seed-0.mp4",
+      "sha256": "343d5bb10cfb256cb055b09dd7d2a1140a15ca7b785629219de1638a6105200e",
+      "size_bytes": 89340,
+      "mtime_ns": 1797867249361175659,
+      "video": "Packing3D-p2-v0_planner_seed-0.mp4",
+      "partial": false,
+      "environment": "kinder/Packing3D-p2-v0",
+      "seed": 0,
+      "outcome": "success",
+      "steps": 19,
+      "max_steps": 1000,
+      "fps": 60.0,
+      "duration_seconds": 3.317,
+      "report": "vidoes/Packing3D-p2-v0_planner_seed-0.json",
+      "issues": [],
+      "report_data": {
+        "environment": "kinder/Packing3D-p2-v0",
+        "kindergarden": "0.2.5",
+        "agent": "planner",
+        "first_seed": 0,
+        "seeds": [
+          0
+        ],
+        "max_steps": 1000,
+        "workers": 1,
+        "summary": {
+          "episodes": 1,
+          "average_reward": -19.0,
+          "reward_std": 0.0,
+          "success_rate": 1.0,
+          "average_steps": 19.0
+        },
+        "episodes": [
+          {
+            "seed": 0,
+            "reward": -19.0,
+            "steps": 19,
+            "terminated": true,
+            "truncated": false
+          }
+        ]
+      },
+      "agent": "planner",
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false,
+      "failure_kind": null,
+      "ffprobe_exit_code": 0,
+      "ffprobe": {
+        "programs": [],
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 640,
+            "height": 448,
+            "avg_frame_rate": "60/1",
+            "duration": "3.316667",
+            "nb_frames": "199",
+            "nb_read_frames": "199"
+          }
+        ],
+        "format": {
+          "duration": "3.317000",
+          "size": "89340"
+        }
+      },
+      "valid_mp4": true,
+      "frames": 199,
+      "dimensions": [
+        640,
+        448
+      ],
+      "expected_frames_from_report": 199,
+      "complete": true,
+      "index_record": {
+        "environment": "kinder/Packing3D-p2-v0",
+        "seed": 0,
+        "fps": 60,
+        "max_steps": 1000,
+        "video": "Packing3D-p2-v0_planner_seed-0.mp4",
+        "report": "Packing3D-p2-v0_planner_seed-0.json",
+        "steps": 19,
+        "poster": "Packing3D-p2-v0_planner_seed-0.jpg",
+        "duration_seconds": 3.32,
+        "outcome": "Solved"
+      }
+    },
+    {
+      "path": "vidoes/PrplLab3D-o2-v0_planner_seed-0.mp4",
+      "sha256": "70e24eed0e63ac5ce0c87f192537f8ea29872e3671516c8dc5b8f5b5e18aade8",
+      "size_bytes": 107827,
+      "mtime_ns": 1797867249361175659,
+      "video": "PrplLab3D-o2-v0_planner_seed-0.mp4",
+      "partial": false,
+      "environment": "kinder/PrplLab3D-o2-v0",
+      "seed": 0,
+      "outcome": "success",
+      "steps": 36,
+      "max_steps": 1000,
+      "fps": 60.0,
+      "duration_seconds": 3.6,
+      "report": "vidoes/PrplLab3D-o2-v0_planner_seed-0.json",
+      "issues": [],
+      "report_data": {
+        "environment": "kinder/PrplLab3D-o2-v0",
+        "kindergarden": "0.2.5",
+        "agent": "planner",
+        "first_seed": 0,
+        "seeds": [
+          0
+        ],
+        "max_steps": 1000,
+        "workers": 1,
+        "summary": {
+          "episodes": 1,
+          "average_reward": -36.0,
+          "reward_std": 0.0,
+          "success_rate": 1.0,
+          "average_steps": 36.0
+        },
+        "episodes": [
+          {
+            "seed": 0,
+            "reward": -36.0,
+            "steps": 36,
+            "terminated": true,
+            "truncated": false
+          }
+        ]
+      },
+      "agent": "planner",
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false,
+      "failure_kind": null,
+      "ffprobe_exit_code": 0,
+      "ffprobe": {
+        "programs": [],
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 640,
+            "height": 448,
+            "avg_frame_rate": "60/1",
+            "duration": "3.600000",
+            "nb_frames": "216",
+            "nb_read_frames": "216"
+          }
+        ],
+        "format": {
+          "duration": "3.600000",
+          "size": "107827"
+        }
+      },
+      "valid_mp4": true,
+      "frames": 216,
+      "dimensions": [
+        640,
+        448
+      ],
+      "expected_frames_from_report": 216,
+      "complete": true,
+      "index_record": {
+        "environment": "kinder/PrplLab3D-o2-v0",
+        "seed": 0,
+        "fps": 60,
+        "max_steps": 1000,
+        "video": "PrplLab3D-o2-v0_planner_seed-0.mp4",
+        "report": "PrplLab3D-o2-v0_planner_seed-0.json",
+        "steps": 36,
+        "poster": "PrplLab3D-o2-v0_planner_seed-0.jpg",
+        "duration_seconds": 3.6,
+        "outcome": "Solved"
+      }
+    },
+    {
+      "path": "vidoes/PushPullHook2D-v0_planner_seed-0.mp4",
+      "sha256": "4055aceff50130020c8461c13e0749023f69239310ca0c3e85b56aa6bd0ba6ab",
+      "size_bytes": 60821,
+      "mtime_ns": 1797867249361175659,
+      "video": "PushPullHook2D-v0_planner_seed-0.mp4",
+      "partial": false,
+      "environment": "kinder/PushPullHook2D-v0",
+      "seed": 0,
+      "outcome": "success",
+      "steps": 39,
+      "max_steps": 1000,
+      "fps": 60.0,
+      "duration_seconds": 3.65,
+      "report": "vidoes/PushPullHook2D-v0_planner_seed-0.json",
+      "issues": [],
+      "report_data": {
+        "environment": "kinder/PushPullHook2D-v0",
+        "kindergarden": "0.2.5",
+        "agent": "planner",
+        "first_seed": 0,
+        "seeds": [
+          0
+        ],
+        "max_steps": 1000,
+        "workers": 1,
+        "summary": {
+          "episodes": 1,
+          "average_reward": -38.0,
+          "reward_std": 0.0,
+          "success_rate": 1.0,
+          "average_steps": 39.0
+        },
+        "episodes": [
+          {
+            "seed": 0,
+            "reward": -38.0,
+            "steps": 39,
+            "terminated": true,
+            "truncated": false
+          }
+        ]
+      },
+      "agent": "planner",
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false,
+      "failure_kind": null,
+      "ffprobe_exit_code": 0,
+      "ffprobe": {
+        "programs": [],
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1050,
+            "height": 838,
+            "avg_frame_rate": "60/1",
+            "duration": "3.650000",
+            "nb_frames": "219",
+            "nb_read_frames": "219"
+          }
+        ],
+        "format": {
+          "duration": "3.650000",
+          "size": "60821"
+        }
+      },
+      "valid_mp4": true,
+      "frames": 219,
+      "dimensions": [
+        1050,
+        838
+      ],
+      "expected_frames_from_report": 219,
+      "complete": true,
+      "index_record": {
+        "environment": "kinder/PushPullHook2D-v0",
+        "seed": 0,
+        "fps": 60,
+        "max_steps": 1000,
+        "video": "PushPullHook2D-v0_planner_seed-0.mp4",
+        "report": "PushPullHook2D-v0_planner_seed-0.json",
+        "steps": 39,
+        "poster": "PushPullHook2D-v0_planner_seed-0.jpg",
+        "duration_seconds": 3.65,
+        "outcome": "Solved"
+      }
+    },
+    {
+      "path": "vidoes/Rearrange3D-o2-put_the_boxed_drink_on_the_left_and_the_can_on_the_right_side_of_the_bowl-v0_planner_seed-0.mp4",
+      "sha256": "3fcb389a89859f58529d920342e30f3df9c28b786f7fd242ad80be2b217fe306",
+      "size_bytes": 605620,
+      "mtime_ns": 1797867249363175719,
+      "video": "Rearrange3D-o2-put_the_boxed_drink_on_the_left_and_the_can_on_the_right_side_of_the_bowl-v0_planner_seed-0.mp4",
+      "partial": false,
+      "environment": "kinder/Rearrange3D-o2-put_the_boxed_drink_on_the_left_and_the_can_on_the_right_side_of_the_bowl-v0",
+      "seed": 0,
+      "outcome": "success",
+      "steps": 423,
+      "max_steps": 1000,
+      "fps": 60.0,
+      "duration_seconds": 10.05,
+      "report": "vidoes/Rearrange3D-o2-put_the_boxed_drink_on_the_left_and_the_can_on_the_right_side_of_the_bowl-v0_planner_seed-0.json",
+      "issues": [],
+      "report_data": {
+        "environment": "kinder/Rearrange3D-o2-put_the_boxed_drink_on_the_left_and_the_can_on_the_right_side_of_the_bowl-v0",
+        "kindergarden": "0.2.5",
+        "agent": "planner",
+        "first_seed": 0,
+        "seeds": [
+          0
+        ],
+        "max_steps": 1000,
+        "workers": 1,
+        "summary": {
+          "episodes": 1,
+          "average_reward": -423.0,
+          "reward_std": 0.0,
+          "success_rate": 1.0,
+          "average_steps": 423.0
+        },
+        "episodes": [
+          {
+            "seed": 0,
+            "reward": -423.0,
+            "steps": 423,
+            "terminated": true,
+            "truncated": false
+          }
+        ]
+      },
+      "agent": "planner",
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false,
+      "failure_kind": null,
+      "ffprobe_exit_code": 0,
+      "ffprobe": {
+        "programs": [],
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 640,
+            "height": 568,
+            "avg_frame_rate": "60/1",
+            "duration": "10.050000",
+            "nb_frames": "603",
+            "nb_read_frames": "603"
+          }
+        ],
+        "format": {
+          "duration": "10.050000",
+          "size": "605620"
+        }
+      },
+      "valid_mp4": true,
+      "frames": 603,
+      "dimensions": [
+        640,
+        568
+      ],
+      "expected_frames_from_report": 603,
+      "complete": true,
+      "index_record": {
+        "environment": "kinder/Rearrange3D-o2-put_the_boxed_drink_on_the_left_and_the_can_on_the_right_side_of_the_bowl-v0",
+        "seed": 0,
+        "fps": 60,
+        "max_steps": 1000,
+        "video": "Rearrange3D-o2-put_the_boxed_drink_on_the_left_and_the_can_on_the_right_side_of_the_bowl-v0_planner_seed-0.mp4",
+        "report": "Rearrange3D-o2-put_the_boxed_drink_on_the_left_and_the_can_on_the_right_side_of_the_bowl-v0_planner_seed-0.json",
+        "steps": 423,
+        "poster": "Rearrange3D-o2-put_the_boxed_drink_on_the_left_and_the_can_on_the_right_side_of_the_bowl-v0_planner_seed-0.jpg",
+        "duration_seconds": 10.05,
+        "outcome": "Solved"
+      }
+    },
+    {
+      "path": "vidoes/ScoopPour3D-o10-v0_planner_seed-0.mp4",
+      "sha256": "0bf65ddbefb6ea59fe634e7a2cda054c252ca34ee31b0d9fa482f9b4517e9efb",
+      "size_bytes": 804518,
+      "mtime_ns": 1797867249365175779,
+      "video": "ScoopPour3D-o10-v0_planner_seed-0.mp4",
+      "partial": false,
+      "environment": "kinder/ScoopPour3D-o10-v0",
+      "seed": 0,
+      "outcome": "success",
+      "steps": 466,
+      "max_steps": 1000,
+      "fps": 60.0,
+      "duration_seconds": 10.767,
+      "report": "vidoes/ScoopPour3D-o10-v0_planner_seed-0.json",
+      "issues": [],
+      "report_data": {
+        "environment": "kinder/ScoopPour3D-o10-v0",
+        "kindergarden": "0.2.5",
+        "agent": "planner",
+        "first_seed": 0,
+        "seeds": [
+          0
+        ],
+        "max_steps": 1000,
+        "workers": 1,
+        "summary": {
+          "episodes": 1,
+          "average_reward": -466.0,
+          "reward_std": 0.0,
+          "success_rate": 1.0,
+          "average_steps": 466.0
+        },
+        "episodes": [
+          {
+            "seed": 0,
+            "reward": -466.0,
+            "steps": 466,
+            "terminated": true,
+            "truncated": false
+          }
+        ]
+      },
+      "agent": "planner",
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false,
+      "failure_kind": null,
+      "ffprobe_exit_code": 0,
+      "ffprobe": {
+        "programs": [],
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 640,
+            "height": 568,
+            "avg_frame_rate": "60/1",
+            "duration": "10.766667",
+            "nb_frames": "646",
+            "nb_read_frames": "646"
+          }
+        ],
+        "format": {
+          "duration": "10.767000",
+          "size": "804518"
+        }
+      },
+      "valid_mp4": true,
+      "frames": 646,
+      "dimensions": [
+        640,
+        568
+      ],
+      "expected_frames_from_report": 646,
+      "complete": true,
+      "index_record": {
+        "environment": "kinder/ScoopPour3D-o10-v0",
+        "seed": 0,
+        "fps": 60,
+        "max_steps": 1000,
+        "video": "ScoopPour3D-o10-v0_planner_seed-0.mp4",
+        "report": "ScoopPour3D-o10-v0_planner_seed-0.json",
+        "steps": 466,
+        "poster": "ScoopPour3D-o10-v0_planner_seed-0.jpg",
+        "duration_seconds": 10.77,
+        "outcome": "Solved"
+      }
+    },
+    {
+      "path": "vidoes/ScoopPour3D-o100-v0_planner_seed-0.mp4",
+      "sha256": "5a84519fa0dca4ee1e4fb50b01fd345daaec144b5d901e0ac2f9b5b603fd78bd",
+      "size_bytes": 1805299,
+      "mtime_ns": 1797867249369175900,
+      "video": "ScoopPour3D-o100-v0_planner_seed-0.mp4",
+      "partial": false,
+      "environment": "kinder/ScoopPour3D-o100-v0",
+      "seed": 0,
+      "outcome": "failure",
+      "steps": 1000,
+      "max_steps": 1000,
+      "fps": 60.0,
+      "duration_seconds": 19.667,
+      "report": "vidoes/ScoopPour3D-o100-v0_planner_seed-0.json",
+      "issues": [],
+      "report_data": {
+        "environment": "kinder/ScoopPour3D-o100-v0",
+        "kindergarden": "0.2.5",
+        "agent": "planner",
+        "first_seed": 0,
+        "seeds": [
+          0
+        ],
+        "max_steps": 1000,
+        "workers": 1,
+        "summary": {
+          "episodes": 1,
+          "average_reward": -1000.0,
+          "reward_std": 0.0,
+          "success_rate": 0.0,
+          "average_steps": 1000.0
+        },
+        "episodes": [
+          {
+            "seed": 0,
+            "reward": -1000.0,
+            "steps": 1000,
+            "terminated": false,
+            "truncated": true
+          }
+        ]
+      },
+      "agent": "planner",
+      "terminated": false,
+      "truncated": true,
+      "timed_out": false,
+      "failure_kind": "step_limit",
+      "ffprobe_exit_code": 0,
+      "ffprobe": {
+        "programs": [],
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 640,
+            "height": 568,
+            "avg_frame_rate": "60/1",
+            "duration": "19.666667",
+            "nb_frames": "1180",
+            "nb_read_frames": "1180"
+          }
+        ],
+        "format": {
+          "duration": "19.667000",
+          "size": "1805299"
+        }
+      },
+      "valid_mp4": true,
+      "frames": 1180,
+      "dimensions": [
+        640,
+        568
+      ],
+      "expected_frames_from_report": 1180,
+      "complete": true,
+      "index_record": {
+        "environment": "kinder/ScoopPour3D-o100-v0",
+        "seed": 0,
+        "fps": 60,
+        "max_steps": 1000,
+        "video": "ScoopPour3D-o100-v0_planner_seed-0.mp4",
+        "report": "ScoopPour3D-o100-v0_planner_seed-0.json",
+        "steps": 1000,
+        "poster": "ScoopPour3D-o100-v0_planner_seed-0.jpg",
+        "duration_seconds": 19.67,
+        "outcome": "Incomplete (step limit)"
+      }
+    },
+    {
+      "path": "vidoes/Shelf3D-o2-v0_planner_seed-0.mp4",
+      "sha256": "02b276f207eb9bee02a77d0c8c0d440a8fc625f72801b352e351c3431eecd396",
+      "size_bytes": 587833,
+      "mtime_ns": 1797867249371175960,
+      "video": "Shelf3D-o2-v0_planner_seed-0.mp4",
+      "partial": false,
+      "environment": "kinder/Shelf3D-o2-v0",
+      "seed": 0,
+      "outcome": "success",
+      "steps": 591,
+      "max_steps": 1000,
+      "fps": 60.0,
+      "duration_seconds": 12.85,
+      "report": "vidoes/Shelf3D-o2-v0_planner_seed-0.json",
+      "issues": [],
+      "report_data": {
+        "environment": "kinder/Shelf3D-o2-v0",
+        "kindergarden": "0.2.5",
+        "agent": "planner",
+        "first_seed": 0,
+        "seeds": [
+          0
+        ],
+        "max_steps": 1000,
+        "workers": 1,
+        "summary": {
+          "episodes": 1,
+          "average_reward": -591.0,
+          "reward_std": 0.0,
+          "success_rate": 1.0,
+          "average_steps": 591.0
+        },
+        "episodes": [
+          {
+            "seed": 0,
+            "reward": -591.0,
+            "steps": 591,
+            "terminated": true,
+            "truncated": false
+          }
+        ]
+      },
+      "agent": "planner",
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false,
+      "failure_kind": null,
+      "ffprobe_exit_code": 0,
+      "ffprobe": {
+        "programs": [],
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 640,
+            "height": 568,
+            "avg_frame_rate": "60/1",
+            "duration": "12.850000",
+            "nb_frames": "771",
+            "nb_read_frames": "771"
+          }
+        ],
+        "format": {
+          "duration": "12.850000",
+          "size": "587833"
+        }
+      },
+      "valid_mp4": true,
+      "frames": 771,
+      "dimensions": [
+        640,
+        568
+      ],
+      "expected_frames_from_report": 771,
+      "complete": true,
+      "index_record": {
+        "environment": "kinder/Shelf3D-o2-v0",
+        "seed": 0,
+        "fps": 60,
+        "max_steps": 1000,
+        "video": "Shelf3D-o2-v0_planner_seed-0.mp4",
+        "report": "Shelf3D-o2-v0_planner_seed-0.json",
+        "steps": 591,
+        "poster": "Shelf3D-o2-v0_planner_seed-0.jpg",
+        "duration_seconds": 12.85,
+        "outcome": "Solved"
+      }
+    },
+    {
+      "path": "vidoes/SortClutteredBlocks3D-o4-sort_the_cluttered_blocks_into_bins-v0_planner_seed-0.mp4",
+      "sha256": "54864fd48dd383f2533bd5e3760959d84d8d1b7b35ddceb3f1a66eb8e518e597",
+      "size_bytes": 580733,
+      "mtime_ns": 1797867249372175990,
+      "video": "SortClutteredBlocks3D-o4-sort_the_cluttered_blocks_into_bins-v0_planner_seed-0.mp4",
+      "partial": false,
+      "environment": "kinder/SortClutteredBlocks3D-o4-sort_the_cluttered_blocks_into_bins-v0",
+      "seed": 0,
+      "outcome": "success",
+      "steps": 426,
+      "max_steps": 1000,
+      "fps": 60.0,
+      "duration_seconds": 10.1,
+      "report": "vidoes/SortClutteredBlocks3D-o4-sort_the_cluttered_blocks_into_bins-v0_planner_seed-0.json",
+      "issues": [],
+      "report_data": {
+        "environment": "kinder/SortClutteredBlocks3D-o4-sort_the_cluttered_blocks_into_bins-v0",
+        "kindergarden": "0.2.5",
+        "agent": "planner",
+        "first_seed": 0,
+        "seeds": [
+          0
+        ],
+        "max_steps": 1000,
+        "workers": 1,
+        "summary": {
+          "episodes": 1,
+          "average_reward": -426.0,
+          "reward_std": 0.0,
+          "success_rate": 1.0,
+          "average_steps": 426.0
+        },
+        "episodes": [
+          {
+            "seed": 0,
+            "reward": -426.0,
+            "steps": 426,
+            "terminated": true,
+            "truncated": false
+          }
+        ]
+      },
+      "agent": "planner",
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false,
+      "failure_kind": null,
+      "ffprobe_exit_code": 0,
+      "ffprobe": {
+        "programs": [],
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 640,
+            "height": 568,
+            "avg_frame_rate": "60/1",
+            "duration": "10.100000",
+            "nb_frames": "606",
+            "nb_read_frames": "606"
+          }
+        ],
+        "format": {
+          "duration": "10.100000",
+          "size": "580733"
+        }
+      },
+      "valid_mp4": true,
+      "frames": 606,
+      "dimensions": [
+        640,
+        568
+      ],
+      "expected_frames_from_report": 606,
+      "complete": true,
+      "index_record": {
+        "environment": "kinder/SortClutteredBlocks3D-o4-sort_the_cluttered_blocks_into_bins-v0",
+        "seed": 0,
+        "fps": 60,
+        "max_steps": 1000,
+        "video": "SortClutteredBlocks3D-o4-sort_the_cluttered_blocks_into_bins-v0_planner_seed-0.mp4",
+        "report": "SortClutteredBlocks3D-o4-sort_the_cluttered_blocks_into_bins-v0_planner_seed-0.json",
+        "steps": 426,
+        "poster": "SortClutteredBlocks3D-o4-sort_the_cluttered_blocks_into_bins-v0_planner_seed-0.jpg",
+        "duration_seconds": 10.1,
+        "outcome": "Solved"
+      }
+    },
+    {
+      "path": "vidoes/StickButton2D-b3-v0_planner_seed-0.mp4",
+      "sha256": "49fa5d4dd08d48cbef1737f7b33e0e923c995890bd20bf4d675239442f862019",
+      "size_bytes": 96063,
+      "mtime_ns": 1797867249373176020,
+      "video": "StickButton2D-b3-v0_planner_seed-0.mp4",
+      "partial": false,
+      "environment": "kinder/StickButton2D-b3-v0",
+      "seed": 0,
+      "outcome": "success",
+      "steps": 99,
+      "max_steps": 1000,
+      "fps": 60.0,
+      "duration_seconds": 4.65,
+      "report": "vidoes/StickButton2D-b3-v0_planner_seed-0.json",
+      "issues": [],
+      "report_data": {
+        "environment": "kinder/StickButton2D-b3-v0",
+        "kindergarden": "0.2.5",
+        "agent": "planner",
+        "first_seed": 0,
+        "seeds": [
+          0
+        ],
+        "max_steps": 1000,
+        "workers": 1,
+        "summary": {
+          "episodes": 1,
+          "average_reward": -98.0,
+          "reward_std": 0.0,
+          "success_rate": 1.0,
+          "average_steps": 99.0
+        },
+        "episodes": [
+          {
+            "seed": 0,
+            "reward": -98.0,
+            "steps": 99,
+            "terminated": true,
+            "truncated": false
+          }
+        ]
+      },
+      "agent": "planner",
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false,
+      "failure_kind": null,
+      "ffprobe_exit_code": 0,
+      "ffprobe": {
+        "programs": [],
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1050,
+            "height": 838,
+            "avg_frame_rate": "60/1",
+            "duration": "4.650000",
+            "nb_frames": "279",
+            "nb_read_frames": "279"
+          }
+        ],
+        "format": {
+          "duration": "4.650000",
+          "size": "96063"
+        }
+      },
+      "valid_mp4": true,
+      "frames": 279,
+      "dimensions": [
+        1050,
+        838
+      ],
+      "expected_frames_from_report": 279,
+      "complete": true,
+      "index_record": {
+        "environment": "kinder/StickButton2D-b3-v0",
+        "seed": 0,
+        "fps": 60,
+        "max_steps": 1000,
+        "video": "StickButton2D-b3-v0_planner_seed-0.mp4",
+        "report": "StickButton2D-b3-v0_planner_seed-0.json",
+        "steps": 99,
+        "poster": "StickButton2D-b3-v0_planner_seed-0.jpg",
+        "duration_seconds": 4.65,
+        "outcome": "Solved"
+      }
+    },
+    {
+      "path": "vidoes/SweepIntoDrawer3D-o5-v0_planner_seed-0.mp4",
+      "sha256": "8ee9e077bf1dda8aa2b6eb81e77ff9cf7b4f1f86e2ed91e2317a3de73964b5a7",
+      "size_bytes": 577849,
+      "mtime_ns": 1797867249374176050,
+      "video": "SweepIntoDrawer3D-o5-v0_planner_seed-0.mp4",
+      "partial": false,
+      "environment": "kinder/SweepIntoDrawer3D-o5-v0",
+      "seed": 0,
+      "outcome": "success",
+      "steps": 561,
+      "max_steps": 1000,
+      "fps": 60.0,
+      "duration_seconds": 12.35,
+      "report": "vidoes/SweepIntoDrawer3D-o5-v0_planner_seed-0.json",
+      "issues": [],
+      "report_data": {
+        "environment": "kinder/SweepIntoDrawer3D-o5-v0",
+        "kindergarden": "0.2.5",
+        "agent": "planner",
+        "first_seed": 0,
+        "seeds": [
+          0
+        ],
+        "max_steps": 1000,
+        "workers": 1,
+        "summary": {
+          "episodes": 1,
+          "average_reward": -561.0,
+          "reward_std": 0.0,
+          "success_rate": 1.0,
+          "average_steps": 561.0
+        },
+        "episodes": [
+          {
+            "seed": 0,
+            "reward": -561.0,
+            "steps": 561,
+            "terminated": true,
+            "truncated": false
+          }
+        ]
+      },
+      "agent": "planner",
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false,
+      "failure_kind": null,
+      "ffprobe_exit_code": 0,
+      "ffprobe": {
+        "programs": [],
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 640,
+            "height": 568,
+            "avg_frame_rate": "60/1",
+            "duration": "12.350000",
+            "nb_frames": "741",
+            "nb_read_frames": "741"
+          }
+        ],
+        "format": {
+          "duration": "12.350000",
+          "size": "577849"
+        }
+      },
+      "valid_mp4": true,
+      "frames": 741,
+      "dimensions": [
+        640,
+        568
+      ],
+      "expected_frames_from_report": 741,
+      "complete": true,
+      "index_record": {
+        "environment": "kinder/SweepIntoDrawer3D-o5-v0",
+        "seed": 0,
+        "fps": 60,
+        "max_steps": 1000,
+        "video": "SweepIntoDrawer3D-o5-v0_planner_seed-0.mp4",
+        "report": "SweepIntoDrawer3D-o5-v0_planner_seed-0.json",
+        "steps": 561,
+        "poster": "SweepIntoDrawer3D-o5-v0_planner_seed-0.jpg",
+        "duration_seconds": 12.35,
+        "outcome": "Solved"
+      }
+    },
+    {
+      "path": "vidoes/Table3D-o2-v0_planner_seed-0.mp4",
+      "sha256": "b5ee0325db8a1ed027f2b6a64242b220f5f201a8a9e2018c90dd570f8e55d6df",
+      "size_bytes": 72609,
+      "mtime_ns": 1797867249375176081,
+      "video": "Table3D-o2-v0_planner_seed-0.mp4",
+      "partial": false,
+      "environment": "kinder/Table3D-o2-v0",
+      "seed": 0,
+      "outcome": "success",
+      "steps": 6,
+      "max_steps": 1000,
+      "fps": 60.0,
+      "duration_seconds": 3.1,
+      "report": "vidoes/Table3D-o2-v0_planner_seed-0.json",
+      "issues": [],
+      "report_data": {
+        "environment": "kinder/Table3D-o2-v0",
+        "kindergarden": "0.2.5",
+        "agent": "planner",
+        "first_seed": 0,
+        "seeds": [
+          0
+        ],
+        "max_steps": 1000,
+        "workers": 1,
+        "summary": {
+          "episodes": 1,
+          "average_reward": -6.0,
+          "reward_std": 0.0,
+          "success_rate": 1.0,
+          "average_steps": 6.0
+        },
+        "episodes": [
+          {
+            "seed": 0,
+            "reward": -6.0,
+            "steps": 6,
+            "terminated": true,
+            "truncated": false
+          }
+        ]
+      },
+      "agent": "planner",
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false,
+      "failure_kind": null,
+      "ffprobe_exit_code": 0,
+      "ffprobe": {
+        "programs": [],
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 640,
+            "height": 448,
+            "avg_frame_rate": "60/1",
+            "duration": "3.100000",
+            "nb_frames": "186",
+            "nb_read_frames": "186"
+          }
+        ],
+        "format": {
+          "duration": "3.100000",
+          "size": "72609"
+        }
+      },
+      "valid_mp4": true,
+      "frames": 186,
+      "dimensions": [
+        640,
+        448
+      ],
+      "expected_frames_from_report": 186,
+      "complete": true,
+      "index_record": {
+        "environment": "kinder/Table3D-o2-v0",
+        "seed": 0,
+        "fps": 60,
+        "max_steps": 1000,
+        "video": "Table3D-o2-v0_planner_seed-0.mp4",
+        "report": "Table3D-o2-v0_planner_seed-0.json",
+        "steps": 6,
+        "poster": "Table3D-o2-v0_planner_seed-0.jpg",
+        "duration_seconds": 3.1,
+        "outcome": "Solved"
+      }
+    },
+    {
+      "path": "vidoes/Tossing3D-o1-v0_planner_seed-0.mp4",
+      "sha256": "a7ddf941100ee79631dede08845aff27939a42511acdbf7d93b97df57b0096b9",
+      "size_bytes": 435589,
+      "mtime_ns": 1797867249376176111,
+      "video": "Tossing3D-o1-v0_planner_seed-0.mp4",
+      "partial": false,
+      "environment": "kinder/Tossing3D-o1-v0",
+      "seed": 0,
+      "outcome": "success",
+      "steps": 375,
+      "max_steps": 1000,
+      "fps": 60.0,
+      "duration_seconds": 9.25,
+      "report": "vidoes/Tossing3D-o1-v0_planner_seed-0.json",
+      "issues": [],
+      "report_data": {
+        "environment": "kinder/Tossing3D-o1-v0",
+        "kindergarden": "0.2.5",
+        "agent": "planner",
+        "first_seed": 0,
+        "seeds": [
+          0
+        ],
+        "max_steps": 1000,
+        "workers": 1,
+        "summary": {
+          "episodes": 1,
+          "average_reward": -375.0,
+          "reward_std": 0.0,
+          "success_rate": 1.0,
+          "average_steps": 375.0
+        },
+        "episodes": [
+          {
+            "seed": 0,
+            "reward": -375.0,
+            "steps": 375,
+            "terminated": true,
+            "truncated": false
+          }
+        ]
+      },
+      "agent": "planner",
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false,
+      "failure_kind": null,
+      "ffprobe_exit_code": 0,
+      "ffprobe": {
+        "programs": [],
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 640,
+            "height": 568,
+            "avg_frame_rate": "60/1",
+            "duration": "9.250000",
+            "nb_frames": "555",
+            "nb_read_frames": "555"
+          }
+        ],
+        "format": {
+          "duration": "9.250000",
+          "size": "435589"
+        }
+      },
+      "valid_mp4": true,
+      "frames": 555,
+      "dimensions": [
+        640,
+        568
+      ],
+      "expected_frames_from_report": 555,
+      "complete": true,
+      "index_record": {
+        "environment": "kinder/Tossing3D-o1-v0",
+        "seed": 0,
+        "fps": 60,
+        "max_steps": 1000,
+        "video": "Tossing3D-o1-v0_planner_seed-0.mp4",
+        "report": "Tossing3D-o1-v0_planner_seed-0.json",
+        "steps": 375,
+        "poster": "Tossing3D-o1-v0_planner_seed-0.jpg",
+        "duration_seconds": 9.25,
+        "outcome": "Solved"
+      }
+    },
+    {
+      "path": "vidoes/Transport3D-o2-v0_planner_seed-0.mp4",
+      "sha256": "abe6c8e9a6b67b10a6c931dade67afb0f5692eb63c0807a2615266f3c132ea05",
+      "size_bytes": 316438,
+      "mtime_ns": 1797867249376176111,
+      "video": "Transport3D-o2-v0_planner_seed-0.mp4",
+      "partial": false,
+      "environment": "kinder/Transport3D-o2-v0",
+      "seed": 0,
+      "outcome": "success",
+      "steps": 77,
+      "max_steps": 1000,
+      "fps": 60.0,
+      "duration_seconds": 4.284,
+      "report": "vidoes/Transport3D-o2-v0_planner_seed-0.json",
+      "issues": [],
+      "report_data": {
+        "environment": "kinder/Transport3D-o2-v0",
+        "kindergarden": "0.2.5",
+        "agent": "planner",
+        "first_seed": 0,
+        "seeds": [
+          0
+        ],
+        "max_steps": 1000,
+        "workers": 1,
+        "summary": {
+          "episodes": 1,
+          "average_reward": -77.0,
+          "reward_std": 0.0,
+          "success_rate": 1.0,
+          "average_steps": 77.0
+        },
+        "episodes": [
+          {
+            "seed": 0,
+            "reward": -77.0,
+            "steps": 77,
+            "terminated": true,
+            "truncated": false
+          }
+        ]
+      },
+      "agent": "planner",
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false,
+      "failure_kind": null,
+      "ffprobe_exit_code": 0,
+      "ffprobe": {
+        "programs": [],
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 640,
+            "height": 448,
+            "avg_frame_rate": "60/1",
+            "duration": "4.283333",
+            "nb_frames": "257",
+            "nb_read_frames": "257"
+          }
+        ],
+        "format": {
+          "duration": "4.284000",
+          "size": "316438"
+        }
+      },
+      "valid_mp4": true,
+      "frames": 257,
+      "dimensions": [
+        640,
+        448
+      ],
+      "expected_frames_from_report": 257,
+      "complete": true,
+      "index_record": {
+        "environment": "kinder/Transport3D-o2-v0",
+        "seed": 0,
+        "fps": 60,
+        "max_steps": 1000,
+        "video": "Transport3D-o2-v0_planner_seed-0.mp4",
+        "report": "Transport3D-o2-v0_planner_seed-0.json",
+        "steps": 77,
+        "poster": "Transport3D-o2-v0_planner_seed-0.jpg",
+        "duration_seconds": 4.28,
+        "outcome": "Solved"
+      }
+    },
+    {
+      "path": "vidoes/VegaMotion3D-v0_planner_seed-0.mp4",
+      "sha256": "0c749890da2197abed7fd9c43d2edb768b8631b6d419f1fdb1c21f08ece01373",
+      "size_bytes": 26216,
+      "mtime_ns": 1797867249377176141,
+      "video": "VegaMotion3D-v0_planner_seed-0.mp4",
+      "partial": false,
+      "environment": "kinder/VegaMotion3D-v0",
+      "seed": 0,
+      "outcome": "success",
+      "steps": 2,
+      "max_steps": 1000,
+      "fps": 60.0,
+      "duration_seconds": 3.034,
+      "report": "vidoes/VegaMotion3D-v0_planner_seed-0.json",
+      "issues": [],
+      "report_data": {
+        "environment": "kinder/VegaMotion3D-v0",
+        "kindergarden": "0.2.5",
+        "agent": "planner",
+        "first_seed": 0,
+        "seeds": [
+          0
+        ],
+        "max_steps": 1000,
+        "workers": 1,
+        "summary": {
+          "episodes": 1,
+          "average_reward": -2.0,
+          "reward_std": 0.0,
+          "success_rate": 1.0,
+          "average_steps": 2.0
+        },
+        "episodes": [
+          {
+            "seed": 0,
+            "reward": -2.0,
+            "steps": 2,
+            "terminated": true,
+            "truncated": false
+          }
+        ]
+      },
+      "agent": "planner",
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false,
+      "failure_kind": null,
+      "ffprobe_exit_code": 0,
+      "ffprobe": {
+        "programs": [],
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 640,
+            "height": 448,
+            "avg_frame_rate": "60/1",
+            "duration": "3.033333",
+            "nb_frames": "182",
+            "nb_read_frames": "182"
+          }
+        ],
+        "format": {
+          "duration": "3.034000",
+          "size": "26216"
+        }
+      },
+      "valid_mp4": true,
+      "frames": 182,
+      "dimensions": [
+        640,
+        448
+      ],
+      "expected_frames_from_report": 182,
+      "complete": true,
+      "index_record": {
+        "environment": "kinder/VegaMotion3D-v0",
+        "seed": 0,
+        "fps": 60,
+        "max_steps": 1000,
+        "video": "VegaMotion3D-v0_planner_seed-0.mp4",
+        "report": "VegaMotion3D-v0_planner_seed-0.json",
+        "steps": 2,
+        "poster": "VegaMotion3D-v0_planner_seed-0.jpg",
+        "duration_seconds": 3.03,
+        "outcome": "Solved"
+      }
+    },
+    {
+      "path": "vidoes/VegaPickPlace3D-v0_planner_seed-0.mp4",
+      "sha256": "cfa4b29a72642c54d6c7fd48a76021489f722d1fc0a0e7ed19fe39436da0a0c1",
+      "size_bytes": 36507,
+      "mtime_ns": 1797867249377176141,
+      "video": "VegaPickPlace3D-v0_planner_seed-0.mp4",
+      "partial": false,
+      "environment": "kinder/VegaPickPlace3D-v0",
+      "seed": 0,
+      "outcome": "success",
+      "steps": 17,
+      "max_steps": 1000,
+      "fps": 60.0,
+      "duration_seconds": 3.284,
+      "report": "vidoes/VegaPickPlace3D-v0_planner_seed-0.json",
+      "issues": [],
+      "report_data": {
+        "environment": "kinder/VegaPickPlace3D-v0",
+        "kindergarden": "0.2.5",
+        "agent": "planner",
+        "first_seed": 0,
+        "seeds": [
+          0
+        ],
+        "max_steps": 1000,
+        "workers": 1,
+        "summary": {
+          "episodes": 1,
+          "average_reward": -17.0,
+          "reward_std": 0.0,
+          "success_rate": 1.0,
+          "average_steps": 17.0
+        },
+        "episodes": [
+          {
+            "seed": 0,
+            "reward": -17.0,
+            "steps": 17,
+            "terminated": true,
+            "truncated": false
+          }
+        ]
+      },
+      "agent": "planner",
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false,
+      "failure_kind": null,
+      "ffprobe_exit_code": 0,
+      "ffprobe": {
+        "programs": [],
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 640,
+            "height": 448,
+            "avg_frame_rate": "60/1",
+            "duration": "3.283333",
+            "nb_frames": "197",
+            "nb_read_frames": "197"
+          }
+        ],
+        "format": {
+          "duration": "3.284000",
+          "size": "36507"
+        }
+      },
+      "valid_mp4": true,
+      "frames": 197,
+      "dimensions": [
+        640,
+        448
+      ],
+      "expected_frames_from_report": 197,
+      "complete": true,
+      "index_record": {
+        "environment": "kinder/VegaPickPlace3D-v0",
+        "seed": 0,
+        "fps": 60,
+        "max_steps": 1000,
+        "video": "VegaPickPlace3D-v0_planner_seed-0.mp4",
+        "report": "VegaPickPlace3D-v0_planner_seed-0.json",
+        "steps": 17,
+        "poster": "VegaPickPlace3D-v0_planner_seed-0.jpg",
+        "duration_seconds": 3.28,
+        "outcome": "Solved"
+      }
+    },
+    {
+      "path": "vidoes/tmpsgrc38i5.partial.mp4",
+      "sha256": "2c414f225c07cf256d18258a4601cb03eb9c82940d4f2859a3fb3a75ddee870c",
+      "size_bytes": 262192,
+      "mtime_ns": 1797867249377176141,
+      "video": "tmpsgrc38i5.partial.mp4",
+      "partial": true,
+      "environment": null,
+      "seed": null,
+      "outcome": "unknown",
+      "steps": null,
+      "max_steps": null,
+      "fps": null,
+      "duration_seconds": null,
+      "report": null,
+      "issues": [
+        "No associated JSON rollout report",
+        "Partial output, not a completed recording"
+      ],
+      "ffprobe_exit_code": 1,
+      "probe_errors": "[mov,mp4,m4a,3gp,3g2,mj2 @ 0x55b95ae9b5c0] moov atom not found\n/home/constantinos/code/playground/vidoes/tmpsgrc38i5.partial.mp4: Invalid data found when processing input",
+      "ffprobe": {},
+      "valid_mp4": false,
+      "complete": false
+    }
+  ],
+  "original_files": [
+    {
+      "path": "vidoes/BalanceBeam3D-o3-v0_planner_seed-0.jpg",
+      "sha256": "de9e78a945f548f3a36f99036693b2c3c800829cc748b22c5e83319968841ead",
+      "size_bytes": 23008,
+      "mtime_ns": 1797867249349175297
+    },
+    {
+      "path": "vidoes/BalanceBeam3D-o3-v0_planner_seed-0.json",
+      "sha256": "7cb77d0fe8f17d349b85f41b77d66debe8d1cb7cd7374d2badb6731d337bedf8",
+      "size_bytes": 468,
+      "mtime_ns": 1797867249349175297
+    },
+    {
+      "path": "vidoes/BalanceBeam3D-o3-v0_planner_seed-0.log",
+      "sha256": "b78731ece88d1cf667afff26575e0d3d3e551bdc23552027ccf7f816cdb7a93e",
+      "size_bytes": 703,
+      "mtime_ns": 1797867249349175297
+    },
+    {
+      "path": "vidoes/BalanceBeam3D-o3-v0_planner_seed-0.mp4",
+      "sha256": "a1639330038f6483d0096cd01f624b697a9137e70bcb6e42f265d4677c503f81",
+      "size_bytes": 906397,
+      "mtime_ns": 1797867249351175357
+    },
+    {
+      "path": "vidoes/BaseMotion3D-v0_planner_seed-0.jpg",
+      "sha256": "54e87451071d117421a161f827cc46b7019a8a9238b66debd32b2efe825fcc00",
+      "size_bytes": 36461,
+      "mtime_ns": 1797867249352175387
+    },
+    {
+      "path": "vidoes/BaseMotion3D-v0_planner_seed-0.json",
+      "sha256": "84f008787d93fdd2dd37b9780c6e551c332d34c14b0c6561373c8fc17c59d3f9",
+      "size_bytes": 456,
+      "mtime_ns": 1797867249352175387
+    },
+    {
+      "path": "vidoes/BaseMotion3D-v0_planner_seed-0.log",
+      "sha256": "bd0fc4b9503c32a1b1c611f667b76756f98b90023391d96760660fac287e28b1",
+      "size_bytes": 819,
+      "mtime_ns": 1797867249352175387
+    },
+    {
+      "path": "vidoes/BaseMotion3D-v0_planner_seed-0.mp4",
+      "sha256": "f37449f687c6d7960d9ed2e842f98859234484cd99cc3e1637fbe2ed2c0eac88",
+      "size_bytes": 77224,
+      "mtime_ns": 1797867249352175387
+    },
+    {
+      "path": "vidoes/ClutteredRetrieval2D-o10-v0_planner_seed-0.jpg",
+      "sha256": "39d7157fd905513e5fab10be767dbdacface9f8b7194fb1b21a9f056a7febed4",
+      "size_bytes": 38678,
+      "mtime_ns": 1797867249352175387
+    },
+    {
+      "path": "vidoes/ClutteredRetrieval2D-o10-v0_planner_seed-0.json",
+      "sha256": "c575830e1b4032b9eb2d92576b3fc3021d0f653edb425c5396fcacb861d9f1c0",
+      "size_bytes": 472,
+      "mtime_ns": 1797867249352175387
+    },
+    {
+      "path": "vidoes/ClutteredRetrieval2D-o10-v0_planner_seed-0.log",
+      "sha256": "e37e1ae8b57828b529d26f86aaab971b37f9a33e0e143e0350a5980cab9f249e",
+      "size_bytes": 622,
+      "mtime_ns": 1797867249352175387
+    },
+    {
+      "path": "vidoes/ClutteredRetrieval2D-o10-v0_planner_seed-0.mp4",
+      "sha256": "d8e9e4bbc7113322c9876233994144628c2cd5eb3821a3afdbc846ab7008df3e",
+      "size_bytes": 66309,
+      "mtime_ns": 1797867249352175387
+    },
+    {
+      "path": "vidoes/ClutteredStorage2D-b7-v0_planner_seed-0.jpg",
+      "sha256": "1f565591e428b4b7075ab85d3a96a05ef987e179cbd676806292b621af2ca3e1",
+      "size_bytes": 57753,
+      "mtime_ns": 1797867249352175387
+    },
+    {
+      "path": "vidoes/ClutteredStorage2D-b7-v0_planner_seed-0.json",
+      "sha256": "67b9b4d393617ad2c4780361f0a1225b177081ad823bb1134f9e8d2ca2d07614",
+      "size_bytes": 473,
+      "mtime_ns": 1797867249352175387
+    },
+    {
+      "path": "vidoes/ClutteredStorage2D-b7-v0_planner_seed-0.log",
+      "sha256": "9522261712714e7e9b8ddba79596cf78e75657e049a37a8b6c64e25bf557b041",
+      "size_bytes": 671,
+      "mtime_ns": 1797867249352175387
+    },
+    {
+      "path": "vidoes/ClutteredStorage2D-b7-v0_planner_seed-0.mp4",
+      "sha256": "20d76945b239db6d145966d4fa9e8f81afae6e2c563be9949ab19b5f4235afdd",
+      "size_bytes": 362021,
+      "mtime_ns": 1797867249353175417
+    },
+    {
+      "path": "vidoes/ConstrainedCupboard3D-o1-v0_planner_seed-0.jpg",
+      "sha256": "4c1bc6948ea7edfa4c77e2f086389b9f2520b4d1b2c2d0e58040d9948fce0ae3",
+      "size_bytes": 20266,
+      "mtime_ns": 1797867249353175417
+    },
+    {
+      "path": "vidoes/ConstrainedCupboard3D-o1-v0_planner_seed-0.json",
+      "sha256": "3fd54056afafac1cfa421bf13caa065d0c2431d2aa2c9f861eee9c413327efa8",
+      "size_bytes": 476,
+      "mtime_ns": 1797867249353175417
+    },
+    {
+      "path": "vidoes/ConstrainedCupboard3D-o1-v0_planner_seed-0.log",
+      "sha256": "16d531ea889b16dfbb98ff737588ca5fc085e383196707ee0dec964b63b24ca3",
+      "size_bytes": 798,
+      "mtime_ns": 1797867249353175417
+    },
+    {
+      "path": "vidoes/ConstrainedCupboard3D-o1-v0_planner_seed-0.mp4",
+      "sha256": "f0f2c05c7b7fdd05a18791092b7a0d891c66a30720e70e34547aa61f07ddebb7",
+      "size_bytes": 224289,
+      "mtime_ns": 1797867249354175447
+    },
+    {
+      "path": "vidoes/DynObstruction2D-o2-v0_planner_seed-0.jpg",
+      "sha256": "abe1b4307fa1a3a04b7491082add17caa197f13cbdf64bf0260cd50f53073192",
+      "size_bytes": 33742,
+      "mtime_ns": 1797867249354175447
+    },
+    {
+      "path": "vidoes/DynObstruction2D-o2-v0_planner_seed-0.json",
+      "sha256": "cb37f6d970b0c3d2b70d01f001cffaed907509be2bca25c3a20c459808275e43",
+      "size_bytes": 467,
+      "mtime_ns": 1797867249354175447
+    },
+    {
+      "path": "vidoes/DynObstruction2D-o2-v0_planner_seed-0.log",
+      "sha256": "4ddc90e9302b27473dce614bfe49aa9f3717c563f45fa7025844afd732a0890a",
+      "size_bytes": 756,
+      "mtime_ns": 1797867249354175447
+    },
+    {
+      "path": "vidoes/DynObstruction2D-o2-v0_planner_seed-0.mp4",
+      "sha256": "9ecc42930661732c6fb9432929b9884f03a0ff77295be4a2af3d93d2213c1495",
+      "size_bytes": 59267,
+      "mtime_ns": 1797867249354175447
+    },
+    {
+      "path": "vidoes/DynPushPullHook2D-o1-v0_planner_seed-0.jpg",
+      "sha256": "f4f142f2c7170fe49c19044a147a270bc7118ee1d254ac896a45941e8cbe0d07",
+      "size_bytes": 50570,
+      "mtime_ns": 1797867249355175477
+    },
+    {
+      "path": "vidoes/DynPushPullHook2D-o1-v0_planner_seed-0.json",
+      "sha256": "e5622345138c944dbc0150417291fbf836fce112474f64ddb3295096c0970be8",
+      "size_bytes": 468,
+      "mtime_ns": 1797867249355175477
+    },
+    {
+      "path": "vidoes/DynPushPullHook2D-o1-v0_planner_seed-0.log",
+      "sha256": "32c76b30fbb7dd16f117cbaa7968b22a6f789952e8045f3afbb5a524f3062704",
+      "size_bytes": 737,
+      "mtime_ns": 1797867249355175477
+    },
+    {
+      "path": "vidoes/DynPushPullHook2D-o1-v0_planner_seed-0.mp4",
+      "sha256": "ac825369b0a2b2fd4ac461cd1c36b562d6e3c7f9d583c79094935dd9b5014f77",
+      "size_bytes": 144999,
+      "mtime_ns": 1797867249355175477
+    },
+    {
+      "path": "vidoes/DynPushT2D-t1-v0_planner_seed-0.jpg",
+      "sha256": "f1bc6cd3ab8b5948c68a130b9055d46b1e5332987ac4a308acae3af8bd8fe7e4",
+      "size_bytes": 16057,
+      "mtime_ns": 1797867249355175477
+    },
+    {
+      "path": "vidoes/DynPushT2D-t1-v0_planner_seed-0.json",
+      "sha256": "0516fb86f98522a8167fc626d43fa9c990eef7da83b2acb588def01ae3fed21d",
+      "size_bytes": 465,
+      "mtime_ns": 1797867249355175477
+    },
+    {
+      "path": "vidoes/DynPushT2D-t1-v0_planner_seed-0.log",
+      "sha256": "420507b1ec3b80ea1ef122819b8e3a22b9ed5fb115a5b0c6d316563a6603e7a2",
+      "size_bytes": 726,
+      "mtime_ns": 1797867249355175477
+    },
+    {
+      "path": "vidoes/DynPushT2D-t1-v0_planner_seed-0.mp4",
+      "sha256": "d07ca2971dda9906d58f916a1141a7c20835b6ed2d84b185d05c2e595b69319d",
+      "size_bytes": 102568,
+      "mtime_ns": 1797867249355175477
+    },
+    {
+      "path": "vidoes/DynScoopPour2D-o30-v0_planner_seed-0.jpg",
+      "sha256": "7cbaa453e09213eebabf52be4d2100dbc3aa873b4de0cb86a4f7892f997337dc",
+      "size_bytes": 22466,
+      "mtime_ns": 1797867249355175477
+    },
+    {
+      "path": "vidoes/DynScoopPour2D-o30-v0_planner_seed-0.json",
+      "sha256": "0ba64cd8c9bfce8ae5ab87815e95f118308b83fdd9ed8e92483ddbaa719a9cba",
+      "size_bytes": 474,
+      "mtime_ns": 1797867249355175477
+    },
+    {
+      "path": "vidoes/DynScoopPour2D-o30-v0_planner_seed-0.log",
+      "sha256": "26ef9624bface07154d285108d1a9d5efb1767d11418002e64e6a08b0551055e",
+      "size_bytes": 883,
+      "mtime_ns": 1797867249355175477
+    },
+    {
+      "path": "vidoes/DynScoopPour2D-o30-v0_planner_seed-0.mp4",
+      "sha256": "aff928da64ea0a0414f36501fdb3660f9c141eae379955336e13806e01fa64da",
+      "size_bytes": 696940,
+      "mtime_ns": 1797867249357175538
+    },
+    {
+      "path": "vidoes/Dynamo3D-o3-v0_planner_seed-0.jpg",
+      "sha256": "1ae84119f009b687c115a8b93d3ef1b49724599108d3a7b0f1bacf42c7891e20",
+      "size_bytes": 15692,
+      "mtime_ns": 1797867249357175538
+    },
+    {
+      "path": "vidoes/Dynamo3D-o3-v0_planner_seed-0.json",
+      "sha256": "a9d87778b0abb8f5321f000938b4b89c417185ab28e6a9d9658cefaf76d8910d",
+      "size_bytes": 459,
+      "mtime_ns": 1797867249358175568
+    },
+    {
+      "path": "vidoes/Dynamo3D-o3-v0_planner_seed-0.log",
+      "sha256": "fc6f0915f1f15cd378d2b1294d6dda3fa3b7949ba9f7f8e70e0d65526df5f391",
+      "size_bytes": 688,
+      "mtime_ns": 1797867249358175568
+    },
+    {
+      "path": "vidoes/Dynamo3D-o3-v0_planner_seed-0.mp4",
+      "sha256": "2c940e2e814e01f95e28e51117bc8a4804900c87a8b5354e366febfc022a7392",
+      "size_bytes": 77711,
+      "mtime_ns": 1797867249358175568
+    },
+    {
+      "path": "vidoes/KinematicShelf3D-o3-v0_planner_seed-0.jpg",
+      "sha256": "a949d57b04775aca1826fd745f5a885f89db0525871e297ebeb415aca6356af0",
+      "size_bytes": 36208,
+      "mtime_ns": 1797867249358175568
+    },
+    {
+      "path": "vidoes/KinematicShelf3D-o3-v0_planner_seed-0.json",
+      "sha256": "a922adf376ef8c82ce8e849ec975a567096e53ba529f907e926dc89610c16554",
+      "size_bytes": 467,
+      "mtime_ns": 1797867249358175568
+    },
+    {
+      "path": "vidoes/KinematicShelf3D-o3-v0_planner_seed-0.log",
+      "sha256": "32bb16b3ccd24008ad653c18ae8abcc39515e52c4dfb84cb172715e2c65d6b45",
+      "size_bytes": 878,
+      "mtime_ns": 1797867249358175568
+    },
+    {
+      "path": "vidoes/KinematicShelf3D-o3-v0_planner_seed-0.mp4",
+      "sha256": "2fbcdba7d28fb51c6cf65f9c70c2ebcbf4c7ff22eee0a6bbd9dc085592c137c1",
+      "size_bytes": 214355,
+      "mtime_ns": 1797867249358175568
+    },
+    {
+      "path": "vidoes/LimbRepositioning3D-wheelchair-left-arm-v0_planner_seed-0.jpg",
+      "sha256": "646d9353dfdd469052b741780cfdc6117bf310c071b189eea11e16bf80223ec5",
+      "size_bytes": 44464,
+      "mtime_ns": 1797867249359175598
+    },
+    {
+      "path": "vidoes/LimbRepositioning3D-wheelchair-left-arm-v0_planner_seed-0.json",
+      "sha256": "00bca38585a35982147b1997f23942caf426cb0e9247231135a74b45d6412540",
+      "size_bytes": 491,
+      "mtime_ns": 1797867249359175598
+    },
+    {
+      "path": "vidoes/LimbRepositioning3D-wheelchair-left-arm-v0_planner_seed-0.log",
+      "sha256": "9e97b902cb1e60d7ae9b8a0f0555ee45d7c97bc699e68eca4f4c8ad69ad56b72",
+      "size_bytes": 1243,
+      "mtime_ns": 1797867249359175598
+    },
+    {
+      "path": "vidoes/LimbRepositioning3D-wheelchair-left-arm-v0_planner_seed-0.mp4",
+      "sha256": "1e0b567baacdd0634354105223a4af712e0c575e5e5ad1c44d01fee46c505ffe",
+      "size_bytes": 295899,
+      "mtime_ns": 1797867249359175598
+    },
+    {
+      "path": "vidoes/Motion2D-p3-v0_planner_seed-0.jpg",
+      "sha256": "55217f119f08983a90654c794e10dc47eddba6a3a75b16bbf5ecf6453725c12d",
+      "size_bytes": 37428,
+      "mtime_ns": 1797867249359175598
+    },
+    {
+      "path": "vidoes/Motion2D-p3-v0_planner_seed-0.json",
+      "sha256": "38d1f4f75728194efabc797f3e04af2177fa5ed22a0e93395240e1a543f96bf3",
+      "size_bytes": 459,
+      "mtime_ns": 1797867249359175598
+    },
+    {
+      "path": "vidoes/Motion2D-p3-v0_planner_seed-0.log",
+      "sha256": "58bd8ff6549af2db595b0f08737dd169c04312bbf1d4c38a508d015d8e217e29",
+      "size_bytes": 579,
+      "mtime_ns": 1797867249359175598
+    },
+    {
+      "path": "vidoes/Motion2D-p3-v0_planner_seed-0.mp4",
+      "sha256": "e3fb44887fe639ed5af78eac53fb4075370022da90f7b425fcf65b06b08293cd",
+      "size_bytes": 46260,
+      "mtime_ns": 1797867249359175598
+    },
+    {
+      "path": "vidoes/Obstruction2D-o2-v0_planner_seed-0.jpg",
+      "sha256": "9fc85e7921fc82d1f589fc4d38e42c94a8d808da93b698b6a1b36e4bc74566e7",
+      "size_bytes": 17756,
+      "mtime_ns": 1797867249360175629
+    },
+    {
+      "path": "vidoes/Obstruction2D-o2-v0_planner_seed-0.json",
+      "sha256": "ec3d0d07b8232205701e70cde455f32d885771e0d7e940a6d39f585293463aec",
+      "size_bytes": 464,
+      "mtime_ns": 1797867249360175629
+    },
+    {
+      "path": "vidoes/Obstruction2D-o2-v0_planner_seed-0.log",
+      "sha256": "98b4f7e95c3795dfec1ce0c638c49f7e73f3d0bc1a40a79a74fe1cc667082fe6",
+      "size_bytes": 650,
+      "mtime_ns": 1797867249360175629
+    },
+    {
+      "path": "vidoes/Obstruction2D-o2-v0_planner_seed-0.mp4",
+      "sha256": "a63661f34f7b9ae0238287c41467c15b1092f5b43e2dcaa57def4a3e95545441",
+      "size_bytes": 57290,
+      "mtime_ns": 1797867249360175629
+    },
+    {
+      "path": "vidoes/Obstruction3D-o2-v0_planner_seed-0.jpg",
+      "sha256": "67b8b355c915b649b80fa5abc010bcbdbd978fcacc283890d6db0c29854b4204",
+      "size_bytes": 41151,
+      "mtime_ns": 1797867249360175629
+    },
+    {
+      "path": "vidoes/Obstruction3D-o2-v0_planner_seed-0.json",
+      "sha256": "f34cf58b48f7f2240ffeac9672f190613aa21a9209016b4aed6c259e6036f6cd",
+      "size_bytes": 464,
+      "mtime_ns": 1797867249360175629
+    },
+    {
+      "path": "vidoes/Obstruction3D-o2-v0_planner_seed-0.log",
+      "sha256": "4494634b7a376e6ceee80c31bafc07f797cf9e7d0cf483341a9cccfed59083d1",
+      "size_bytes": 900,
+      "mtime_ns": 1797867249360175629
+    },
+    {
+      "path": "vidoes/Obstruction3D-o2-v0_planner_seed-0.mp4",
+      "sha256": "ea082c353b927505b52a5904f7a51772a4ca61d5ef8e8f94507961357c47456f",
+      "size_bytes": 126550,
+      "mtime_ns": 1797867249360175629
+    },
+    {
+      "path": "vidoes/Packing3D-p2-v0_planner_seed-0.jpg",
+      "sha256": "53eb3caac588cdddbf99308e709afb90046d0b1751f7f23194112dee594ae544",
+      "size_bytes": 32220,
+      "mtime_ns": 1797867249360175629
+    },
+    {
+      "path": "vidoes/Packing3D-p2-v0_planner_seed-0.json",
+      "sha256": "cbda387056643876cf2eee6f1982233b974edd33d9e796d4528d1c05778d34f8",
+      "size_bytes": 460,
+      "mtime_ns": 1797867249360175629
+    },
+    {
+      "path": "vidoes/Packing3D-p2-v0_planner_seed-0.log",
+      "sha256": "07a3330d9ab6236486c1276e70de16e7c8164a2aa326bd4d215702098aa89f9e",
+      "size_bytes": 855,
+      "mtime_ns": 1797867249360175629
+    },
+    {
+      "path": "vidoes/Packing3D-p2-v0_planner_seed-0.mp4",
+      "sha256": "343d5bb10cfb256cb055b09dd7d2a1140a15ca7b785629219de1638a6105200e",
+      "size_bytes": 89340,
+      "mtime_ns": 1797867249361175659
+    },
+    {
+      "path": "vidoes/PrplLab3D-o2-v0_planner_seed-0.jpg",
+      "sha256": "4e7208fbd5b53665cc4ec6fb850f13207eb6d9fe2839f17b6a8cf26c0a80bf2a",
+      "size_bytes": 37235,
+      "mtime_ns": 1797867249361175659
+    },
+    {
+      "path": "vidoes/PrplLab3D-o2-v0_planner_seed-0.json",
+      "sha256": "6cfc172aba3c8041e03a36a1e342be4bd63a0ac81a9bda2643d35a65e1452fdc",
+      "size_bytes": 460,
+      "mtime_ns": 1797867249361175659
+    },
+    {
+      "path": "vidoes/PrplLab3D-o2-v0_planner_seed-0.log",
+      "sha256": "13595007edaa843ce756236b1c1095956ba61e4da88bfcc7804e2152fcb2a82a",
+      "size_bytes": 623,
+      "mtime_ns": 1797867249361175659
+    },
+    {
+      "path": "vidoes/PrplLab3D-o2-v0_planner_seed-0.mp4",
+      "sha256": "70e24eed0e63ac5ce0c87f192537f8ea29872e3671516c8dc5b8f5b5e18aade8",
+      "size_bytes": 107827,
+      "mtime_ns": 1797867249361175659
+    },
+    {
+      "path": "vidoes/PushPullHook2D-v0_planner_seed-0.jpg",
+      "sha256": "59260c28bd67cf531e8ab6f4b1ae02da38f335a5fd983e3c5bd183fa89a55bb6",
+      "size_bytes": 40004,
+      "mtime_ns": 1797867249361175659
+    },
+    {
+      "path": "vidoes/PushPullHook2D-v0_planner_seed-0.json",
+      "sha256": "e57129225fc3b88d0e59dee028c71b06d1f3b7e1ba0604129b826abd18423671",
+      "size_bytes": 462,
+      "mtime_ns": 1797867249361175659
+    },
+    {
+      "path": "vidoes/PushPullHook2D-v0_planner_seed-0.log",
+      "sha256": "a9b582f622c02bb3a67cbdd346d8703d655f8e4690f68d04d69e8e13a9b1181d",
+      "size_bytes": 858,
+      "mtime_ns": 1797867249361175659
+    },
+    {
+      "path": "vidoes/PushPullHook2D-v0_planner_seed-0.mp4",
+      "sha256": "4055aceff50130020c8461c13e0749023f69239310ca0c3e85b56aa6bd0ba6ab",
+      "size_bytes": 60821,
+      "mtime_ns": 1797867249361175659
+    },
+    {
+      "path": "vidoes/README.md",
+      "sha256": "cfb7b11f632276d0ac4985f6de4687b493c36e577f32f70d211236e59795e0dd",
+      "size_bytes": 3390,
+      "mtime_ns": 1797867249361175659
+    },
+    {
+      "path": "vidoes/Rearrange3D-o2-put_the_boxed_drink_on_the_left_and_the_can_on_the_right_side_of_the_bowl-v0_planner_seed-0.jpg",
+      "sha256": "5ee336afecaffed17c0b9840cb6d5ed82d7d6d8a342c75046f1c61c14a2fcd32",
+      "size_bytes": 19616,
+      "mtime_ns": 1797867249361175659
+    },
+    {
+      "path": "vidoes/Rearrange3D-o2-put_the_boxed_drink_on_the_left_and_the_can_on_the_right_side_of_the_bowl-v0_planner_seed-0.json",
+      "sha256": "b15ffb8a34de317fbb216d67dcf3f16f58cfec1af0b8084d053176be147537bf",
+      "size_bytes": 540,
+      "mtime_ns": 1797867249361175659
+    },
+    {
+      "path": "vidoes/Rearrange3D-o2-put_the_boxed_drink_on_the_left_and_the_can_on_the_right_side_of_the_bowl-v0_planner_seed-0.log",
+      "sha256": "fe4da96068bf1a1a7e03833438777045b7c431a3d980a33b79a1829436b947da",
+      "size_bytes": 995,
+      "mtime_ns": 1797867249361175659
+    },
+    {
+      "path": "vidoes/Rearrange3D-o2-put_the_boxed_drink_on_the_left_and_the_can_on_the_right_side_of_the_bowl-v0_planner_seed-0.mp4",
+      "sha256": "3fcb389a89859f58529d920342e30f3df9c28b786f7fd242ad80be2b217fe306",
+      "size_bytes": 605620,
+      "mtime_ns": 1797867249363175719
+    },
+    {
+      "path": "vidoes/ScoopPour3D-o10-v0_planner_seed-0.jpg",
+      "sha256": "f496c07745decd9e6b02b3d838b33b5b81ecb66bb9f2cee592eee6ab7e0c2912",
+      "size_bytes": 26285,
+      "mtime_ns": 1797867249363175719
+    },
+    {
+      "path": "vidoes/ScoopPour3D-o10-v0_planner_seed-0.json",
+      "sha256": "34782b726095d44e07a34703f5366775f4751495dbac66338f56b9b3dc8008b0",
+      "size_bytes": 467,
+      "mtime_ns": 1797867249363175719
+    },
+    {
+      "path": "vidoes/ScoopPour3D-o10-v0_planner_seed-0.log",
+      "sha256": "4f7435d16a24b2751b086df59475b1ac7741c009ee1dad823b50980f5faed0b8",
+      "size_bytes": 661,
+      "mtime_ns": 1797867249363175719
+    },
+    {
+      "path": "vidoes/ScoopPour3D-o10-v0_planner_seed-0.mp4",
+      "sha256": "0bf65ddbefb6ea59fe634e7a2cda054c252ca34ee31b0d9fa482f9b4517e9efb",
+      "size_bytes": 804518,
+      "mtime_ns": 1797867249365175779
+    },
+    {
+      "path": "vidoes/ScoopPour3D-o100-v0_planner_seed-0.jpg",
+      "sha256": "89c042723ee0a5a575efc565edd8a95177247b9bc9a90938e63b267372ac86b0",
+      "size_bytes": 27535,
+      "mtime_ns": 1797867249365175779
+    },
+    {
+      "path": "vidoes/ScoopPour3D-o100-v0_planner_seed-0.json",
+      "sha256": "9bc813b97d1d8b750fa5f64cc800ef16b1f21c9c7b53cc2b78dc69432bb16e33",
+      "size_bytes": 472,
+      "mtime_ns": 1797867249365175779
+    },
+    {
+      "path": "vidoes/ScoopPour3D-o100-v0_planner_seed-0.mp4",
+      "sha256": "5a84519fa0dca4ee1e4fb50b01fd345daaec144b5d901e0ac2f9b5b603fd78bd",
+      "size_bytes": 1805299,
+      "mtime_ns": 1797867249369175900
+    },
+    {
+      "path": "vidoes/Shelf3D-o2-v0_planner_seed-0.jpg",
+      "sha256": "0a65eaa214982fb8f3270fc0b2467db332ee3443270ccf238a3145cdeb416273",
+      "size_bytes": 23403,
+      "mtime_ns": 1797867249369175900
+    },
+    {
+      "path": "vidoes/Shelf3D-o2-v0_planner_seed-0.json",
+      "sha256": "ae2c2bd6b3f5a23c01d9a5e3e14a4571a37a79feced6269687fd8d26cf8c779d",
+      "size_bytes": 462,
+      "mtime_ns": 1797867249369175900
+    },
+    {
+      "path": "vidoes/Shelf3D-o2-v0_planner_seed-0.log",
+      "sha256": "c2cdd1ca789c8195886b4859a29c050fd1a471e17cc1cf7f6a0039b0936484b8",
+      "size_bytes": 751,
+      "mtime_ns": 1797867249369175900
+    },
+    {
+      "path": "vidoes/Shelf3D-o2-v0_planner_seed-0.mp4",
+      "sha256": "02b276f207eb9bee02a77d0c8c0d440a8fc625f72801b352e351c3431eecd396",
+      "size_bytes": 587833,
+      "mtime_ns": 1797867249371175960
+    },
+    {
+      "path": "vidoes/SortClutteredBlocks3D-o4-sort_the_cluttered_blocks_into_bins-v0_planner_seed-0.jpg",
+      "sha256": "a120956d44f16750eda193b2edda175c01367d39a9b8878cb5a88e502b5175a9",
+      "size_bytes": 27649,
+      "mtime_ns": 1797867249371175960
+    },
+    {
+      "path": "vidoes/SortClutteredBlocks3D-o4-sort_the_cluttered_blocks_into_bins-v0_planner_seed-0.json",
+      "sha256": "9ec326e8b0044b1076e8dfb12b0c829ee5195352c5bbfe560cdb85ecf5f4d28f",
+      "size_bytes": 512,
+      "mtime_ns": 1797867249371175960
+    },
+    {
+      "path": "vidoes/SortClutteredBlocks3D-o4-sort_the_cluttered_blocks_into_bins-v0_planner_seed-0.log",
+      "sha256": "8b6d16e27e1d648ed1e307219d06f98df686dbe5136d90b36f6c97e114d4f3ee",
+      "size_bytes": 899,
+      "mtime_ns": 1797867249371175960
+    },
+    {
+      "path": "vidoes/SortClutteredBlocks3D-o4-sort_the_cluttered_blocks_into_bins-v0_planner_seed-0.mp4",
+      "sha256": "54864fd48dd383f2533bd5e3760959d84d8d1b7b35ddceb3f1a66eb8e518e597",
+      "size_bytes": 580733,
+      "mtime_ns": 1797867249372175990
+    },
+    {
+      "path": "vidoes/StickButton2D-b3-v0_planner_seed-0.jpg",
+      "sha256": "47da8641638ac3e2bc834a785a5429a48331eeff06f674f00877369001f41f86",
+      "size_bytes": 37825,
+      "mtime_ns": 1797867249372175990
+    },
+    {
+      "path": "vidoes/StickButton2D-b3-v0_planner_seed-0.json",
+      "sha256": "dc8162a5435e5b6fe2662237e154c9a93ffdbd53d694eac286549b6360587301",
+      "size_bytes": 464,
+      "mtime_ns": 1797867249372175990
+    },
+    {
+      "path": "vidoes/StickButton2D-b3-v0_planner_seed-0.log",
+      "sha256": "6bfb64ddba0db5363c7d224840d6713aca832b76577f13b41e80565e096b1346",
+      "size_bytes": 557,
+      "mtime_ns": 1797867249372175990
+    },
+    {
+      "path": "vidoes/StickButton2D-b3-v0_planner_seed-0.mp4",
+      "sha256": "49fa5d4dd08d48cbef1737f7b33e0e923c995890bd20bf4d675239442f862019",
+      "size_bytes": 96063,
+      "mtime_ns": 1797867249373176020
+    },
+    {
+      "path": "vidoes/SweepIntoDrawer3D-o5-v0_planner_seed-0.jpg",
+      "sha256": "28cc8920518da25479489b17dc51ac93347076745d970c9a8db875333adb407f",
+      "size_bytes": 26480,
+      "mtime_ns": 1797867249373176020
+    },
+    {
+      "path": "vidoes/SweepIntoDrawer3D-o5-v0_planner_seed-0.json",
+      "sha256": "6ce1c237a1b5fcce3db0e6bcf21cd4ca5c42356184e005f63fd9049420bfe6cd",
+      "size_bytes": 472,
+      "mtime_ns": 1797867249373176020
+    },
+    {
+      "path": "vidoes/SweepIntoDrawer3D-o5-v0_planner_seed-0.log",
+      "sha256": "086681dc85f1db1374103da46cc1034108dfa49bd330601b9d146b034b50766d",
+      "size_bytes": 716,
+      "mtime_ns": 1797867249373176020
+    },
+    {
+      "path": "vidoes/SweepIntoDrawer3D-o5-v0_planner_seed-0.mp4",
+      "sha256": "8ee9e077bf1dda8aa2b6eb81e77ff9cf7b4f1f86e2ed91e2317a3de73964b5a7",
+      "size_bytes": 577849,
+      "mtime_ns": 1797867249374176050
+    },
+    {
+      "path": "vidoes/SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0_planner_seed-0.log",
+      "sha256": "9354b3ff8d4de90a517617eb4f66fe8611953bcde42c356f617f662b76c65415",
+      "size_bytes": 462,
+      "mtime_ns": 1797867249374176050
+    },
+    {
+      "path": "vidoes/Table3D-o2-v0_planner_seed-0.jpg",
+      "sha256": "93ee9bad049ab1d6b804f60f2198d6648ad5f671a97e1627a5e40d99859968c9",
+      "size_bytes": 36042,
+      "mtime_ns": 1797867249374176050
+    },
+    {
+      "path": "vidoes/Table3D-o2-v0_planner_seed-0.json",
+      "sha256": "b809aa35d0257a93a52ba739374bf0e29b5f058d1e749ede9db51237368c9df0",
+      "size_bytes": 454,
+      "mtime_ns": 1797867249375176081
+    },
+    {
+      "path": "vidoes/Table3D-o2-v0_planner_seed-0.log",
+      "sha256": "a95f0cd6a69fa12e8e493fe187109891d64c2ff6c181bdbde785b1f5e0fc324a",
+      "size_bytes": 996,
+      "mtime_ns": 1797867249375176081
+    },
+    {
+      "path": "vidoes/Table3D-o2-v0_planner_seed-0.mp4",
+      "sha256": "b5ee0325db8a1ed027f2b6a64242b220f5f201a8a9e2018c90dd570f8e55d6df",
+      "size_bytes": 72609,
+      "mtime_ns": 1797867249375176081
+    },
+    {
+      "path": "vidoes/Tossing3D-o1-v0_planner_seed-0.jpg",
+      "sha256": "4dc3266a34d0723f231f7ec849a5e889e1ed6a4b2e7bf662a4bbf634ff4ca4a4",
+      "size_bytes": 25890,
+      "mtime_ns": 1797867249375176081
+    },
+    {
+      "path": "vidoes/Tossing3D-o1-v0_planner_seed-0.json",
+      "sha256": "f8129c5acb475604b0b29b4486fdd991755e3ebf6210a6704f2c85e3b8bd2b33",
+      "size_bytes": 464,
+      "mtime_ns": 1797867249375176081
+    },
+    {
+      "path": "vidoes/Tossing3D-o1-v0_planner_seed-0.log",
+      "sha256": "46f5d7ed982b924d1676529a965c4da480c531fbdc8ce580267d12e8c771cf1c",
+      "size_bytes": 607,
+      "mtime_ns": 1797867249375176081
+    },
+    {
+      "path": "vidoes/Tossing3D-o1-v0_planner_seed-0.mp4",
+      "sha256": "a7ddf941100ee79631dede08845aff27939a42511acdbf7d93b97df57b0096b9",
+      "size_bytes": 435589,
+      "mtime_ns": 1797867249376176111
+    },
+    {
+      "path": "vidoes/Transport3D-o2-v0_planner_seed-0.jpg",
+      "sha256": "098add22b400cdbdb8ac83068998612da8c822b07cd5290418f2342e116a994c",
+      "size_bytes": 39135,
+      "mtime_ns": 1797867249376176111
+    },
+    {
+      "path": "vidoes/Transport3D-o2-v0_planner_seed-0.json",
+      "sha256": "641a194c9b1f6881043aa6d576ba0081be367aebac4e89b17bd66d44e4f9ab3d",
+      "size_bytes": 462,
+      "mtime_ns": 1797867249376176111
+    },
+    {
+      "path": "vidoes/Transport3D-o2-v0_planner_seed-0.log",
+      "sha256": "823a4403e556c2f0dd0bfdaec987ed7c4b4a8dd6307d3e0af4f68c8326e02698",
+      "size_bytes": 892,
+      "mtime_ns": 1797867249376176111
+    },
+    {
+      "path": "vidoes/Transport3D-o2-v0_planner_seed-0.mp4",
+      "sha256": "abe6c8e9a6b67b10a6c931dade67afb0f5692eb63c0807a2615266f3c132ea05",
+      "size_bytes": 316438,
+      "mtime_ns": 1797867249376176111
+    },
+    {
+      "path": "vidoes/VegaMotion3D-v0_planner_seed-0.jpg",
+      "sha256": "73ed9293e76fb5c52ddf87c2e4da9203c600a4e5de671d98fc7b579a00a6f5cb",
+      "size_bytes": 19758,
+      "mtime_ns": 1797867249376176111
+    },
+    {
+      "path": "vidoes/VegaMotion3D-v0_planner_seed-0.json",
+      "sha256": "be994351e27eb68464209384f10ba24b40dc90b42b138c4b3fbf8c87e79a6ca9",
+      "size_bytes": 456,
+      "mtime_ns": 1797867249376176111
+    },
+    {
+      "path": "vidoes/VegaMotion3D-v0_planner_seed-0.log",
+      "sha256": "24832ba858263b2188af847c4afd2906c1f70b0b17584a7907f12e38bc8b30b0",
+      "size_bytes": 551,
+      "mtime_ns": 1797867249376176111
+    },
+    {
+      "path": "vidoes/VegaMotion3D-v0_planner_seed-0.mp4",
+      "sha256": "0c749890da2197abed7fd9c43d2edb768b8631b6d419f1fdb1c21f08ece01373",
+      "size_bytes": 26216,
+      "mtime_ns": 1797867249377176141
+    },
+    {
+      "path": "vidoes/VegaPickPlace3D-v0_planner_seed-0.jpg",
+      "sha256": "9860ce3b9f8840560845a631d1ef984dbebd09f84f7ea2ea57f0b1a73493048b",
+      "size_bytes": 18122,
+      "mtime_ns": 1797867249377176141
+    },
+    {
+      "path": "vidoes/VegaPickPlace3D-v0_planner_seed-0.json",
+      "sha256": "9b024ab542ab28264d2240047c0c7de9898a811e4b59650fd649a25ff62306d8",
+      "size_bytes": 463,
+      "mtime_ns": 1797867249377176141
+    },
+    {
+      "path": "vidoes/VegaPickPlace3D-v0_planner_seed-0.log",
+      "sha256": "0e15c14d080f2409c14f1e1a6c0a6552c1bd89c769c1addfe00d67a3652d5952",
+      "size_bytes": 581,
+      "mtime_ns": 1797867249377176141
+    },
+    {
+      "path": "vidoes/VegaPickPlace3D-v0_planner_seed-0.mp4",
+      "sha256": "cfa4b29a72642c54d6c7fd48a76021489f722d1fc0a0e7ed19fe39436da0a0c1",
+      "size_bytes": 36507,
+      "mtime_ns": 1797867249377176141
+    },
+    {
+      "path": "vidoes/index.html",
+      "sha256": "3116561de9bc3e1386d7ff5349ff192e6c5284dcafadc99dbd80cbc633ce8409",
+      "size_bytes": 10035,
+      "mtime_ns": 1797867249377176141
+    },
+    {
+      "path": "vidoes/index.json",
+      "sha256": "0895ca1f8df115c29c7a60288b2e24cfa3b0d3f6ee08ce966c67388f69ee3e1a",
+      "size_bytes": 11037,
+      "mtime_ns": 1797867249377176141
+    },
+    {
+      "path": "vidoes/tmpsgrc38i5.partial.mp4",
+      "sha256": "2c414f225c07cf256d18258a4601cb03eb9c82940d4f2859a3fb3a75ddee870c",
+      "size_bytes": 262192,
+      "mtime_ns": 1797867249377176141
+    }
+  ],
+  "latest_report_failure_coverage": {
+    "source": "reports/planner_results_all_variants.md",
+    "variants_with_failed_seeds": 16,
+    "failure_variants_covered": 1,
+    "missing_failure_variants": [
+      "kinder/DynScoopPour2D-o10-v0",
+      "kinder/DynScoopPour2D-o20-v0",
+      "kinder/DynScoopPour2D-o30-v0",
+      "kinder/DynScoopPour2D-o50-v0",
+      "kinder/LimbRepositioning3D-bed-right-arm-v0",
+      "kinder/LimbRepositioning3D-human-left-leg-v0",
+      "kinder/LimbRepositioning3D-isolated-left-arm-v0",
+      "kinder/LimbRepositioning3D-wheelchair-left-leg-v0",
+      "kinder/ScoopPour3D-o20-v0",
+      "kinder/ScoopPour3D-o30-v0",
+      "kinder/ScoopPour3D-o40-v0",
+      "kinder/ScoopPour3D-o50-v0",
+      "kinder/SortClutteredBlocks3D-o12-sort_the_blocks_into_the_cupboard-v0",
+      "kinder/SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0",
+      "kinder/SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_counter-v0"
+    ],
+    "variants": [
+      {
+        "environment": "kinder/DynScoopPour2D-o10-v0",
+        "completed_runs": 3,
+        "successes": 2,
+        "failed_seeds_count": 1,
+        "scene_timeouts": 0,
+        "runtime_errors": 0,
+        "existing_failure_video": false,
+        "existing_success_video": false
+      },
+      {
+        "environment": "kinder/DynScoopPour2D-o20-v0",
+        "completed_runs": 3,
+        "successes": 2,
+        "failed_seeds_count": 1,
+        "scene_timeouts": 0,
+        "runtime_errors": 0,
+        "existing_failure_video": false,
+        "existing_success_video": false
+      },
+      {
+        "environment": "kinder/DynScoopPour2D-o30-v0",
+        "completed_runs": 3,
+        "successes": 2,
+        "failed_seeds_count": 1,
+        "scene_timeouts": 0,
+        "runtime_errors": 0,
+        "existing_failure_video": false,
+        "existing_success_video": true
+      },
+      {
+        "environment": "kinder/DynScoopPour2D-o50-v0",
+        "completed_runs": 3,
+        "successes": 2,
+        "failed_seeds_count": 1,
+        "scene_timeouts": 0,
+        "runtime_errors": 0,
+        "existing_failure_video": false,
+        "existing_success_video": false
+      },
+      {
+        "environment": "kinder/LimbRepositioning3D-bed-right-arm-v0",
+        "completed_runs": 3,
+        "successes": 0,
+        "failed_seeds_count": 3,
+        "scene_timeouts": 0,
+        "runtime_errors": 0,
+        "existing_failure_video": false,
+        "existing_success_video": false
+      },
+      {
+        "environment": "kinder/LimbRepositioning3D-human-left-leg-v0",
+        "completed_runs": 3,
+        "successes": 1,
+        "failed_seeds_count": 2,
+        "scene_timeouts": 0,
+        "runtime_errors": 0,
+        "existing_failure_video": false,
+        "existing_success_video": false
+      },
+      {
+        "environment": "kinder/LimbRepositioning3D-isolated-left-arm-v0",
+        "completed_runs": 3,
+        "successes": 2,
+        "failed_seeds_count": 1,
+        "scene_timeouts": 0,
+        "runtime_errors": 0,
+        "existing_failure_video": false,
+        "existing_success_video": false
+      },
+      {
+        "environment": "kinder/LimbRepositioning3D-wheelchair-left-leg-v0",
+        "completed_runs": 3,
+        "successes": 0,
+        "failed_seeds_count": 3,
+        "scene_timeouts": 0,
+        "runtime_errors": 0,
+        "existing_failure_video": false,
+        "existing_success_video": false
+      },
+      {
+        "environment": "kinder/ScoopPour3D-o100-v0",
+        "completed_runs": 3,
+        "successes": 0,
+        "failed_seeds_count": 3,
+        "scene_timeouts": 3,
+        "runtime_errors": 0,
+        "existing_failure_video": true,
+        "existing_success_video": false
+      },
+      {
+        "environment": "kinder/ScoopPour3D-o20-v0",
+        "completed_runs": 3,
+        "successes": 2,
+        "failed_seeds_count": 1,
+        "scene_timeouts": 1,
+        "runtime_errors": 0,
+        "existing_failure_video": false,
+        "existing_success_video": false
+      },
+      {
+        "environment": "kinder/ScoopPour3D-o30-v0",
+        "completed_runs": 3,
+        "successes": 2,
+        "failed_seeds_count": 1,
+        "scene_timeouts": 1,
+        "runtime_errors": 0,
+        "existing_failure_video": false,
+        "existing_success_video": false
+      },
+      {
+        "environment": "kinder/ScoopPour3D-o40-v0",
+        "completed_runs": 3,
+        "successes": 0,
+        "failed_seeds_count": 3,
+        "scene_timeouts": 3,
+        "runtime_errors": 0,
+        "existing_failure_video": false,
+        "existing_success_video": false
+      },
+      {
+        "environment": "kinder/ScoopPour3D-o50-v0",
+        "completed_runs": 3,
+        "successes": 0,
+        "failed_seeds_count": 3,
+        "scene_timeouts": 3,
+        "runtime_errors": 0,
+        "existing_failure_video": false,
+        "existing_success_video": false
+      },
+      {
+        "environment": "kinder/SortClutteredBlocks3D-o12-sort_the_blocks_into_the_cupboard-v0",
+        "completed_runs": 3,
+        "successes": 0,
+        "failed_seeds_count": 3,
+        "scene_timeouts": 0,
+        "runtime_errors": 0,
+        "existing_failure_video": false,
+        "existing_success_video": false
+      },
+      {
+        "environment": "kinder/SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0",
+        "completed_runs": 3,
+        "successes": 0,
+        "failed_seeds_count": 3,
+        "scene_timeouts": 0,
+        "runtime_errors": 0,
+        "existing_failure_video": false,
+        "existing_success_video": false
+      },
+      {
+        "environment": "kinder/SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_counter-v0",
+        "completed_runs": 3,
+        "successes": 2,
+        "failed_seeds_count": 1,
+        "scene_timeouts": 1,
+        "runtime_errors": 0,
+        "existing_failure_video": false,
+        "existing_success_video": false
+      }
+    ]
+  }
+}

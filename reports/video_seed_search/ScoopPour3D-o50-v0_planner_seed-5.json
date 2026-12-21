@@ -1,0 +1,30 @@
+{
+  "environment": "kinder/ScoopPour3D-o50-v0",
+  "kindergarden": "0.2.5",
+  "agent": "planner",
+  "first_seed": 5,
+  "seeds": [
+    5
+  ],
+  "max_steps": 7000,
+  "workers": 1,
+  "summary": {
+    "episodes": 1,
+    "average_reward": -3091.0,
+    "reward_std": 0.0,
+    "success_rate": 0.0,
+    "average_steps": 3091.0,
+    "scene_timeouts": 1
+  },
+  "episodes": [
+    {
+      "seed": 5,
+      "reward": -3091.0,
+      "steps": 3091,
+      "terminated": false,
+      "truncated": true,
+      "timed_out": true
+    }
+  ],
+  "timeout_seconds": 420.0
+}

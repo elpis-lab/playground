@@ -1,0 +1,5 @@
+pybullet build time: Mar 13 2026 19:11:15
+Recording Tossing3D-o2-v0: step 250
+Recording Tossing3D-o2-v0: step 500
+Video saved to vidoes/Tossing3D-o2-v0_planner_seed-0.mp4
+{"environment": "kinder/Tossing3D-o2-v0", "seed": 0, "outcome": "success", "steps": 716, "matches_expected": true}

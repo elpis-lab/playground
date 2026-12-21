@@ -1,0 +1,4 @@
+pybullet build time: Mar 13 2026 19:11:15
+Recording Shelf3D-o3-v0: step 250
+Video saved to vidoes/Shelf3D-o3-v0_planner_seed-0.mp4
+{"environment": "kinder/Shelf3D-o3-v0", "seed": 0, "outcome": "success", "steps": 355, "matches_expected": true}

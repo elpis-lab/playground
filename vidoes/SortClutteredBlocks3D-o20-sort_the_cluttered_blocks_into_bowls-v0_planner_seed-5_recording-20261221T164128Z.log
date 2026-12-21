@@ -1,0 +1,27 @@
+pybullet build time: Mar 13 2026 19:11:15
+Recording SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0: step 250
+Recording SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0: step 500
+Recording SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0: step 750
+Recording SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0: step 1000
+Recording SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0: step 1250
+Recording SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0: step 1500
+Recording SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0: step 1750
+Recording SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0: step 2000
+Recording SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0: step 2250
+Recording SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0: step 2500
+Recording SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0: step 2750
+Recording SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0: step 3000
+Recording SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0: step 3250
+Recording SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0: step 3500
+Recording SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0: step 3750
+Recording SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0: step 4000
+Recording SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0: step 4250
+Recording SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0: step 4500
+Recording SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0: step 4750
+Recording SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0: step 5000
+Recording SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0: step 5250
+Recording SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0: step 5500
+Recording SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0: step 5750
+Recording SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0: step 6000
+Video saved to vidoes/SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0_planner_seed-5.mp4
+{"environment": "kinder/SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0", "seed": 5, "outcome": "success", "steps": 6182, "matches_expected": true}

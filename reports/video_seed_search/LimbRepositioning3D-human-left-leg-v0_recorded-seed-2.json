@@ -1,0 +1,48 @@
+{
+  "environment": "kinder/LimbRepositioning3D-human-left-leg-v0",
+  "kindergarden": "0.2.5",
+  "agent": "planner",
+  "first_seed": 2,
+  "seeds": [
+    2
+  ],
+  "max_steps": 7000,
+  "workers": 1,
+  "summary": {
+    "episodes": 1,
+    "average_reward": -712.0,
+    "reward_std": 0.0,
+    "success_rate": 1.0,
+    "average_steps": 712.0
+  },
+  "episodes": [
+    {
+      "seed": 2,
+      "reward": -712.0,
+      "steps": 712,
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false
+    }
+  ],
+  "expected_outcome": "failure",
+  "actual_outcome": "success",
+  "recording": {
+    "video": "LimbRepositioning3D-human-left-leg-v0_planner_seed-2.mp4",
+    "fps": 60,
+    "stop_after_steps": null,
+    "outcome_matches_expected": false,
+    "computation_seconds": 3.2524345676065423,
+    "elapsed_seconds": 103.7097501429962,
+    "timeout_seconds": 420.0,
+    "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+    "source": {
+      "report": "reports/planner_results_all_variants.md",
+      "outcome": "step_limit",
+      "timeout_seconds": 420.0
+    },
+    "staging_report": ".venv/video_staging/LimbRepositioning3D-human-left-leg-v0_planner_seed-2/LimbRepositioning3D-human-left-leg-v0_planner_seed-2.json",
+    "publication_note": "The video is retained only in staging because a success video for this variant was already published from seed1."
+  },
+  "timeout_seconds": 420.0
+}

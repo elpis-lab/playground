@@ -1,0 +1,5 @@
+pybullet build time: Mar 13 2026 19:11:15
+Recording ConstrainedCupboard3D-o4-v0: step 250
+Recording ConstrainedCupboard3D-o4-v0: step 500
+Video saved to /home/constantinos/code/playground/.venv/video_staging/ConstrainedCupboard3D-o4-v0_planner_seed-0/ConstrainedCupboard3D-o4-v0_planner_seed-0.mp4
+{"environment": "kinder/ConstrainedCupboard3D-o4-v0", "seed": 0, "outcome": "success", "steps": 596, "matches_expected": true}

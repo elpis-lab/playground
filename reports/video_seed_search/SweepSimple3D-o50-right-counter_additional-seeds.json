@@ -1,0 +1,48 @@
+{
+  "environment": "kinder/SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_counter-v0",
+  "kindergarden": "0.2.5",
+  "agent": "planner",
+  "first_seed": 3,
+  "seeds": [
+    3,
+    4,
+    5
+  ],
+  "max_steps": 7000,
+  "workers": 2,
+  "summary": {
+    "episodes": 3,
+    "average_reward": -5168.333333333333,
+    "reward_std": 142.6985945582117,
+    "success_rate": 1.0,
+    "average_steps": 5168.333333333333,
+    "scene_timeouts": 0
+  },
+  "episodes": [
+    {
+      "seed": 3,
+      "reward": -5020.0,
+      "steps": 5020,
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false
+    },
+    {
+      "seed": 4,
+      "reward": -5361.0,
+      "steps": 5361,
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false
+    },
+    {
+      "seed": 5,
+      "reward": -5124.0,
+      "steps": 5124,
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false
+    }
+  ],
+  "timeout_seconds": 420.0
+}

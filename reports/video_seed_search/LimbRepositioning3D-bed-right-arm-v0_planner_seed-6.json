@@ -1,0 +1,30 @@
+{
+  "environment": "kinder/LimbRepositioning3D-bed-right-arm-v0",
+  "kindergarden": "0.2.5",
+  "agent": "planner",
+  "first_seed": 6,
+  "seeds": [
+    6
+  ],
+  "max_steps": 7000,
+  "workers": 1,
+  "summary": {
+    "episodes": 1,
+    "average_reward": -7000.0,
+    "reward_std": 0.0,
+    "success_rate": 0.0,
+    "average_steps": 7000.0,
+    "scene_timeouts": 0
+  },
+  "episodes": [
+    {
+      "seed": 6,
+      "reward": -7000.0,
+      "steps": 7000,
+      "terminated": false,
+      "truncated": true,
+      "timed_out": false
+    }
+  ],
+  "timeout_seconds": 420.0
+}

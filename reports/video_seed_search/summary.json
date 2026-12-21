@@ -1,0 +1,50 @@
+{
+  "scope": "Original seven-variant search at seeds 3-5 only; excludes extended searches and replay probes in this directory",
+  "source_index": "index.json",
+  "seeds": [
+    3,
+    4,
+    5
+  ],
+  "variants_searched": 7,
+  "variants_finished": 7,
+  "completed_runs": 21,
+  "successful_runs": 2,
+  "runtime_errors": 0,
+  "success_candidates": [
+    {
+      "environment": "kinder/SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0",
+      "seed": 5,
+      "terminated": true,
+      "steps": 6182,
+      "timed_out": false,
+      "truncated": false,
+      "return_code": 0,
+      "wall_seconds": 189.918,
+      "report": "reports/video_seed_search/SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0_planner_seed-5.json",
+      "log": "reports/video_seed_search/SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0_planner_seed-5.log",
+      "reused": false
+    },
+    {
+      "environment": "kinder/ScoopPour3D-o40-v0",
+      "seed": 5,
+      "terminated": true,
+      "steps": 1577,
+      "timed_out": false,
+      "truncated": false,
+      "return_code": 0,
+      "wall_seconds": 173.79,
+      "report": "reports/video_seed_search/ScoopPour3D-o40-v0_planner_seed-5.json",
+      "log": "reports/video_seed_search/ScoopPour3D-o40-v0_planner_seed-5.log",
+      "reused": false
+    }
+  ],
+  "no_success_found": [
+    "LimbRepositioning3D-bed-right-arm-v0",
+    "LimbRepositioning3D-wheelchair-left-leg-v0",
+    "SortClutteredBlocks3D-o12-sort_the_blocks_into_the_cupboard-v0",
+    "ScoopPour3D-o50-v0",
+    "ScoopPour3D-o100-v0"
+  ],
+  "pending": []
+}

@@ -1,0 +1,2933 @@
+{
+  "updated_at": "2026-12-21T17:08:24.454489+00:00",
+  "source": "reports/planner_results_all_variants.md",
+  "workers": 5,
+  "variants": [
+    {
+      "environment": "kinder/BalanceBeam3D-o3-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "BalanceBeam3D-o3-v0_planner_seed-0.mp4",
+          "report": "BalanceBeam3D-o3-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 683
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/BaseMotion3D-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "BaseMotion3D-v0_planner_seed-0.mp4",
+          "report": "BaseMotion3D-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 3
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/ClutteredRetrieval2D-o1-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:29:09.158570+00:00",
+          "log": "vidoes/ClutteredRetrieval2D-o1-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 42,
+          "elapsed_seconds": 2.82,
+          "video": "ClutteredRetrieval2D-o1-v0_planner_seed-0.mp4",
+          "report": "ClutteredRetrieval2D-o1-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "ClutteredRetrieval2D-o1-v0_planner_seed-0.mp4",
+          "report": "ClutteredRetrieval2D-o1-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 42
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/ClutteredRetrieval2D-o10-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "ClutteredRetrieval2D-o10-v0_planner_seed-0.mp4",
+          "report": "ClutteredRetrieval2D-o10-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 56
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/ClutteredRetrieval2D-o25-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:29:09.167383+00:00",
+          "log": "vidoes/ClutteredRetrieval2D-o25-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 127,
+          "elapsed_seconds": 12.89,
+          "video": "ClutteredRetrieval2D-o25-v0_planner_seed-0.mp4",
+          "report": "ClutteredRetrieval2D-o25-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "ClutteredRetrieval2D-o25-v0_planner_seed-0.mp4",
+          "report": "ClutteredRetrieval2D-o25-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 127
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/ClutteredStorage2D-b1-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:29:09.169094+00:00",
+          "log": "vidoes/ClutteredStorage2D-b1-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 82,
+          "elapsed_seconds": 4.52,
+          "video": "ClutteredStorage2D-b1-v0_planner_seed-0.mp4",
+          "report": "ClutteredStorage2D-b1-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "ClutteredStorage2D-b1-v0_planner_seed-0.mp4",
+          "report": "ClutteredStorage2D-b1-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 82
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/ClutteredStorage2D-b15-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:29:09.169932+00:00",
+          "log": "vidoes/ClutteredStorage2D-b15-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 508,
+          "elapsed_seconds": 21.6,
+          "video": "ClutteredStorage2D-b15-v0_planner_seed-0.mp4",
+          "report": "ClutteredStorage2D-b15-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "ClutteredStorage2D-b15-v0_planner_seed-0.mp4",
+          "report": "ClutteredStorage2D-b15-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 508
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/ClutteredStorage2D-b3-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:29:09.170180+00:00",
+          "log": "vidoes/ClutteredStorage2D-b3-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 234,
+          "elapsed_seconds": 9.98,
+          "video": "ClutteredStorage2D-b3-v0_planner_seed-0.mp4",
+          "report": "ClutteredStorage2D-b3-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "ClutteredStorage2D-b3-v0_planner_seed-0.mp4",
+          "report": "ClutteredStorage2D-b3-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 234
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/ClutteredStorage2D-b7-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "ClutteredStorage2D-b7-v0_planner_seed-0.mp4",
+          "report": "ClutteredStorage2D-b7-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 373
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/ConstrainedCupboard3D-o1-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "ConstrainedCupboard3D-o1-v0_planner_seed-0.mp4",
+          "report": "ConstrainedCupboard3D-o1-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 332
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/ConstrainedCupboard3D-o2-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:29:11.998214+00:00",
+          "log": "vidoes/ConstrainedCupboard3D-o2-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 287,
+          "elapsed_seconds": 13.49,
+          "video": "ConstrainedCupboard3D-o2-v0_planner_seed-0.mp4",
+          "report": "ConstrainedCupboard3D-o2-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "ConstrainedCupboard3D-o2-v0_planner_seed-0.mp4",
+          "report": "ConstrainedCupboard3D-o2-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 287
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/ConstrainedCupboard3D-o3-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:29:13.700667+00:00",
+          "log": "vidoes/ConstrainedCupboard3D-o3-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 405,
+          "elapsed_seconds": 18.4,
+          "video": "ConstrainedCupboard3D-o3-v0_planner_seed-0.mp4",
+          "report": "ConstrainedCupboard3D-o3-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "ConstrainedCupboard3D-o3-v0_planner_seed-0.mp4",
+          "report": "ConstrainedCupboard3D-o3-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 405
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/ConstrainedCupboard3D-o4-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:29:19.161641+00:00",
+          "log": "vidoes/ConstrainedCupboard3D-o4-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 596,
+          "elapsed_seconds": 26.51,
+          "video": "ConstrainedCupboard3D-o4-v0_planner_seed-0.mp4",
+          "report": "ConstrainedCupboard3D-o4-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "ConstrainedCupboard3D-o4-v0_planner_seed-0.mp4",
+          "report": "ConstrainedCupboard3D-o4-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 596
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/ConstrainedCupboard3D-o5-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:29:22.066968+00:00",
+          "log": "vidoes/ConstrainedCupboard3D-o5-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 807,
+          "elapsed_seconds": 37.29,
+          "video": "ConstrainedCupboard3D-o5-v0_planner_seed-0.mp4",
+          "report": "ConstrainedCupboard3D-o5-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "ConstrainedCupboard3D-o5-v0_planner_seed-0.mp4",
+          "report": "ConstrainedCupboard3D-o5-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 807
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/ConstrainedCupboard3D-o6-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:29:25.499519+00:00",
+          "log": "vidoes/ConstrainedCupboard3D-o6-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 966,
+          "elapsed_seconds": 45.04,
+          "video": "ConstrainedCupboard3D-o6-v0_planner_seed-0.mp4",
+          "report": "ConstrainedCupboard3D-o6-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "ConstrainedCupboard3D-o6-v0_planner_seed-0.mp4",
+          "report": "ConstrainedCupboard3D-o6-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 966
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/DynObstruction2D-o0-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:29:30.784442+00:00",
+          "log": "vidoes/DynObstruction2D-o0-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 111,
+          "elapsed_seconds": 3.17,
+          "video": "DynObstruction2D-o0-v0_planner_seed-0.mp4",
+          "report": "DynObstruction2D-o0-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "DynObstruction2D-o0-v0_planner_seed-0.mp4",
+          "report": "DynObstruction2D-o0-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 111
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/DynObstruction2D-o1-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:29:32.110509+00:00",
+          "log": "vidoes/DynObstruction2D-o1-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 38,
+          "elapsed_seconds": 1.77,
+          "video": "DynObstruction2D-o1-v0_planner_seed-0.mp4",
+          "report": "DynObstruction2D-o1-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "DynObstruction2D-o1-v0_planner_seed-0.mp4",
+          "report": "DynObstruction2D-o1-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 38
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/DynObstruction2D-o2-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "DynObstruction2D-o2-v0_planner_seed-0.mp4",
+          "report": "DynObstruction2D-o2-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 31
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/DynObstruction2D-o3-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:29:33.882647+00:00",
+          "log": "vidoes/DynObstruction2D-o3-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 98,
+          "elapsed_seconds": 3.87,
+          "video": "DynObstruction2D-o3-v0_planner_seed-0.mp4",
+          "report": "DynObstruction2D-o3-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "DynObstruction2D-o3-v0_planner_seed-0.mp4",
+          "report": "DynObstruction2D-o3-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 98
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/DynPushPullHook2D-o0-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:29:33.957271+00:00",
+          "log": "vidoes/DynPushPullHook2D-o0-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 55,
+          "elapsed_seconds": 2.52,
+          "video": "DynPushPullHook2D-o0-v0_planner_seed-0.mp4",
+          "report": "DynPushPullHook2D-o0-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "DynPushPullHook2D-o0-v0_planner_seed-0.mp4",
+          "report": "DynPushPullHook2D-o0-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 55
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/DynPushPullHook2D-o1-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "DynPushPullHook2D-o1-v0_planner_seed-0.mp4",
+          "report": "DynPushPullHook2D-o1-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 55
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/DynPushPullHook2D-o5-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:29:36.487366+00:00",
+          "log": "vidoes/DynPushPullHook2D-o5-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 65,
+          "elapsed_seconds": 3.57,
+          "video": "DynPushPullHook2D-o5-v0_planner_seed-0.mp4",
+          "report": "DynPushPullHook2D-o5-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "DynPushPullHook2D-o5-v0_planner_seed-0.mp4",
+          "report": "DynPushPullHook2D-o5-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 65
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/DynPushT2D-t1-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "DynPushT2D-t1-v0_planner_seed-0.mp4",
+          "report": "DynPushT2D-t1-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 260
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/DynScoopPour2D-o10-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 1,
+          "expected_outcome": "failure",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:29:37.765001+00:00",
+          "log": "vidoes/DynScoopPour2D-o10-v0_planner_seed-1.log",
+          "returncode": 0,
+          "actual_outcome": "step_limit",
+          "steps": 7000,
+          "elapsed_seconds": 183.16,
+          "video": "DynScoopPour2D-o10-v0_planner_seed-1.mp4",
+          "report": "DynScoopPour2D-o10-v0_planner_seed-1.json"
+        },
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:32:40.924056+00:00",
+          "log": "vidoes/DynScoopPour2D-o10-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 1224,
+          "elapsed_seconds": 31.58,
+          "video": "DynScoopPour2D-o10-v0_planner_seed-0.mp4",
+          "report": "DynScoopPour2D-o10-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "DynScoopPour2D-o10-v0_planner_seed-0.mp4",
+          "report": "DynScoopPour2D-o10-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 1224
+        },
+        "failure": {
+          "video": "DynScoopPour2D-o10-v0_planner_seed-1.mp4",
+          "report": "DynScoopPour2D-o10-v0_planner_seed-1.json",
+          "seed": 1,
+          "steps": 7000
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/DynScoopPour2D-o20-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 1,
+          "expected_outcome": "failure",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:29:40.067360+00:00",
+          "log": "vidoes/DynScoopPour2D-o20-v0_planner_seed-1.log",
+          "returncode": 0,
+          "actual_outcome": "step_limit",
+          "steps": 7000,
+          "elapsed_seconds": 247.98,
+          "video": "DynScoopPour2D-o20-v0_planner_seed-1.mp4",
+          "report": "DynScoopPour2D-o20-v0_planner_seed-1.json"
+        },
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:33:48.051739+00:00",
+          "log": "vidoes/DynScoopPour2D-o20-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 1224,
+          "elapsed_seconds": 42.25,
+          "video": "DynScoopPour2D-o20-v0_planner_seed-0.mp4",
+          "report": "DynScoopPour2D-o20-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "DynScoopPour2D-o20-v0_planner_seed-0.mp4",
+          "report": "DynScoopPour2D-o20-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 1224
+        },
+        "failure": {
+          "video": "DynScoopPour2D-o20-v0_planner_seed-1.mp4",
+          "report": "DynScoopPour2D-o20-v0_planner_seed-1.json",
+          "seed": 1,
+          "steps": 7000
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/DynScoopPour2D-o30-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 1,
+          "expected_outcome": "failure",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:29:45.684171+00:00",
+          "log": "vidoes/DynScoopPour2D-o30-v0_planner_seed-1.log",
+          "returncode": 0,
+          "actual_outcome": "step_limit",
+          "steps": 7000,
+          "elapsed_seconds": 313.2,
+          "video": "DynScoopPour2D-o30-v0_planner_seed-1.mp4",
+          "report": "DynScoopPour2D-o30-v0_planner_seed-1.json"
+        }
+      ],
+      "coverage": {
+        "failure": {
+          "video": "DynScoopPour2D-o30-v0_planner_seed-1.mp4",
+          "report": "DynScoopPour2D-o30-v0_planner_seed-1.json",
+          "seed": 1,
+          "steps": 7000
+        },
+        "success": {
+          "video": "DynScoopPour2D-o30-v0_planner_seed-0.mp4",
+          "report": "DynScoopPour2D-o30-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 1204
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/DynScoopPour2D-o50-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 1,
+          "expected_outcome": "failure",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:29:59.362787+00:00",
+          "log": "vidoes/DynScoopPour2D-o50-v0_planner_seed-1.log",
+          "returncode": 0,
+          "actual_outcome": "step_limit",
+          "steps": 7000,
+          "elapsed_seconds": 424.23,
+          "video": "DynScoopPour2D-o50-v0_planner_seed-1.mp4",
+          "report": "DynScoopPour2D-o50-v0_planner_seed-1.json"
+        },
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:37:03.597963+00:00",
+          "log": "vidoes/DynScoopPour2D-o50-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 2347,
+          "elapsed_seconds": 149.79,
+          "video": "DynScoopPour2D-o50-v0_planner_seed-0.mp4",
+          "report": "DynScoopPour2D-o50-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "DynScoopPour2D-o50-v0_planner_seed-0.mp4",
+          "report": "DynScoopPour2D-o50-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 2347
+        },
+        "failure": {
+          "video": "DynScoopPour2D-o50-v0_planner_seed-1.mp4",
+          "report": "DynScoopPour2D-o50-v0_planner_seed-1.json",
+          "seed": 1,
+          "steps": 7000
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/Dynamo3D-o1-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:30:10.550871+00:00",
+          "log": "vidoes/Dynamo3D-o1-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 28,
+          "elapsed_seconds": 2.97,
+          "video": "Dynamo3D-o1-v0_planner_seed-0.mp4",
+          "report": "Dynamo3D-o1-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "Dynamo3D-o1-v0_planner_seed-0.mp4",
+          "report": "Dynamo3D-o1-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 28
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/Dynamo3D-o12-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:30:13.531063+00:00",
+          "log": "vidoes/Dynamo3D-o12-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 131,
+          "elapsed_seconds": 8.73,
+          "video": "Dynamo3D-o12-v0_planner_seed-0.mp4",
+          "report": "Dynamo3D-o12-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "Dynamo3D-o12-v0_planner_seed-0.mp4",
+          "report": "Dynamo3D-o12-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 131
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/Dynamo3D-o3-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "Dynamo3D-o3-v0_planner_seed-0.mp4",
+          "report": "Dynamo3D-o3-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 86
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/FrankaPickPlace3D-o1-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "FrankaPickPlace3D-o1-v0_planner_seed-0.mp4",
+          "report": "FrankaPickPlace3D-o1-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 67
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/KinematicCylinderShelf3D-o1-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:30:22.279087+00:00",
+          "log": "vidoes/KinematicCylinderShelf3D-o1-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 41,
+          "elapsed_seconds": 8.03,
+          "video": "KinematicCylinderShelf3D-o1-v0_planner_seed-0.mp4",
+          "report": "KinematicCylinderShelf3D-o1-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "KinematicCylinderShelf3D-o1-v0_planner_seed-0.mp4",
+          "report": "KinematicCylinderShelf3D-o1-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 41
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/KinematicCylinderShelf3D-o2-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:30:30.313779+00:00",
+          "log": "vidoes/KinematicCylinderShelf3D-o2-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 84,
+          "elapsed_seconds": 14.04,
+          "video": "KinematicCylinderShelf3D-o2-v0_planner_seed-0.mp4",
+          "report": "KinematicCylinderShelf3D-o2-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "KinematicCylinderShelf3D-o2-v0_planner_seed-0.mp4",
+          "report": "KinematicCylinderShelf3D-o2-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 84
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/KinematicCylinderShelf3D-o3-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:30:44.366317+00:00",
+          "log": "vidoes/KinematicCylinderShelf3D-o3-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 116,
+          "elapsed_seconds": 18.2,
+          "video": "KinematicCylinderShelf3D-o3-v0_planner_seed-0.mp4",
+          "report": "KinematicCylinderShelf3D-o3-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "KinematicCylinderShelf3D-o3-v0_planner_seed-0.mp4",
+          "report": "KinematicCylinderShelf3D-o3-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 116
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/KinematicShelf3D-o1-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:31:02.578566+00:00",
+          "log": "vidoes/KinematicShelf3D-o1-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 22,
+          "elapsed_seconds": 5.22,
+          "video": "KinematicShelf3D-o1-v0_planner_seed-0.mp4",
+          "report": "KinematicShelf3D-o1-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "KinematicShelf3D-o1-v0_planner_seed-0.mp4",
+          "report": "KinematicShelf3D-o1-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 22
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/KinematicShelf3D-o10-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:31:07.806336+00:00",
+          "log": "vidoes/KinematicShelf3D-o10-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 241,
+          "elapsed_seconds": 35.08,
+          "video": "KinematicShelf3D-o10-v0_planner_seed-0.mp4",
+          "report": "KinematicShelf3D-o10-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "KinematicShelf3D-o10-v0_planner_seed-0.mp4",
+          "report": "KinematicShelf3D-o10-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 241
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/KinematicShelf3D-o2-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:31:42.895529+00:00",
+          "log": "vidoes/KinematicShelf3D-o2-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 48,
+          "elapsed_seconds": 8.83,
+          "video": "KinematicShelf3D-o2-v0_planner_seed-0.mp4",
+          "report": "KinematicShelf3D-o2-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "KinematicShelf3D-o2-v0_planner_seed-0.mp4",
+          "report": "KinematicShelf3D-o2-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 48
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/KinematicShelf3D-o3-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "KinematicShelf3D-o3-v0_planner_seed-0.mp4",
+          "report": "KinematicShelf3D-o3-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 71
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/KinematicShelf3D-o5-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:31:51.742636+00:00",
+          "log": "vidoes/KinematicShelf3D-o5-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 119,
+          "elapsed_seconds": 18.4,
+          "video": "KinematicShelf3D-o5-v0_planner_seed-0.mp4",
+          "report": "KinematicShelf3D-o5-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "KinematicShelf3D-o5-v0_planner_seed-0.mp4",
+          "report": "KinematicShelf3D-o5-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 119
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/LimbRepositioning3D-bed-left-arm-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:32:10.153250+00:00",
+          "log": "vidoes/LimbRepositioning3D-bed-left-arm-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 262,
+          "elapsed_seconds": 63.48,
+          "video": "LimbRepositioning3D-bed-left-arm-v0_planner_seed-0.mp4",
+          "report": "LimbRepositioning3D-bed-left-arm-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "LimbRepositioning3D-bed-left-arm-v0_planner_seed-0.mp4",
+          "report": "LimbRepositioning3D-bed-left-arm-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 262
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/LimbRepositioning3D-bed-left-leg-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:33:12.516261+00:00",
+          "log": "vidoes/LimbRepositioning3D-bed-left-leg-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 525,
+          "elapsed_seconds": 121.94,
+          "video": "LimbRepositioning3D-bed-left-leg-v0_planner_seed-0.mp4",
+          "report": "LimbRepositioning3D-bed-left-leg-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "LimbRepositioning3D-bed-left-leg-v0_planner_seed-0.mp4",
+          "report": "LimbRepositioning3D-bed-left-leg-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 525
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/LimbRepositioning3D-bed-right-arm-v0",
+      "status": "missing_outcome",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "failure",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:33:13.647037+00:00",
+          "log": "vidoes/LimbRepositioning3D-bed-right-arm-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "step_limit",
+          "steps": 7000,
+          "elapsed_seconds": 1575.93,
+          "video": "LimbRepositioning3D-bed-right-arm-v0_planner_seed-0.mp4",
+          "report": "LimbRepositioning3D-bed-right-arm-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "failure": {
+          "video": "LimbRepositioning3D-bed-right-arm-v0_planner_seed-0.mp4",
+          "report": "LimbRepositioning3D-bed-right-arm-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 7000
+        }
+      },
+      "missing": [
+        "success"
+      ]
+    },
+    {
+      "environment": "kinder/LimbRepositioning3D-bed-right-leg-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:34:30.308090+00:00",
+          "log": "vidoes/LimbRepositioning3D-bed-right-leg-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 498,
+          "elapsed_seconds": 114.73,
+          "video": "LimbRepositioning3D-bed-right-leg-v0_planner_seed-0.mp4",
+          "report": "LimbRepositioning3D-bed-right-leg-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "LimbRepositioning3D-bed-right-leg-v0_planner_seed-0.mp4",
+          "report": "LimbRepositioning3D-bed-right-leg-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 498
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/LimbRepositioning3D-human-left-arm-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:34:58.900516+00:00",
+          "log": "vidoes/LimbRepositioning3D-human-left-arm-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 247,
+          "elapsed_seconds": 39.04,
+          "video": "LimbRepositioning3D-human-left-arm-v0_planner_seed-0.mp4",
+          "report": "LimbRepositioning3D-human-left-arm-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "LimbRepositioning3D-human-left-arm-v0_planner_seed-0.mp4",
+          "report": "LimbRepositioning3D-human-left-arm-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 247
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/LimbRepositioning3D-human-left-leg-v0",
+      "status": "missing_outcome",
+      "attempts": [
+        {
+          "seed": 1,
+          "expected_outcome": "failure",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:35:14.463120+00:00",
+          "log": "vidoes/LimbRepositioning3D-human-left-leg-v0_planner_seed-1.log",
+          "returncode": 2,
+          "actual_outcome": "success",
+          "steps": 672,
+          "elapsed_seconds": 99.05,
+          "video": "LimbRepositioning3D-human-left-leg-v0_planner_seed-1.mp4",
+          "report": "LimbRepositioning3D-human-left-leg-v0_planner_seed-1.json"
+        },
+        {
+          "seed": 2,
+          "expected_outcome": "failure",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "duplicate_outcome_not_published",
+          "started_at": "2026-12-21T16:36:53.516370+00:00",
+          "log": ".venv/video_staging/LimbRepositioning3D-human-left-leg-v0_planner_seed-2/LimbRepositioning3D-human-left-leg-v0_planner_seed-2.log",
+          "returncode": 2,
+          "actual_outcome": "success",
+          "steps": 712,
+          "elapsed_seconds": 104.07
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "LimbRepositioning3D-human-left-leg-v0_planner_seed-1.mp4",
+          "report": "LimbRepositioning3D-human-left-leg-v0_planner_seed-1.json",
+          "seed": 1,
+          "steps": 672
+        }
+      },
+      "missing": [
+        "failure"
+      ]
+    },
+    {
+      "environment": "kinder/LimbRepositioning3D-human-right-arm-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:35:37.949401+00:00",
+          "log": "vidoes/LimbRepositioning3D-human-right-arm-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 514,
+          "elapsed_seconds": 76.98,
+          "video": "LimbRepositioning3D-human-right-arm-v0_planner_seed-0.mp4",
+          "report": "LimbRepositioning3D-human-right-arm-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "LimbRepositioning3D-human-right-arm-v0_planner_seed-0.mp4",
+          "report": "LimbRepositioning3D-human-right-arm-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 514
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/LimbRepositioning3D-human-right-leg-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:36:25.054022+00:00",
+          "log": "vidoes/LimbRepositioning3D-human-right-leg-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 318,
+          "elapsed_seconds": 49.01,
+          "video": "LimbRepositioning3D-human-right-leg-v0_planner_seed-0.mp4",
+          "report": "LimbRepositioning3D-human-right-leg-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "LimbRepositioning3D-human-right-leg-v0_planner_seed-0.mp4",
+          "report": "LimbRepositioning3D-human-right-leg-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 318
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/LimbRepositioning3D-isolated-left-arm-v0",
+      "status": "missing_outcome",
+      "attempts": [
+        {
+          "seed": 1,
+          "expected_outcome": "failure",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:36:54.939732+00:00",
+          "log": "vidoes/LimbRepositioning3D-isolated-left-arm-v0_planner_seed-1.log",
+          "returncode": 2,
+          "actual_outcome": "success",
+          "steps": 301,
+          "elapsed_seconds": 38.43,
+          "video": "LimbRepositioning3D-isolated-left-arm-v0_planner_seed-1.mp4",
+          "report": "LimbRepositioning3D-isolated-left-arm-v0_planner_seed-1.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "LimbRepositioning3D-isolated-left-arm-v0_planner_seed-1.mp4",
+          "report": "LimbRepositioning3D-isolated-left-arm-v0_planner_seed-1.json",
+          "seed": 1,
+          "steps": 301
+        }
+      },
+      "missing": [
+        "failure"
+      ]
+    },
+    {
+      "environment": "kinder/LimbRepositioning3D-isolated-left-leg-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:37:14.072601+00:00",
+          "log": "vidoes/LimbRepositioning3D-isolated-left-leg-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 940,
+          "elapsed_seconds": 109.92,
+          "video": "LimbRepositioning3D-isolated-left-leg-v0_planner_seed-0.mp4",
+          "report": "LimbRepositioning3D-isolated-left-leg-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "LimbRepositioning3D-isolated-left-leg-v0_planner_seed-0.mp4",
+          "report": "LimbRepositioning3D-isolated-left-leg-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 940
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/LimbRepositioning3D-isolated-right-arm-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:37:33.383181+00:00",
+          "log": "vidoes/LimbRepositioning3D-isolated-right-arm-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 606,
+          "elapsed_seconds": 72.6,
+          "video": "LimbRepositioning3D-isolated-right-arm-v0_planner_seed-0.mp4",
+          "report": "LimbRepositioning3D-isolated-right-arm-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "LimbRepositioning3D-isolated-right-arm-v0_planner_seed-0.mp4",
+          "report": "LimbRepositioning3D-isolated-right-arm-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 606
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/LimbRepositioning3D-isolated-right-leg-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:38:37.601011+00:00",
+          "log": "vidoes/LimbRepositioning3D-isolated-right-leg-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 311,
+          "elapsed_seconds": 39.54,
+          "video": "LimbRepositioning3D-isolated-right-leg-v0_planner_seed-0.mp4",
+          "report": "LimbRepositioning3D-isolated-right-leg-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "LimbRepositioning3D-isolated-right-leg-v0_planner_seed-0.mp4",
+          "report": "LimbRepositioning3D-isolated-right-leg-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 311
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/LimbRepositioning3D-wheelchair-left-arm-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "LimbRepositioning3D-wheelchair-left-arm-v0_planner_seed-0.mp4",
+          "report": "LimbRepositioning3D-wheelchair-left-arm-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 259
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/LimbRepositioning3D-wheelchair-left-leg-v0",
+      "status": "missing_outcome",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "failure",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:38:45.995668+00:00",
+          "log": "vidoes/LimbRepositioning3D-wheelchair-left-leg-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "step_limit",
+          "steps": 7000,
+          "elapsed_seconds": 1459.43,
+          "video": "LimbRepositioning3D-wheelchair-left-leg-v0_planner_seed-0.mp4",
+          "report": "LimbRepositioning3D-wheelchair-left-leg-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "failure": {
+          "video": "LimbRepositioning3D-wheelchair-left-leg-v0_planner_seed-0.mp4",
+          "report": "LimbRepositioning3D-wheelchair-left-leg-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 7000
+        }
+      },
+      "missing": [
+        "success"
+      ]
+    },
+    {
+      "environment": "kinder/LimbRepositioning3D-wheelchair-right-arm-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:39:04.000072+00:00",
+          "log": "vidoes/LimbRepositioning3D-wheelchair-right-arm-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 708,
+          "elapsed_seconds": 151.74,
+          "video": "LimbRepositioning3D-wheelchair-right-arm-v0_planner_seed-0.mp4",
+          "report": "LimbRepositioning3D-wheelchair-right-arm-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "LimbRepositioning3D-wheelchair-right-arm-v0_planner_seed-0.mp4",
+          "report": "LimbRepositioning3D-wheelchair-right-arm-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 708
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/LimbRepositioning3D-wheelchair-right-leg-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:39:17.153313+00:00",
+          "log": "vidoes/LimbRepositioning3D-wheelchair-right-leg-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 947,
+          "elapsed_seconds": 201.73,
+          "video": "LimbRepositioning3D-wheelchair-right-leg-v0_planner_seed-0.mp4",
+          "report": "LimbRepositioning3D-wheelchair-right-leg-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "LimbRepositioning3D-wheelchair-right-leg-v0_planner_seed-0.mp4",
+          "report": "LimbRepositioning3D-wheelchair-right-leg-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 947
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/Motion2D-p0-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:39:33.409330+00:00",
+          "log": "vidoes/Motion2D-p0-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 54,
+          "elapsed_seconds": 2.02,
+          "video": "Motion2D-p0-v0_planner_seed-0.mp4",
+          "report": "Motion2D-p0-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "Motion2D-p0-v0_planner_seed-0.mp4",
+          "report": "Motion2D-p0-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 54
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/Motion2D-p1-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:39:35.439708+00:00",
+          "log": "vidoes/Motion2D-p1-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 68,
+          "elapsed_seconds": 2.27,
+          "video": "Motion2D-p1-v0_planner_seed-0.mp4",
+          "report": "Motion2D-p1-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "Motion2D-p1-v0_planner_seed-0.mp4",
+          "report": "Motion2D-p1-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 68
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/Motion2D-p2-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:39:37.719899+00:00",
+          "log": "vidoes/Motion2D-p2-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 71,
+          "elapsed_seconds": 2.47,
+          "video": "Motion2D-p2-v0_planner_seed-0.mp4",
+          "report": "Motion2D-p2-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "Motion2D-p2-v0_planner_seed-0.mp4",
+          "report": "Motion2D-p2-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 71
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/Motion2D-p3-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "Motion2D-p3-v0_planner_seed-0.mp4",
+          "report": "Motion2D-p3-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 69
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/Motion2D-p4-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:39:40.203211+00:00",
+          "log": "vidoes/Motion2D-p4-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 72,
+          "elapsed_seconds": 2.52,
+          "video": "Motion2D-p4-v0_planner_seed-0.mp4",
+          "report": "Motion2D-p4-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "Motion2D-p4-v0_planner_seed-0.mp4",
+          "report": "Motion2D-p4-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 72
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/Motion2D-p5-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:39:42.733234+00:00",
+          "log": "vidoes/Motion2D-p5-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 75,
+          "elapsed_seconds": 2.72,
+          "video": "Motion2D-p5-v0_planner_seed-0.mp4",
+          "report": "Motion2D-p5-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "Motion2D-p5-v0_planner_seed-0.mp4",
+          "report": "Motion2D-p5-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 75
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/Obstruction2D-o0-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:39:45.464864+00:00",
+          "log": "vidoes/Obstruction2D-o0-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 40,
+          "elapsed_seconds": 1.47,
+          "video": "Obstruction2D-o0-v0_planner_seed-0.mp4",
+          "report": "Obstruction2D-o0-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "Obstruction2D-o0-v0_planner_seed-0.mp4",
+          "report": "Obstruction2D-o0-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 40
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/Obstruction2D-o1-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:39:46.943592+00:00",
+          "log": "vidoes/Obstruction2D-o1-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 70,
+          "elapsed_seconds": 2.07,
+          "video": "Obstruction2D-o1-v0_planner_seed-0.mp4",
+          "report": "Obstruction2D-o1-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "Obstruction2D-o1-v0_planner_seed-0.mp4",
+          "report": "Obstruction2D-o1-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 70
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/Obstruction2D-o2-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "Obstruction2D-o2-v0_planner_seed-0.mp4",
+          "report": "Obstruction2D-o2-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 86
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/Obstruction2D-o3-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:39:49.021411+00:00",
+          "log": "vidoes/Obstruction2D-o3-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 23,
+          "elapsed_seconds": 1.27,
+          "video": "Obstruction2D-o3-v0_planner_seed-0.mp4",
+          "report": "Obstruction2D-o3-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "Obstruction2D-o3-v0_planner_seed-0.mp4",
+          "report": "Obstruction2D-o3-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 23
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/Obstruction2D-o4-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:39:50.299865+00:00",
+          "log": "vidoes/Obstruction2D-o4-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 79,
+          "elapsed_seconds": 2.77,
+          "video": "Obstruction2D-o4-v0_planner_seed-0.mp4",
+          "report": "Obstruction2D-o4-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "Obstruction2D-o4-v0_planner_seed-0.mp4",
+          "report": "Obstruction2D-o4-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 79
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/Obstruction3D-o0-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:39:53.081215+00:00",
+          "log": "vidoes/Obstruction3D-o0-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 15,
+          "elapsed_seconds": 5.57,
+          "video": "Obstruction3D-o0-v0_planner_seed-0.mp4",
+          "report": "Obstruction3D-o0-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "Obstruction3D-o0-v0_planner_seed-0.mp4",
+          "report": "Obstruction3D-o0-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 15
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/Obstruction3D-o1-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:39:58.666898+00:00",
+          "log": "vidoes/Obstruction3D-o1-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 25,
+          "elapsed_seconds": 7.83,
+          "video": "Obstruction3D-o1-v0_planner_seed-0.mp4",
+          "report": "Obstruction3D-o1-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "Obstruction3D-o1-v0_planner_seed-0.mp4",
+          "report": "Obstruction3D-o1-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 25
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/Obstruction3D-o2-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "Obstruction3D-o2-v0_planner_seed-0.mp4",
+          "report": "Obstruction3D-o2-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 44
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/Obstruction3D-o3-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:40:06.511728+00:00",
+          "log": "vidoes/Obstruction3D-o3-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 44,
+          "elapsed_seconds": 11.78,
+          "video": "Obstruction3D-o3-v0_planner_seed-0.mp4",
+          "report": "Obstruction3D-o3-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "Obstruction3D-o3-v0_planner_seed-0.mp4",
+          "report": "Obstruction3D-o3-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 44
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/Obstruction3D-o4-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:40:18.310159+00:00",
+          "log": "vidoes/Obstruction3D-o4-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 57,
+          "elapsed_seconds": 14.85,
+          "video": "Obstruction3D-o4-v0_planner_seed-0.mp4",
+          "report": "Obstruction3D-o4-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "Obstruction3D-o4-v0_planner_seed-0.mp4",
+          "report": "Obstruction3D-o4-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 57
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/Packing3D-p1-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:40:33.179670+00:00",
+          "log": "vidoes/Packing3D-p1-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 11,
+          "elapsed_seconds": 4.62,
+          "video": "Packing3D-p1-v0_planner_seed-0.mp4",
+          "report": "Packing3D-p1-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "Packing3D-p1-v0_planner_seed-0.mp4",
+          "report": "Packing3D-p1-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 11
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/Packing3D-p2-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "Packing3D-p2-v0_planner_seed-0.mp4",
+          "report": "Packing3D-p2-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 19
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/Packing3D-p3-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:40:37.817121+00:00",
+          "log": "vidoes/Packing3D-p3-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 27,
+          "elapsed_seconds": 8.78,
+          "video": "Packing3D-p3-v0_planner_seed-0.mp4",
+          "report": "Packing3D-p3-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "Packing3D-p3-v0_planner_seed-0.mp4",
+          "report": "Packing3D-p3-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 27
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/PickPlace3D-o1-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:40:46.610282+00:00",
+          "log": "vidoes/PickPlace3D-o1-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 219,
+          "elapsed_seconds": 10.18,
+          "video": "PickPlace3D-o1-v0_planner_seed-0.mp4",
+          "report": "PickPlace3D-o1-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "PickPlace3D-o1-v0_planner_seed-0.mp4",
+          "report": "PickPlace3D-o1-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 219
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/PrplLab3D-o1-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:40:56.807983+00:00",
+          "log": "vidoes/PrplLab3D-o1-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 15,
+          "elapsed_seconds": 7.83,
+          "video": "PrplLab3D-o1-v0_planner_seed-0.mp4",
+          "report": "PrplLab3D-o1-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "PrplLab3D-o1-v0_planner_seed-0.mp4",
+          "report": "PrplLab3D-o1-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 15
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/PrplLab3D-o2-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "PrplLab3D-o2-v0_planner_seed-0.mp4",
+          "report": "PrplLab3D-o2-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 36
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/PushPullHook2D-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "PushPullHook2D-v0_planner_seed-0.mp4",
+          "report": "PushPullHook2D-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 39
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/Rearrange3D-o1-put_the_boxed_drink_behind_the_bowl-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "Rearrange3D-o1-put_the_boxed_drink_behind_the_bowl-v0_planner_seed-0.mp4",
+          "report": "Rearrange3D-o1-put_the_boxed_drink_behind_the_bowl-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 227
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/Rearrange3D-o1-put_the_boxed_drink_in_front_of_the_bowl-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "Rearrange3D-o1-put_the_boxed_drink_in_front_of_the_bowl-v0_planner_seed-0.mp4",
+          "report": "Rearrange3D-o1-put_the_boxed_drink_in_front_of_the_bowl-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 227
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/Rearrange3D-o1-put_the_boxed_drink_next_to_the_bowl-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "Rearrange3D-o1-put_the_boxed_drink_next_to_the_bowl-v0_planner_seed-0.mp4",
+          "report": "Rearrange3D-o1-put_the_boxed_drink_next_to_the_bowl-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 235
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/Rearrange3D-o1-put_the_boxed_drink_on_the_left_side_of_the_bowl-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "Rearrange3D-o1-put_the_boxed_drink_on_the_left_side_of_the_bowl-v0_planner_seed-0.mp4",
+          "report": "Rearrange3D-o1-put_the_boxed_drink_on_the_left_side_of_the_bowl-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 235
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/Rearrange3D-o1-put_the_boxed_drink_on_the_right_side_of_the_bowl-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "Rearrange3D-o1-put_the_boxed_drink_on_the_right_side_of_the_bowl-v0_planner_seed-0.mp4",
+          "report": "Rearrange3D-o1-put_the_boxed_drink_on_the_right_side_of_the_bowl-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 221
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/Rearrange3D-o2-put_the_boxed_drink_and_the_can_next_to_the_bowl-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "Rearrange3D-o2-put_the_boxed_drink_and_the_can_next_to_the_bowl-v0_planner_seed-0.mp4",
+          "report": "Rearrange3D-o2-put_the_boxed_drink_and_the_can_next_to_the_bowl-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 423
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/Rearrange3D-o2-put_the_boxed_drink_in_front_of_and_the_can_behind_the_bowl-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "Rearrange3D-o2-put_the_boxed_drink_in_front_of_and_the_can_behind_the_bowl-v0_planner_seed-0.mp4",
+          "report": "Rearrange3D-o2-put_the_boxed_drink_in_front_of_and_the_can_behind_the_bowl-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 410
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/Rearrange3D-o2-put_the_boxed_drink_on_the_left_and_the_can_on_the_right_side_of_the_bowl-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "Rearrange3D-o2-put_the_boxed_drink_on_the_left_and_the_can_on_the_right_side_of_the_bowl-v0_planner_seed-0.mp4",
+          "report": "Rearrange3D-o2-put_the_boxed_drink_on_the_left_and_the_can_on_the_right_side_of_the_bowl-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 423
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/Rearrange3D-o2-put_the_can_in_front_of_and_the_boxed_drink_behind_the_bowl-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "Rearrange3D-o2-put_the_can_in_front_of_and_the_boxed_drink_behind_the_bowl-v0_planner_seed-0.mp4",
+          "report": "Rearrange3D-o2-put_the_can_in_front_of_and_the_boxed_drink_behind_the_bowl-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 410
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/Rearrange3D-o2-put_the_can_on_the_left_and_the_boxed_drink_on_the_right_side_of_the_bowl-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "Rearrange3D-o2-put_the_can_on_the_left_and_the_boxed_drink_on_the_right_side_of_the_bowl-v0_planner_seed-0.mp4",
+          "report": "Rearrange3D-o2-put_the_can_on_the_left_and_the_boxed_drink_on_the_right_side_of_the_bowl-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 396
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/ScoopPour3D-o10-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "ScoopPour3D-o10-v0_planner_seed-0.mp4",
+          "report": "ScoopPour3D-o10-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 466
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/ScoopPour3D-o100-v0",
+      "status": "missing_outcome",
+      "attempts": [],
+      "coverage": {
+        "failure": {
+          "video": "ScoopPour3D-o100-v0_planner_seed-0.mp4",
+          "report": "ScoopPour3D-o100-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 1000
+        }
+      },
+      "missing": [
+        "success"
+      ]
+    },
+    {
+      "environment": "kinder/ScoopPour3D-o20-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 2,
+          "expected_outcome": "failure",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:41:04.704328+00:00",
+          "log": "vidoes/ScoopPour3D-o20-v0_planner_seed-2.log",
+          "returncode": 0,
+          "actual_outcome": "step_limit",
+          "steps": 7000,
+          "elapsed_seconds": 595.77,
+          "video": "ScoopPour3D-o20-v0_planner_seed-2.mp4",
+          "report": "ScoopPour3D-o20-v0_planner_seed-2.json"
+        },
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:51:00.483462+00:00",
+          "log": "vidoes/ScoopPour3D-o20-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 824,
+          "elapsed_seconds": 87.18,
+          "video": "ScoopPour3D-o20-v0_planner_seed-0.mp4",
+          "report": "ScoopPour3D-o20-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "ScoopPour3D-o20-v0_planner_seed-0.mp4",
+          "report": "ScoopPour3D-o20-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 824
+        },
+        "failure": {
+          "video": "ScoopPour3D-o20-v0_planner_seed-2.mp4",
+          "report": "ScoopPour3D-o20-v0_planner_seed-2.json",
+          "seed": 2,
+          "steps": 7000
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/ScoopPour3D-o30-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 1,
+          "expected_outcome": "failure",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:41:35.747561+00:00",
+          "log": "vidoes/ScoopPour3D-o30-v0_planner_seed-1.log",
+          "returncode": 0,
+          "actual_outcome": "scene_timeout",
+          "steps": 5639,
+          "elapsed_seconds": 649.84,
+          "video": "ScoopPour3D-o30-v0_planner_seed-1.mp4",
+          "report": "ScoopPour3D-o30-v0_planner_seed-1.json"
+        },
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:52:25.593715+00:00",
+          "log": "vidoes/ScoopPour3D-o30-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 1148,
+          "elapsed_seconds": 129.28,
+          "video": "ScoopPour3D-o30-v0_planner_seed-0.mp4",
+          "report": "ScoopPour3D-o30-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "ScoopPour3D-o30-v0_planner_seed-0.mp4",
+          "report": "ScoopPour3D-o30-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 1148
+        },
+        "failure": {
+          "video": "ScoopPour3D-o30-v0_planner_seed-1.mp4",
+          "report": "ScoopPour3D-o30-v0_planner_seed-1.json",
+          "seed": 1,
+          "steps": 5639
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/ScoopPour3D-o40-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "failure",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:42:38.899481+00:00",
+          "log": "vidoes/ScoopPour3D-o40-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "scene_timeout",
+          "steps": 4020,
+          "elapsed_seconds": 586.49,
+          "video": "ScoopPour3D-o40-v0_planner_seed-0.mp4",
+          "report": "ScoopPour3D-o40-v0_planner_seed-0.json"
+        },
+        {
+          "seed": 5,
+          "expected_outcome": "success",
+          "source": "reports/video_seed_search/ScoopPour3D-o40-v0_planner_seed-5.json",
+          "status": "published",
+          "started_at": "2026-12-21T16:52:25.393291+00:00",
+          "log": "vidoes/ScoopPour3D-o40-v0_planner_seed-5.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 1577,
+          "elapsed_seconds": 240.91,
+          "video": "ScoopPour3D-o40-v0_planner_seed-5.mp4",
+          "report": "ScoopPour3D-o40-v0_planner_seed-5.json"
+        }
+      ],
+      "coverage": {
+        "failure": {
+          "video": "ScoopPour3D-o40-v0_planner_seed-0.mp4",
+          "report": "ScoopPour3D-o40-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 4020
+        },
+        "success": {
+          "video": "ScoopPour3D-o40-v0_planner_seed-5.mp4",
+          "report": "ScoopPour3D-o40-v0_planner_seed-5.json",
+          "seed": 5,
+          "steps": 1577
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/ScoopPour3D-o50-v0",
+      "status": "missing_outcome",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "failure",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:52:27.679562+00:00",
+          "log": "vidoes/ScoopPour3D-o50-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "scene_timeout",
+          "steps": 3024,
+          "elapsed_seconds": 548.13,
+          "video": "ScoopPour3D-o50-v0_planner_seed-0.mp4",
+          "report": "ScoopPour3D-o50-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "failure": {
+          "video": "ScoopPour3D-o50-v0_planner_seed-0.mp4",
+          "report": "ScoopPour3D-o50-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 3024
+        }
+      },
+      "missing": [
+        "success"
+      ]
+    },
+    {
+      "environment": "kinder/Shelf3D-o1-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "Shelf3D-o1-v0_planner_seed-0.mp4",
+          "report": "Shelf3D-o1-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 147
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/Shelf3D-o2-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "Shelf3D-o2-v0_planner_seed-0.mp4",
+          "report": "Shelf3D-o2-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 591
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/Shelf3D-o3-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "Shelf3D-o3-v0_planner_seed-0.mp4",
+          "report": "Shelf3D-o3-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 355
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/Shelf3D-o4-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "Shelf3D-o4-v0_planner_seed-0.mp4",
+          "report": "Shelf3D-o4-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 467
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/Shelf3D-o6-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "Shelf3D-o6-v0_planner_seed-0.mp4",
+          "report": "Shelf3D-o6-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 672
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/Shelf3D-o8-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "Shelf3D-o8-v0_planner_seed-0.mp4",
+          "report": "Shelf3D-o8-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 877
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/SortClutteredBlocks3D-o12-sort_the_blocks_into_the_cupboard-v0",
+      "status": "missing_outcome",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "failure",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:54:34.921910+00:00",
+          "log": "vidoes/SortClutteredBlocks3D-o12-sort_the_blocks_into_the_cupboard-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "step_limit",
+          "steps": 7000,
+          "elapsed_seconds": 373.65,
+          "video": "SortClutteredBlocks3D-o12-sort_the_blocks_into_the_cupboard-v0_planner_seed-0.mp4",
+          "report": "SortClutteredBlocks3D-o12-sort_the_blocks_into_the_cupboard-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "failure": {
+          "video": "SortClutteredBlocks3D-o12-sort_the_blocks_into_the_cupboard-v0_planner_seed-0.mp4",
+          "report": "SortClutteredBlocks3D-o12-sort_the_blocks_into_the_cupboard-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 7000
+        }
+      },
+      "missing": [
+        "success"
+      ]
+    },
+    {
+      "environment": "kinder/SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bins-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bins-v0_planner_seed-0.mp4",
+          "report": "SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bins-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 3121
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "failure",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "published",
+          "started_at": "2026-12-21T16:56:26.317770+00:00",
+          "log": "vidoes/SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "step_limit",
+          "steps": 7000,
+          "elapsed_seconds": 492.76,
+          "video": "SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0_planner_seed-0.mp4",
+          "report": "SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0_planner_seed-0.json"
+        }
+      ],
+      "coverage": {
+        "failure": {
+          "video": "SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0_planner_seed-0.mp4",
+          "report": "SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 7000
+        },
+        "success": {
+          "video": "SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0_planner_seed-5.mp4",
+          "report": "SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0_planner_seed-5.json",
+          "seed": 5,
+          "steps": 6182
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/SortClutteredBlocks3D-o4-sort_the_cluttered_blocks_into_bins-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "SortClutteredBlocks3D-o4-sort_the_cluttered_blocks_into_bins-v0_planner_seed-0.mp4",
+          "report": "SortClutteredBlocks3D-o4-sort_the_cluttered_blocks_into_bins-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 426
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/StickButton2D-b1-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "StickButton2D-b1-v0_planner_seed-0.mp4",
+          "report": "StickButton2D-b1-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 64
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/StickButton2D-b10-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "StickButton2D-b10-v0_planner_seed-0.mp4",
+          "report": "StickButton2D-b10-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 146
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/StickButton2D-b2-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "StickButton2D-b2-v0_planner_seed-0.mp4",
+          "report": "StickButton2D-b2-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 71
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/StickButton2D-b3-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "StickButton2D-b3-v0_planner_seed-0.mp4",
+          "report": "StickButton2D-b3-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 99
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/StickButton2D-b5-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "StickButton2D-b5-v0_planner_seed-0.mp4",
+          "report": "StickButton2D-b5-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 101
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/SweepIntoDrawer3D-o5-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "SweepIntoDrawer3D-o5-v0_planner_seed-0.mp4",
+          "report": "SweepIntoDrawer3D-o5-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 561
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/SweepSimple3D-o1-sweep_the_blocks_to_the_left_side_of_the_kitchen_island-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "SweepSimple3D-o1-sweep_the_blocks_to_the_left_side_of_the_kitchen_island-v0_planner_seed-0.mp4",
+          "report": "SweepSimple3D-o1-sweep_the_blocks_to_the_left_side_of_the_kitchen_island-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 153
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/SweepSimple3D-o10-sweep_the_blocks_to_the_left_side_of_the_kitchen_island-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "SweepSimple3D-o10-sweep_the_blocks_to_the_left_side_of_the_kitchen_island-v0_planner_seed-0.mp4",
+          "report": "SweepSimple3D-o10-sweep_the_blocks_to_the_left_side_of_the_kitchen_island-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 905
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/SweepSimple3D-o5-sweep_the_blocks_to_the_left_side_of_the_kitchen_island-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "SweepSimple3D-o5-sweep_the_blocks_to_the_left_side_of_the_kitchen_island-v0_planner_seed-0.mp4",
+          "report": "SweepSimple3D-o5-sweep_the_blocks_to_the_left_side_of_the_kitchen_island-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 507
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/SweepSimple3D-o50-sweep_the_blocks_to_the_left_side_of_the_kitchen_island-v0",
+      "status": "complete",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "success",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "duplicate_outcome_not_published",
+          "started_at": "2026-12-21T16:59:29.630924+00:00",
+          "log": ".venv/video_staging/SweepSimple3D-o50-sweep_the_blocks_to_the_left_side_of_the_kitchen_island-v0_planner_seed-0/SweepSimple3D-o50-sweep_the_blocks_to_the_left_side_of_the_kitchen_island-v0_planner_seed-0.log",
+          "returncode": 0,
+          "actual_outcome": "success",
+          "steps": 4785,
+          "elapsed_seconds": 138.3
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "SweepSimple3D-o50-sweep_the_blocks_to_the_left_side_of_the_kitchen_island-v0_planner_seed-0.mp4",
+          "report": "SweepSimple3D-o50-sweep_the_blocks_to_the_left_side_of_the_kitchen_island-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 4785
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_counter-v0",
+      "status": "missing_outcome",
+      "attempts": [
+        {
+          "seed": 0,
+          "expected_outcome": "failure",
+          "source": "reports/planner_results_all_variants.md",
+          "status": "duplicate_outcome_not_published",
+          "started_at": "2026-12-21T17:00:48.585122+00:00",
+          "log": ".venv/video_staging/SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_counter-v0_planner_seed-0/SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_counter-v0_planner_seed-0.log",
+          "returncode": 2,
+          "actual_outcome": "success",
+          "steps": 5297,
+          "elapsed_seconds": 455.86
+        }
+      ],
+      "coverage": {
+        "success": {
+          "video": "SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_counter-v0_planner_seed-1.mp4",
+          "report": "SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_counter-v0_planner_seed-1.json",
+          "seed": 1,
+          "steps": 5308
+        }
+      },
+      "missing": [
+        "failure"
+      ]
+    },
+    {
+      "environment": "kinder/SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0_planner_seed-0.mp4",
+          "report": "SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 4980
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/Table3D-o1-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "Table3D-o1-v0_planner_seed-0.mp4",
+          "report": "Table3D-o1-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 6
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/Table3D-o2-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "Table3D-o2-v0_planner_seed-0.mp4",
+          "report": "Table3D-o2-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 6
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/Table3D-o3-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "Table3D-o3-v0_planner_seed-0.mp4",
+          "report": "Table3D-o3-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 6
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/Tossing3D-o1-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "Tossing3D-o1-v0_planner_seed-0.mp4",
+          "report": "Tossing3D-o1-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 375
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/Tossing3D-o2-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "Tossing3D-o2-v0_planner_seed-0.mp4",
+          "report": "Tossing3D-o2-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 716
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/Transport3D-o1-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "Transport3D-o1-v0_planner_seed-0.mp4",
+          "report": "Transport3D-o1-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 53
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/Transport3D-o2-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "Transport3D-o2-v0_planner_seed-0.mp4",
+          "report": "Transport3D-o2-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 77
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/VegaMotion3D-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "VegaMotion3D-v0_planner_seed-0.mp4",
+          "report": "VegaMotion3D-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 2
+        }
+      },
+      "missing": []
+    },
+    {
+      "environment": "kinder/VegaPickPlace3D-v0",
+      "status": "complete",
+      "attempts": [],
+      "coverage": {
+        "success": {
+          "video": "VegaPickPlace3D-v0_planner_seed-0.mp4",
+          "report": "VegaPickPlace3D-v0_planner_seed-0.json",
+          "seed": 0,
+          "steps": 17
+        }
+      },
+      "missing": []
+    }
+  ]
+}

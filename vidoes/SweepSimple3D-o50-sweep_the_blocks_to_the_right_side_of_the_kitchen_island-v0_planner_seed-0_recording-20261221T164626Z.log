@@ -1,0 +1,22 @@
+pybullet build time: Mar 13 2026 19:11:15
+Recording SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0: step 250
+Recording SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0: step 500
+Recording SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0: step 750
+Recording SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0: step 1000
+Recording SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0: step 1250
+Recording SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0: step 1500
+Recording SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0: step 1750
+Recording SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0: step 2000
+Recording SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0: step 2250
+Recording SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0: step 2500
+Recording SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0: step 2750
+Recording SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0: step 3000
+Recording SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0: step 3250
+Recording SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0: step 3500
+Recording SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0: step 3750
+Recording SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0: step 4000
+Recording SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0: step 4250
+Recording SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0: step 4500
+Recording SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0: step 4750
+Video saved to vidoes/SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0_planner_seed-0.mp4
+{"environment": "kinder/SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0", "seed": 0, "outcome": "success", "steps": 4980, "matches_expected": true}

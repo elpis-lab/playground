@@ -1,0 +1,3 @@
+pybullet build time: Mar 13 2026 19:11:15
+Video saved to /home/constantinos/code/playground/.venv/video_staging/PickPlace3D-o1-v0_planner_seed-0/PickPlace3D-o1-v0_planner_seed-0.mp4
+{"environment": "kinder/PickPlace3D-o1-v0", "seed": 0, "outcome": "success", "steps": 219, "matches_expected": true}

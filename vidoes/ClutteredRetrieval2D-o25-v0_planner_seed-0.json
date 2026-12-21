@@ -1,0 +1,46 @@
+{
+  "environment": "kinder/ClutteredRetrieval2D-o25-v0",
+  "kindergarden": "0.2.5",
+  "agent": "planner",
+  "first_seed": 0,
+  "seeds": [
+    0
+  ],
+  "max_steps": 7000,
+  "workers": 1,
+  "summary": {
+    "episodes": 1,
+    "average_reward": -127.0,
+    "reward_std": 0.0,
+    "success_rate": 1.0,
+    "average_steps": 127.0
+  },
+  "episodes": [
+    {
+      "seed": 0,
+      "reward": -127.0,
+      "steps": 127,
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false
+    }
+  ],
+  "expected_outcome": "success",
+  "actual_outcome": "success",
+  "recording": {
+    "video": "ClutteredRetrieval2D-o25-v0_planner_seed-0.mp4",
+    "fps": 60,
+    "stop_after_steps": null,
+    "outcome_matches_expected": true,
+    "computation_seconds": 8.052619034249801,
+    "elapsed_seconds": 12.640555726015009,
+    "timeout_seconds": 420.0,
+    "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+    "source": {
+      "report": "reports/planner_results_all_variants.md",
+      "outcome": "success",
+      "timeout_seconds": 420.0
+    }
+  },
+  "timeout_seconds": 420.0
+}

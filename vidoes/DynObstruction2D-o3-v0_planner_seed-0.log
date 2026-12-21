@@ -1,0 +1,3 @@
+pybullet build time: Mar 13 2026 19:11:15
+Video saved to /home/constantinos/code/playground/.venv/video_staging/DynObstruction2D-o3-v0_planner_seed-0/DynObstruction2D-o3-v0_planner_seed-0.mp4
+{"environment": "kinder/DynObstruction2D-o3-v0", "seed": 0, "outcome": "success", "steps": 98, "matches_expected": true}

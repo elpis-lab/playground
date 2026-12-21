@@ -1,0 +1,48 @@
+{
+  "environment": "kinder/SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_counter-v0",
+  "kindergarden": "0.2.5",
+  "agent": "planner",
+  "first_seed": 0,
+  "seeds": [
+    0
+  ],
+  "max_steps": 7000,
+  "workers": 1,
+  "summary": {
+    "episodes": 1,
+    "average_reward": -5297.0,
+    "reward_std": 0.0,
+    "success_rate": 1.0,
+    "average_steps": 5297.0
+  },
+  "episodes": [
+    {
+      "seed": 0,
+      "reward": -5297.0,
+      "steps": 5297,
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false
+    }
+  ],
+  "expected_outcome": "failure",
+  "actual_outcome": "success",
+  "recording": {
+    "video": "SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_counter-v0_planner_seed-0.mp4",
+    "fps": 60,
+    "stop_after_steps": null,
+    "outcome_matches_expected": false,
+    "computation_seconds": 254.58374403143534,
+    "elapsed_seconds": 455.620024089003,
+    "timeout_seconds": 420.0,
+    "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+    "source": {
+      "report": "reports/planner_results_all_variants.md",
+      "outcome": "scene_timeout",
+      "timeout_seconds": 420.0
+    }
+  },
+  "timeout_seconds": 420.0,
+  "publication_note": "The historical timeout seed succeeded on replay. Its duplicate success video remains in staging because vidoes already contains a verified success video for this variant.",
+  "staging_report": ".venv/video_staging/SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_counter-v0_planner_seed-0/SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_counter-v0_planner_seed-0.json"
+}

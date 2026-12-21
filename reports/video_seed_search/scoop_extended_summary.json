@@ -1,0 +1,17 @@
+{
+  "scope": "Final bounded Scoop-only search: variants o50 and o100, seeds 6-7 only; excludes original and other extended searches",
+  "source_index": "scoop_extended_index.json",
+  "completed_trials": 4,
+  "finished_variants": [
+    "ScoopPour3D-o50-v0",
+    "ScoopPour3D-o100-v0"
+  ],
+  "success_candidates": [],
+  "no_success_found": [
+    "ScoopPour3D-o50-v0",
+    "ScoopPour3D-o100-v0"
+  ],
+  "pending_variants": [],
+  "scene_timeouts": 4,
+  "runtime_errors": 0
+}

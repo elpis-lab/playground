@@ -1,0 +1,46 @@
+{
+  "environment": "kinder/SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0",
+  "kindergarden": "0.2.5",
+  "agent": "planner",
+  "first_seed": 0,
+  "seeds": [
+    0
+  ],
+  "max_steps": 7000,
+  "workers": 1,
+  "summary": {
+    "episodes": 1,
+    "average_reward": -7000.0,
+    "reward_std": 0.0,
+    "success_rate": 0.0,
+    "average_steps": 7000.0
+  },
+  "episodes": [
+    {
+      "seed": 0,
+      "reward": -7000.0,
+      "steps": 7000,
+      "terminated": false,
+      "truncated": true,
+      "timed_out": false
+    }
+  ],
+  "expected_outcome": "failure",
+  "actual_outcome": "step_limit",
+  "recording": {
+    "video": "SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0_planner_seed-0.mp4",
+    "fps": 60,
+    "stop_after_steps": null,
+    "outcome_matches_expected": true,
+    "computation_seconds": 228.78868359670741,
+    "elapsed_seconds": 492.48419475503033,
+    "timeout_seconds": 420.0,
+    "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+    "source": {
+      "report": "reports/planner_results_all_variants.md",
+      "outcome": "step_limit",
+      "timeout_seconds": 420.0
+    }
+  },
+  "timeout_seconds": 420.0
+}

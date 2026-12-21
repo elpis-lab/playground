@@ -1,0 +1,13 @@
+pybullet build time: Mar 13 2026 19:11:15
+Environment: kinder/FrankaPickPlace3D-o1-v0
+Agent: planner
+Problem: A 3D tabletop task where a desk-mounted Franka FR3 arm must pick up objects and place them
+  at target locations on the desk.
+Variant: Pick up one cube from the desk and place it in the goal region on the desk.
+Video saved to vidoes/FrankaPickPlace3D-o1-v0_planner_seed-0.mp4
+[  1/1] seed=0 reward=-67.0 steps=67 success
+Average reward (total per episode): -67.00
+Reward standard deviation: 0.00
+Success rate: 100.0%
+Average steps: 67.0
+Results saved to vidoes/FrankaPickPlace3D-o1-v0_planner_seed-0.json

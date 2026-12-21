@@ -1,0 +1,15 @@
+pybullet build time: Mar 13 2026 19:11:15
+Recording SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bins-v0: step 250
+Recording SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bins-v0: step 500
+Recording SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bins-v0: step 750
+Recording SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bins-v0: step 1000
+Recording SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bins-v0: step 1250
+Recording SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bins-v0: step 1500
+Recording SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bins-v0: step 1750
+Recording SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bins-v0: step 2000
+Recording SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bins-v0: step 2250
+Recording SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bins-v0: step 2500
+Recording SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bins-v0: step 2750
+Recording SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bins-v0: step 3000
+Video saved to vidoes/SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bins-v0_planner_seed-0.mp4
+{"environment": "kinder/SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bins-v0", "seed": 0, "outcome": "success", "steps": 3121, "matches_expected": true}

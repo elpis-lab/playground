@@ -1,0 +1,43 @@
+{
+  "environment": "kinder/LimbRepositioning3D-isolated-left-arm-v0",
+  "kindergarden": "0.2.5",
+  "agent": "planner",
+  "first_seed": 0,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "max_steps": 7000,
+  "workers": 1,
+  "summary": {
+    "episodes": 3,
+    "average_reward": -276.3333333333333,
+    "reward_std": 40.672130780452385,
+    "success_rate": 1.0,
+    "average_steps": 276.3333333333333
+  },
+  "episodes": [
+    {
+      "seed": 0,
+      "reward": -309.0,
+      "steps": 309,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 1,
+      "reward": -301.0,
+      "steps": 301,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 2,
+      "reward": -219.0,
+      "steps": 219,
+      "terminated": true,
+      "truncated": false
+    }
+  ]
+}

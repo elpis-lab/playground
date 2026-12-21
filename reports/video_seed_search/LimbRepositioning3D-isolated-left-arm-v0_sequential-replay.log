@@ -1,0 +1,22 @@
+pybullet build time: Mar 13 2026 19:11:15
+Environment: kinder/LimbRepositioning3D-isolated-left-arm-v0
+Agent: planner
+b3Warning[examples/Importers/ImportURDFDemo/BulletUrdfImporter.cpp,126]:
+No inertial data for link, using mass=1, localinertiadiagonal = 1,1,1, identity local inertial frameb3Warning[examples/Importers/ImportURDFDemo/BulletUrdfImporter.cpp,126]:
+base_rootProblem: A 3D task where the robot must reposition a passive human limb, as an assistive robot would
+  when helping someone move an arm or a leg.
+Variant: Reposition the left arm on its own in an empty world.
+b3Warning[examples/Importers/ImportURDFDemo/BulletUrdfImporter.cpp,126]:
+No inertial data for link, using mass=1, localinertiadiagonal = 1,1,1, identity local inertial frameb3Warning[examples/Importers/ImportURDFDemo/BulletUrdfImporter.cpp,126]:
+base_root[  1/3] seed=0 reward=-309.0 steps=309 success
+b3Warning[examples/Importers/ImportURDFDemo/BulletUrdfImporter.cpp,126]:
+No inertial data for link, using mass=1, localinertiadiagonal = 1,1,1, identity local inertial frameb3Warning[examples/Importers/ImportURDFDemo/BulletUrdfImporter.cpp,126]:
+base_root[  2/3] seed=1 reward=-301.0 steps=301 success
+b3Warning[examples/Importers/ImportURDFDemo/BulletUrdfImporter.cpp,126]:
+No inertial data for link, using mass=1, localinertiadiagonal = 1,1,1, identity local inertial frameb3Warning[examples/Importers/ImportURDFDemo/BulletUrdfImporter.cpp,126]:
+base_root[  3/3] seed=2 reward=-219.0 steps=219 success
+Average reward (total per episode): -276.33
+Reward standard deviation: 40.67
+Success rate: 100.0%
+Average steps: 276.3
+Results saved to reports/video_seed_search/LimbRepositioning3D-isolated-left-arm-v0_sequential-replay.json

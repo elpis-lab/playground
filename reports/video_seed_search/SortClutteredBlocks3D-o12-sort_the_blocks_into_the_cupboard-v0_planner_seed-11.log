@@ -1,0 +1,16 @@
+pybullet build time: Mar 13 2026 19:11:15
+Environment: kinder/SortClutteredBlocks3D-o12-sort_the_blocks_into_the_cupboard-v0
+Agent: planner
+pybullet build time: Mar 13 2026 19:11:15
+/home/constantinos/.config/matplotlib is not a writable directory
+Matplotlib created a temporary cache directory at /tmp/matplotlib-c6sm63pu because there was an issue with the default path (/home/constantinos/.config/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+Problem: A 3D task where the robot must sort a pile of objects into different receptacles based on
+  their color. The objects may be initially in contact with each other.
+Variant: Sort 9 cubes and 3 cuboids by color into the matching shelves of a single cupboard.
+[  1/1] seed=11 reward=-7000.0 steps=7000 step limit
+Average reward (total per episode): -7000.00
+Reward standard deviation: 0.00
+Success rate: 0.0%
+Average steps: 7000.0
+Scene timeouts: 0
+Results saved to /home/constantinos/code/playground/reports/video_seed_search/SortClutteredBlocks3D-o12-sort_the_blocks_into_the_cupboard-v0_planner_seed-11.json

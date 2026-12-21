@@ -1,0 +1,7 @@
+pybullet build time: Mar 13 2026 19:11:15
+Recording DynScoopPour2D-o20-v0: step 250
+Recording DynScoopPour2D-o20-v0: step 500
+Recording DynScoopPour2D-o20-v0: step 750
+Recording DynScoopPour2D-o20-v0: step 1000
+Video saved to /home/constantinos/code/playground/.venv/video_staging/DynScoopPour2D-o20-v0_planner_seed-0/DynScoopPour2D-o20-v0_planner_seed-0.mp4
+{"environment": "kinder/DynScoopPour2D-o20-v0", "seed": 0, "outcome": "success", "steps": 1224, "matches_expected": true}

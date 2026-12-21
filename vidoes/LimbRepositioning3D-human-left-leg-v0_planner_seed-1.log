@@ -1,0 +1,10 @@
+pybullet build time: Mar 13 2026 19:11:15
+b3Warning[examples/Importers/ImportURDFDemo/BulletUrdfImporter.cpp,126]:
+No inertial data for link, using mass=1, localinertiadiagonal = 1,1,1, identity local inertial frameb3Warning[examples/Importers/ImportURDFDemo/BulletUrdfImporter.cpp,126]:
+base_rootb3Warning[examples/Importers/ImportURDFDemo/BulletUrdfImporter.cpp,126]:
+No inertial data for link, using mass=1, localinertiadiagonal = 1,1,1, identity local inertial frameb3Warning[examples/Importers/ImportURDFDemo/BulletUrdfImporter.cpp,126]:
+base_rootRecording LimbRepositioning3D-human-left-leg-v0: step 250
+Recording LimbRepositioning3D-human-left-leg-v0: step 500
+Video saved to /home/constantinos/code/playground/.venv/video_staging/LimbRepositioning3D-human-left-leg-v0_planner_seed-1/LimbRepositioning3D-human-left-leg-v0_planner_seed-1.mp4
+{"environment": "kinder/LimbRepositioning3D-human-left-leg-v0", "seed": 1, "outcome": "success", "steps": 672, "matches_expected": false}
+Recorded outcome differs from expectation; actual result preserved.
