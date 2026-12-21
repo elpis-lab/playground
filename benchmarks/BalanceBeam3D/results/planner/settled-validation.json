@@ -1,0 +1,181 @@
+{
+  "environment": "kinder/BalanceBeam3D-o3-v0",
+  "max_steps": 1500,
+  "settling_steps_required": 100,
+  "episodes": [
+    {
+      "seed": 0,
+      "first_task_success_step": 656,
+      "steps": 798,
+      "controller_complete": true,
+      "controller_phase": 24,
+      "failed_pick_retries": 0,
+      "failure_reason": null,
+      "settling_steps": 100,
+      "stable_success": true,
+      "beam_tilt_degrees": -0.1529146305843151,
+      "cube_beam_contacts": {
+        "large_block": true,
+        "small_block_1": true,
+        "small_block_2": true
+      },
+      "beam_contact_body_pairs": [
+        [
+          "large_block",
+          "seesaw_1_beam"
+        ],
+        [
+          "seesaw_1_beam",
+          "small_block_1"
+        ],
+        [
+          "seesaw_1_beam",
+          "small_block_2"
+        ]
+      ],
+      "cubes": {
+        "large_block": {
+          "x": 1.317324161529541,
+          "y": -0.11609131097793579,
+          "z": 0.06483372300863266,
+          "vx": -1.3425663382804487e-05,
+          "vy": -1.4838436072750483e-05,
+          "vz": 3.186223977991176e-07
+        },
+        "small_block_1": {
+          "x": 1.31157386302948,
+          "y": -0.20423543453216553,
+          "z": 0.0586434006690979,
+          "vx": -2.6137462555198e-05,
+          "vy": -1.3544851753977127e-05,
+          "vz": -5.307670107868034e-06
+        },
+        "small_block_2": {
+          "x": 1.320112943649292,
+          "y": -0.0298260860145092,
+          "z": 0.059132613241672516,
+          "vx": 1.1985764558630763e-06,
+          "vy": -1.4907207514625043e-05,
+          "vz": 5.2477103054116014e-06
+        }
+      },
+      "seconds": 63.310016931034625
+    },
+    {
+      "seed": 1,
+      "first_task_success_step": 578,
+      "steps": 720,
+      "controller_complete": true,
+      "controller_phase": 24,
+      "failed_pick_retries": 0,
+      "failure_reason": null,
+      "settling_steps": 100,
+      "stable_success": true,
+      "beam_tilt_degrees": -0.06487171482302437,
+      "cube_beam_contacts": {
+        "large_block": true,
+        "small_block_1": true,
+        "small_block_2": true
+      },
+      "beam_contact_body_pairs": [
+        [
+          "large_block",
+          "seesaw_1_beam"
+        ],
+        [
+          "seesaw_1_beam",
+          "small_block_1"
+        ],
+        [
+          "seesaw_1_beam",
+          "small_block_2"
+        ]
+      ],
+      "cubes": {
+        "large_block": {
+          "x": 1.2531582117080688,
+          "y": 0.22430747747421265,
+          "z": 0.06483574211597443,
+          "vx": -0.00013440096518024802,
+          "vy": -0.00015251799777615815,
+          "vz": -8.754369446251076e-06
+        },
+        "small_block_1": {
+          "x": 1.2522538900375366,
+          "y": 0.13873369991779327,
+          "z": 0.05881528556346893,
+          "vx": -0.00013681704876944423,
+          "vy": -0.0001493139861850068,
+          "vz": -7.078244379954413e-05
+        },
+        "small_block_2": {
+          "x": 1.2506972551345825,
+          "y": 0.3114418387413025,
+          "z": 0.058971527963876724,
+          "vx": -0.00010968450806103647,
+          "vy": -0.00014917089720256627,
+          "vz": 4.7225716116372496e-05
+        }
+      },
+      "seconds": 71.88162046903744
+    },
+    {
+      "seed": 10,
+      "first_task_success_step": 602,
+      "steps": 744,
+      "controller_complete": true,
+      "controller_phase": 24,
+      "failed_pick_retries": 0,
+      "failure_reason": null,
+      "settling_steps": 100,
+      "stable_success": true,
+      "beam_tilt_degrees": -0.3029377069973022,
+      "cube_beam_contacts": {
+        "large_block": true,
+        "small_block_1": true,
+        "small_block_2": true
+      },
+      "beam_contact_body_pairs": [
+        [
+          "large_block",
+          "seesaw_1_beam"
+        ],
+        [
+          "seesaw_1_beam",
+          "small_block_1"
+        ],
+        [
+          "seesaw_1_beam",
+          "small_block_2"
+        ]
+      ],
+      "cubes": {
+        "large_block": {
+          "x": 1.4745023250579834,
+          "y": -0.15034359693527222,
+          "z": 0.06481499969959259,
+          "vx": 4.124145198147744e-05,
+          "vy": 3.825173553195782e-05,
+          "vz": 6.205035333550768e-06
+        },
+        "small_block_1": {
+          "x": 1.469196081161499,
+          "y": -0.23734523355960846,
+          "z": 0.058394018560647964,
+          "vx": 2.4584249331383035e-05,
+          "vy": 4.0525956137571484e-05,
+          "vz": 3.610703743106569e-06
+        },
+        "small_block_2": {
+          "x": 1.4754719734191895,
+          "y": -0.05879564583301544,
+          "z": 0.05937452241778374,
+          "vx": 5.247023727861233e-05,
+          "vy": 3.950503742089495e-05,
+          "vz": 1.219478599523427e-05
+        }
+      },
+      "seconds": 75.64303663792089
+    }
+  ]
+}

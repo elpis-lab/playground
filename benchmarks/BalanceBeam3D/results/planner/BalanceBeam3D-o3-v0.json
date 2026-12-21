@@ -1,0 +1,43 @@
+{
+  "environment": "kinder/BalanceBeam3D-o3-v0",
+  "kindergarden": "0.2.5",
+  "agent": "planner",
+  "first_seed": 0,
+  "seeds": [
+    0,
+    1,
+    10
+  ],
+  "max_steps": 1500,
+  "workers": 1,
+  "summary": {
+    "episodes": 3,
+    "average_reward": -612.0,
+    "reward_std": 32.61901286060018,
+    "success_rate": 1.0,
+    "average_steps": 612.0
+  },
+  "episodes": [
+    {
+      "seed": 0,
+      "reward": -656.0,
+      "steps": 656,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 1,
+      "reward": -578.0,
+      "steps": 578,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 10,
+      "reward": -602.0,
+      "steps": 602,
+      "terminated": true,
+      "truncated": false
+    }
+  ]
+}

@@ -65,6 +65,19 @@ class EvaluationTests(unittest.TestCase):
                 evaluate(unittest.mock.Mock(side_effect=RuntimeError("agent failed")))
         self.assertTrue(env.closed)
 
+    def test_viewer_opens_before_environment_and_closes_if_creation_fails(self):
+        with patch("kinder.register_all_environments"), patch(
+            "kinder_benchmark.evaluation.Viewer"
+        ) as viewer:
+            def make(*args, **kwargs):
+                viewer.assert_called_once()
+                raise RuntimeError("environment creation failed")
+
+            with patch("kinder.make", side_effect=make):
+                with self.assertRaisesRegex(RuntimeError, "environment creation failed"):
+                    evaluate(Agent, render=True)
+            viewer.return_value.close.assert_called_once()
+
     def test_rendering_preserves_episode_results(self):
         runs = []
         for render in (False, True):

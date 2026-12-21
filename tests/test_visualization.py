@@ -25,6 +25,15 @@ class ViewerTests(unittest.TestCase):
     def test_frame_preserves_aspect_ratio(self):
         self.assertEqual(self.viewer.surface.get_size(), (900, 450))
 
+    def test_loading_screen_is_painted_before_first_frame(self):
+        self.viewer.close()
+        self.viewer = Viewer("Loading test", fps=1000)
+        self.assertIsNone(self.viewer.surface)
+        self.assertIn("Loading", self.viewer.status)
+        self.assertEqual(self.pygame.display.get_caption()[0], "Loading test")
+        self.assertEqual(tuple(self.viewer.screen.get_at((450, 325)))[:3], (245, 245, 245))
+        self.assertGreater(self.pygame.surfarray.array3d(self.viewer.screen)[:, 655:].std(), 0)
+
     def test_pause_single_step_then_resume(self):
         with patch.object(self.pygame.event, "get", side_effect=[
             [], [self.key(self.pygame.K_n)],

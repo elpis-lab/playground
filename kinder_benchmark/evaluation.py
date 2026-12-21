@@ -141,14 +141,16 @@ def evaluate(
         return results
     kinder.register_all_environments()
     render_options = {"render_mode": "rgb_array"} if render else {}
-    env = kinder.make(env_id, max_episode_steps=max_steps, **render_options)
+    env = None
     results = []
     viewer = None
     try:
-        if describe:
-            print_problem(env)
+        # Create and paint SDL's window before MuJoCo creates its GL context.
         if render:
             viewer = Viewer(env_id, fps=fps, paused=paused)
+        env = kinder.make(env_id, max_episode_steps=max_steps, **render_options)
+        if describe:
+            print_problem(env)
         for index, episode_seed in enumerate(episode_seeds):
             result = run_episode(env, agent_class, episode_seed, max_steps, viewer)
             results.append(result)
@@ -156,7 +158,8 @@ def evaluate(
                 _print_progress(result, index, episodes)
     finally:
         try:
-            env.close()
+            if env is not None:
+                env.close()
         finally:
             if viewer is not None:
                 viewer.close()

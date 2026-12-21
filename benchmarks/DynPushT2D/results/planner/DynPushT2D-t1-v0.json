@@ -1,0 +1,99 @@
+{
+  "environment": "kinder/DynPushT2D-t1-v0",
+  "kindergarden": "0.2.5",
+  "agent": "planner",
+  "first_seed": 0,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "max_steps": 2000,
+  "workers": 2,
+  "summary": {
+    "episodes": 10,
+    "average_reward": -260.5,
+    "reward_std": 72.77259099413735,
+    "success_rate": 1.0,
+    "average_steps": 260.5
+  },
+  "episodes": [
+    {
+      "seed": 0,
+      "reward": -260.0,
+      "steps": 260,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 1,
+      "reward": -383.0,
+      "steps": 383,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 2,
+      "reward": -277.0,
+      "steps": 277,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 3,
+      "reward": -222.0,
+      "steps": 222,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 4,
+      "reward": -124.0,
+      "steps": 124,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 5,
+      "reward": -346.0,
+      "steps": 346,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 6,
+      "reward": -267.0,
+      "steps": 267,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 7,
+      "reward": -235.0,
+      "steps": 235,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 8,
+      "reward": -313.0,
+      "steps": 313,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 9,
+      "reward": -178.0,
+      "steps": 178,
+      "terminated": true,
+      "truncated": false
+    }
+  ]
+}
