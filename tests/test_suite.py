@@ -2,7 +2,9 @@
 
 import tempfile
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from threading import Event
 from unittest.mock import patch
 
 import gymnasium as gym
@@ -82,12 +84,49 @@ class PlannerSuiteTests(unittest.TestCase):
         class Generic:
             pass
 
+        def solve(env, agent, seed, limit):
+            return suite.EpisodeResult(seed, -1, 1, True, False)
+
         with patch.object(suite, "planner_families", return_value=["Example"]), patch.object(
             suite, "load_agent", return_value=Generic
-        ), patch.object(suite, "_run_batch", return_value=suite.Benchmark("Example")) as run:
+        ), patch("kinder.make", side_effect=[SmallEnv(), SmallEnv()]) as make, patch.object(
+            suite, "run_episode", side_effect=solve
+        ) as run:
             self.command("--seeds", "8", "12", "--output", str(self.output))
-        self.assertEqual([c.kwargs["env_id"] for c in run.call_args_list], self.families["Example"])
-        self.assertTrue(all(c.args == ([8, 12],) for c in run.call_args_list))
+        self.assertEqual([c.args[0] for c in make.call_args_list], self.families["Example"])
+        self.assertEqual([c.args[2] for c in run.call_args_list], [8, 12, 8, 12])
+        self.assertTrue(all(c.args[0].closed for c in run.call_args_list))
+
+    def test_slow_episode_does_not_block_later_benchmarks(self):
+        # Hold the first seed until a different benchmark finishes. The queue
+        # must refill more than once while this seed occupies one worker.
+        released = Event()
+        jobs = [(name, None, seed) for name in ("First", "Next") for seed in range(6)]
+
+        def run(job):
+            if job == jobs[0]:
+                self.assertTrue(released.wait(timeout=5), "Later seeds were blocked")
+            return job
+
+        with patch.object(
+            suite, "ProcessPoolExecutor", return_value=ThreadPoolExecutor(2)
+        ), patch.object(
+            suite, "_run_job", side_effect=run
+        ):
+            completed = []
+            for job in suite._completed(jobs, workers=2, max_steps=10):
+                completed.append(job)
+                if job == jobs[-1]:
+                    released.set()
+        self.assertCountEqual(completed, jobs)
+        self.assertEqual(completed[-1], jobs[0])
+
+    def test_workers_can_outnumber_seeds(self):
+        with patch.object(suite, "planner_families", return_value=["Example"]), patch.object(
+            suite, "load_agent", return_value=object
+        ), patch.object(suite, "_completed", return_value=[]) as dispatch:
+            self.command("--num-seeds", "1", "--workers", "5", "--output", str(self.output))
+        self.assertEqual(dispatch.call_args.args[1], 2)
 
     def test_default_output_and_seed_count(self):
         with patch.object(cli, "run_suite", return_value=True) as run:

@@ -1,11 +1,12 @@
 """Discover local planners and benchmark them on the same seeds."""
 
+import atexit
 import multiprocessing
-from concurrent.futures import ProcessPoolExecutor
-from contextlib import closing, nullcontext
+from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
+from contextlib import closing
 from dataclasses import dataclass, field
-from functools import partial
 from importlib.metadata import version
+from time import monotonic
 
 import kinder
 
@@ -104,21 +105,78 @@ class Benchmark:
         if missed:
             parts.append("**Unsolved seeds** " + ", ".join(map(str, missed)))
         if self.errors:
-            parts.append("#### Errors\n\n" + "\n".join(f"- {e}" for e in self.errors))
+            parts.append("#### Errors\n\n" + "\n".join(f"- {e}" for e in sorted(self.errors)))
         return "\n\n".join(parts)
 
 
-def _run_batch(seeds, *, env_id, agent, max_steps):
-    """Reuse one environment per worker and preserve results if a seed fails."""
-    batch = Benchmark(env_id)
-    with closing(kinder.make(env_id, max_episode_steps=max_steps)) as env:
-        batch.description = describe(env)
-        for seed in seeds:
-            try:
-                batch.results.append(run_episode(env, agent, seed, max_steps))
-            except Exception as exc:
-                batch.errors.append(f"Seed {seed} — {type(exc).__name__} {exc}")
-    return batch
+class _Worker:
+    """Keep just the current environment open across consecutive seeds."""
+
+    def __init__(self, max_steps):
+        self.max_steps = max_steps
+        self.env_id = None
+        self.env = None
+
+    def close(self):
+        if self.env is not None:
+            self.env.close()
+            self.env = self.env_id = None
+
+    def run(self, env_id, agent, seed):
+        episode = Benchmark(env_id)
+        try:
+            if self.env_id != env_id:
+                self.close()
+                self.env = kinder.make(env_id, max_episode_steps=self.max_steps)
+                self.env_id = env_id
+                episode.description = describe(self.env)
+            episode.results.append(run_episode(self.env, agent, seed, self.max_steps))
+        except Exception as exc:
+            episode.errors.append(f"Seed {seed} — {type(exc).__name__} {exc}")
+        return episode
+
+
+_worker: _Worker
+
+
+def _init_worker(max_steps):
+    global _worker
+    kinder.register_all_environments()
+    _worker = _Worker(max_steps)
+    atexit.register(_worker.close)
+
+
+def _run_job(job):
+    return _worker.run(*job)
+
+
+def _completed(jobs, workers, max_steps):
+    """Feed a shared queue across family boundaries and consume in finish order."""
+    jobs = iter(jobs)
+    if workers <= 1:
+        with closing(_Worker(max_steps)) as worker:
+            for job in jobs:
+                yield worker.run(*job)
+        return
+
+    with ProcessPoolExecutor(
+        max_workers=workers, mp_context=multiprocessing.get_context("spawn"),
+        initializer=_init_worker, initargs=(max_steps,),
+    ) as pool:
+        # Keep a small backlog so reporting never stalls dispatch. Avoid
+        # allocating one future per scene for large sweeps.
+        pending = set()
+        while True:
+            while len(pending) < 2 * workers:
+                job = next(jobs, None)
+                if job is None:
+                    break
+                pending.add(pool.submit(_run_job, job))
+            if not pending:
+                return
+            done, pending = wait(pending, return_when=FIRST_COMPLETED)
+            for future in done:
+                yield future.result()
 
 
 def _report(benchmarks, seeds, max_steps, workers, progress):
@@ -129,7 +187,7 @@ def _report(benchmarks, seeds, max_steps, workers, progress):
     successes = sum(r.terminated for b in benchmarks for r in b.results)
     lines = [
         "# KinDER planner benchmark", "",
-        f"**{successes} successes in {runs} completed runs** · {progress} planners checked", "",
+        f"**{successes} successes in {runs} completed runs** · {progress} benchmarks checked", "",
         f"KinDER {version('kindergarden')} · Seeds {seed_list} · "
         f"Step limit {max_steps} · Worker limit {workers}", "",
         "Success requires KinDER termination. Average steps include timeouts. "
@@ -144,44 +202,52 @@ def _report(benchmarks, seeds, max_steps, workers, progress):
 
 
 def run_suite(families, seeds, max_steps, workers, output):
-    """Write progress after each benchmark and return whether all ran cleanly."""
+    """Schedule independent episodes across the entire suite."""
     names = planner_families()
     if not names:
         raise ValueError("No planner modules or packages found")
     output.parent.mkdir(parents=True, exist_ok=True)
-    count = min(workers, len(seeds))
-    batches = [seeds[i::count] for i in range(count)]
-    executor = nullcontext()
-    if count > 1:
-        executor = ProcessPoolExecutor(
-            max_workers=count, mp_context=multiprocessing.get_context("spawn"),
-            initializer=kinder.register_all_environments,
-        )
-    benchmarks = []
-    with executor as pool:
-        run = pool.map if pool else map
-        for index, family in enumerate(names, 1):
-            progress = f"{index}/{len(names)}"
-            print(f"[{progress}] {family}", flush=True)
-            try:
-                agent, variants = _load_planner(family, families.get(family))
-            except Exception as exc:
-                benchmarks.append(Benchmark(family, errors=[str(exc)]))
-                print(f"  {exc}", flush=True)
-            else:
-                for env_id in variants:
-                    benchmark = Benchmark(env_id)
-                    benchmarks.append(benchmark)
-                    evaluate = partial(_run_batch, env_id=env_id, agent=agent, max_steps=max_steps)
-                    try:
-                        for batch in run(evaluate, batches):
-                            benchmark.description = batch.description
-                            benchmark.results.extend(batch.results)
-                            benchmark.errors.extend(batch.errors)
-                    except Exception as exc:
-                        benchmark.errors.append(f"{type(exc).__name__} {exc}")
-                    print(benchmark.row(), flush=True)
-            report = _report(benchmarks, seeds, max_steps, workers, progress)
-            output.write_text(report, encoding="utf-8")
+    benchmarks = {}
+    agents = {}
+    for family in names:
+        try:
+            agent, variants = _load_planner(family, families.get(family))
+        except Exception as exc:
+            benchmarks[family] = Benchmark(family, errors=[str(exc)])
+            print(f"{family} — {exc}", flush=True)
+            continue
+        for env_id in variants:
+            benchmarks[env_id] = Benchmark(env_id)
+            agents[env_id] = agent
+
+    # Order by environment for reuse, but never wait for a variant to finish
+    # before dispatching seeds from the next one.
+    jobs = ((env_id, agent, seed) for env_id, agent in agents.items() for seed in seeds)
+    total = len(agents) * len(seeds)
+    checked = len(benchmarks) - len(agents)
+
+    def checkpoint():
+        active = [b for b in benchmarks.values() if b.results or b.errors]
+        progress = f"{checked}/{len(benchmarks)}"
+        output.write_text(_report(active, seeds, max_steps, workers, progress), encoding="utf-8")
+
+    print(f"Scheduling {total} episodes with up to {workers} workers", flush=True)
+    last_update = monotonic()
+    for index, episode in enumerate(_completed(jobs, min(workers, total), max_steps), 1):
+        benchmark = benchmarks[episode.name]
+        if episode.description:
+            benchmark.description = episode.description
+        benchmark.results.extend(episode.results)
+        benchmark.errors.extend(episode.errors)
+        finished = len(benchmark.results) + len(benchmark.errors) == len(seeds)
+        if finished:
+            checked += 1
+            print(benchmark.row(), flush=True)
+        if finished or monotonic() - last_update >= 10:
+            print(f"[{index}/{total}] episodes processed", flush=True)
+            checkpoint()
+            last_update = monotonic()
+    if not total:
+        checkpoint()
     print(f"Planner report saved to {output}")
-    return not any(b.errors for b in benchmarks)
+    return not any(b.errors for b in benchmarks.values())

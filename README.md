@@ -62,7 +62,12 @@ on its documented variant. For a new planner, set `benchmark_env_id` on its
 every registered variant in that family.
 
 The defaults are 10 seeds starting at 0, one worker and a limit of 1,000
-actions per episode. Workers split the seeds within each benchmark.
+actions per episode. Workers share one queue across all benchmarks. Each
+job runs one seed. Jobs are grouped by environment so workers can reuse
+it, and a free worker can start the next benchmark while other workers
+finish slower scenes. The pool size is limited by the total number of
+episodes across the suite.
+
 `--episodes` is an alias for `--num-seeds`. Use `--seeds 3 7 42` for an
 explicit list, or change the starting seed, action limit and report path.
 
@@ -71,9 +76,11 @@ kinder-bench --all-planners --seed 100 --num-seeds 50 --workers 8 \
     --max-steps 100 --output reports/planners-100-149.md
 ```
 
-The report updates after each family and replaces the file at the selected
-path. It shows completed runs, successes, success rates and average steps
-including timeouts. Click a benchmark name to see the task, observation
+The report updates when a benchmark finishes and roughly every 10 seconds
+as new results arrive. It replaces the file at the selected path. Rows stay
+in benchmark order and show partial results while the suite runs. The table
+includes completed runs, successes, success rates and average steps including
+timeouts. Click a benchmark name to see the task, observation
 fields, action definitions and any unsolved seeds. A missing backend or a
 planner error appears in the report and sets a nonzero exit status after the
 remaining benchmarks finish. The suite leaves the per-variant JSON files alone.
