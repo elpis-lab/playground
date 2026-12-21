@@ -4,7 +4,6 @@ from pathlib import Path
 import unittest
 
 import kinder
-import mujoco
 import numpy as np
 
 from .planner_agent import Agent
@@ -19,6 +18,7 @@ class BalancePlannerTests(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):
         cls.env.close()
+        del cls.env
 
     def setUp(self):
         self.observation, self.info = self.env.reset(seed=0)
@@ -44,6 +44,16 @@ class BalancePlannerTests(unittest.TestCase):
         self.assertEqual(self.agent.retries, 1)
         self.assertEqual(action[-1], 0.0)
 
+    def test_dropped_cube_restarts_pick_during_transport(self):
+        self.agent.act(self.observation, self.info)
+        self.agent.index = 20
+        self.agent.elapsed = 12
+        action = self.agent.act(self.observation, self.info)
+        self.assertEqual(self.agent.index, 16)
+        self.assertEqual(self.agent.elapsed, 1)
+        self.assertEqual(self.agent.retries, 1)
+        self.assertEqual(action[-1], 0.0)
+
     def test_contact_during_closing_does_not_deadlock(self):
         self.agent.act(self.observation, self.info)
         self.agent.index = 2
@@ -64,6 +74,9 @@ class BalancePlannerTests(unittest.TestCase):
         )
 
     def test_release_occurs_above_goal_volume(self):
+        # Let KinDER configure the headless backend before importing MuJoCo.
+        import mujoco
+
         self.agent.act(self.observation, self.info)
         path = (
             Path(kinder.__file__).parent

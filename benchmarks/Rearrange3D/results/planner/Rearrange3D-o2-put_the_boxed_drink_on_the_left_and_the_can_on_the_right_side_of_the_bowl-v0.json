@@ -1,0 +1,43 @@
+{
+  "environment": "kinder/Rearrange3D-o2-put_the_boxed_drink_on_the_left_and_the_can_on_the_right_side_of_the_bowl-v0",
+  "kindergarden": "0.2.5",
+  "agent": "planner",
+  "first_seed": 0,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "max_steps": 1000,
+  "workers": 3,
+  "summary": {
+    "episodes": 3,
+    "average_reward": -421.0,
+    "reward_std": 2.160246899469287,
+    "success_rate": 1.0,
+    "average_steps": 421.0
+  },
+  "episodes": [
+    {
+      "seed": 0,
+      "reward": -423.0,
+      "steps": 423,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 1,
+      "reward": -422.0,
+      "steps": 422,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 2,
+      "reward": -418.0,
+      "steps": 418,
+      "terminated": true,
+      "truncated": false
+    }
+  ]
+}

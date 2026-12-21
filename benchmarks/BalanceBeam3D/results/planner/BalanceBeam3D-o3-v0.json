@@ -6,36 +6,92 @@
   "seeds": [
     0,
     1,
-    10
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
   ],
-  "max_steps": 1500,
-  "workers": 1,
+  "max_steps": 1000,
+  "workers": 5,
   "summary": {
-    "episodes": 3,
-    "average_reward": -612.0,
-    "reward_std": 32.61901286060018,
+    "episodes": 10,
+    "average_reward": -644.4,
+    "reward_std": 31.372599509763294,
     "success_rate": 1.0,
-    "average_steps": 612.0
+    "average_steps": 644.4
   },
   "episodes": [
     {
       "seed": 0,
-      "reward": -656.0,
-      "steps": 656,
+      "reward": -683.0,
+      "steps": 683,
       "terminated": true,
       "truncated": false
     },
     {
       "seed": 1,
-      "reward": -578.0,
-      "steps": 578,
+      "reward": -604.0,
+      "steps": 604,
       "terminated": true,
       "truncated": false
     },
     {
-      "seed": 10,
-      "reward": -602.0,
-      "steps": 602,
+      "seed": 2,
+      "reward": -622.0,
+      "steps": 622,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 3,
+      "reward": -647.0,
+      "steps": 647,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 4,
+      "reward": -631.0,
+      "steps": 631,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 5,
+      "reward": -682.0,
+      "steps": 682,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 6,
+      "reward": -652.0,
+      "steps": 652,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 7,
+      "reward": -644.0,
+      "steps": 644,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 8,
+      "reward": -592.0,
+      "steps": 592,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 9,
+      "reward": -687.0,
+      "steps": 687,
       "terminated": true,
       "truncated": false
     }

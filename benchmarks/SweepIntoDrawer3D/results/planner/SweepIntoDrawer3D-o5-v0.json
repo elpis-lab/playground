@@ -1,0 +1,43 @@
+{
+  "environment": "kinder/SweepIntoDrawer3D-o5-v0",
+  "kindergarden": "0.2.5",
+  "agent": "planner",
+  "first_seed": 0,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "max_steps": 1000,
+  "workers": 3,
+  "summary": {
+    "episodes": 3,
+    "average_reward": -564.0,
+    "reward_std": 16.06237840420901,
+    "success_rate": 1.0,
+    "average_steps": 564.0
+  },
+  "episodes": [
+    {
+      "seed": 0,
+      "reward": -561.0,
+      "steps": 561,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 1,
+      "reward": -585.0,
+      "steps": 585,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 2,
+      "reward": -546.0,
+      "steps": 546,
+      "terminated": true,
+      "truncated": false
+    }
+  ]
+}

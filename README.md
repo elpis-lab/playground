@@ -15,6 +15,8 @@ Observation-based planners are also available for
 [Motion2D](benchmarks/Motion2D/README.md),
 [Obstruction2D](benchmarks/Obstruction2D/README.md), and
 [StickButton2D](benchmarks/StickButton2D/README.md).
+The [Dynamic3D results](#dynamic3d-planners) cover 11 more tasks, including
+navigation, object manipulation and limb repositioning.
 
 ## Setup
 
@@ -67,6 +69,11 @@ job runs one seed. Jobs are grouped by environment so workers can reuse
 it, and a free worker can start the next benchmark while other workers
 finish slower scenes. The pool size is limited by the total number of
 episodes across the suite.
+
+For [SweepSimple3D](benchmarks/SweepSimple3D/README.md), use
+`--max-steps 7000` to give the robot enough actions to move all 50 cubes.
+This setting applies to every scene, including the expensive 100-cube
+ScoopPour3D task.
 
 `--episodes` is an alias for `--num-seeds`. Use `--seeds 3 7 42` for an
 explicit list, or change the starting seed, action limit and report path.
@@ -163,20 +170,10 @@ for that agent and variant. Use `--output` to keep a separate report.
 
 ## Dynamic planners
 
-These controllers use observation feedback to push the T-shaped object, scoop
-and pour particles with a hook, or place three cubes on the balance beam.
-See each benchmark's documentation for validation results and limitations:
-[DynPushT2D](benchmarks/DynPushT2D/README.md),
-[DynScoopPour2D](benchmarks/DynScoopPour2D/README.md), and
-[BalanceBeam3D](benchmarks/BalanceBeam3D/README.md).
-
 | Planner | Tested scenes | Result | Action limit |
-| --- | --- | --- | --- |
-| DynPushT2D | Seeds 0–9 | 10/10 solved | 2,000 |
-| DynScoopPour2D | Seeds 0, 1, 10, 14 | 2/4 solved; wall-adjacent hooks timed out | 2,500 |
-| BalanceBeam3D | Seeds 0, 1, 10 | 3/3 stable after release and settling | 1,500 |
-
-These are limited validation sets, not guarantees for every scene.
+| --- | --- | --- | ---: |
+| [DynPushT2D](benchmarks/DynPushT2D/README.md) | Seeds 0–9 | 10/10 solved | 2,000 |
+| [DynScoopPour2D](benchmarks/DynScoopPour2D/README.md) | Seeds 0, 1, 10, 14 | 2/4 solved. Wall-adjacent hooks timed out. | 2,500 |
 
 ```bash
 source .venv/bin/activate
@@ -185,10 +182,55 @@ kinder-bench --env kinder/DynScoopPour2D-o30-v0 --agent planner --render --episo
 kinder-bench --env kinder/BalanceBeam3D-o3-v0 --agent planner --render --episodes 1 --max-steps 1500 --fps 60
 ```
 
-Omit `--render` for evaluation. The standard success flag can precede physical
-settling: BalanceBeam checks a broad region above the beam, and ScoopPour uses
-the previous observation. Their benchmark folders document additional checks
-that continue through settling.
+Omit `--render` for evaluation. DynScoopPour2D checks the previous
+observation, so its benchmark folder also documents a settling check.
+
+### Dynamic3D planners
+
+`--all-planners` discovers these controllers automatically. Each name links
+to its implementation notes, run command and tests. The success counts link
+to the saved KinDER reports. Those runs used seeds 0–2, except for
+BalanceBeam3D, which used seeds 0–9. Averages include unsuccessful runs.
+
+| Planner | Task | Solved | Mean actions | Action limit |
+| --- | --- | ---: | ---: | ---: |
+| [BalanceBeam3D](benchmarks/BalanceBeam3D/README.md) | Balance three cubes on the beam. | [10/10](benchmarks/BalanceBeam3D/results/planner/BalanceBeam3D-o3-v0.json) | 644.4 | 1,000 |
+| [ConstrainedCupboard3D](benchmarks/ConstrainedCupboard3D/README.md) | Insert the rod into the bottom shelf. | [3/3](benchmarks/ConstrainedCupboard3D/results/planner/ConstrainedCupboard3D-o1-v0.json) | 388.3 | 1,000 |
+| [Dynamo3D](benchmarks/Dynamo3D/README.md) | Drive around three chairs into the target square. | [3/3](benchmarks/Dynamo3D/results/planner/Dynamo3D-o3-v0.json) | 90.3 | 1,000 |
+| [LimbRepositioning3D](benchmarks/LimbRepositioning3D/README.md) | Guide the seated model’s left arm to the target joint angles. | [3/3](benchmarks/LimbRepositioning3D/results/planner/LimbRepositioning3D-wheelchair-left-arm-v0.json) | 291.3 | 1,000 |
+| [Rearrange3D](benchmarks/Rearrange3D/README.md) | Place the boxed drink and can on opposite sides of the bowl. | [3/3](benchmarks/Rearrange3D/results/planner/Rearrange3D-o2-put_the_boxed_drink_on_the_left_and_the_can_on_the_right_side_of_the_bowl-v0.json) | 421.0 | 1,000 |
+| [ScoopPour3D](benchmarks/ScoopPour3D/README.md) | Transfer all 100 cubes to the green bin. | [0/3](benchmarks/ScoopPour3D/results/planner/ScoopPour3D-o100-v0.json) | 400.0 | 400 |
+| [Shelf3D](benchmarks/Shelf3D/README.md) | Place two cubes on the third shelf. | [3/3](benchmarks/Shelf3D/results/planner/Shelf3D-o2-v0.json) | 609.3 | 1,000 |
+| [SortClutteredBlocks3D](benchmarks/SortClutteredBlocks3D/README.md) | Sort four cubes into their matching color bins. | [3/3](benchmarks/SortClutteredBlocks3D/results/planner/SortClutteredBlocks3D-o4-sort_the_cluttered_blocks_into_bins-v0.json) | 441.7 | 1,000 |
+| [SweepIntoDrawer3D](benchmarks/SweepIntoDrawer3D/README.md) | Open the drawer and sweep five cubes into it. | [3/3](benchmarks/SweepIntoDrawer3D/results/planner/SweepIntoDrawer3D-o5-v0.json) | 564.0 | 1,000 |
+| [SweepSimple3D](benchmarks/SweepSimple3D/README.md) | Move all 50 cubes to the right side of the island. | [3/3](benchmarks/SweepSimple3D/results/planner/SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0.json) | 4,876.3 | 7,000 |
+| [Tossing3D](benchmarks/Tossing3D/README.md) | Toss a cube into the bin beyond the barrier. | [3/3](benchmarks/Tossing3D/results/planner/Tossing3D-o1-v0.json) | 369.7 | 1,000 |
+
+In additional runs on seeds 103, 211 and 302, all ten planners with
+successes in the table also solved all three scenes at the listed action
+limits. To repeat these checks on an individual benchmark, replace
+`--episodes 3` or `--episodes 10` with `--seeds 103 211 302` and omit `--save`.
+
+**SweepSimple3D needs a longer action budget.** The robot carries cubes
+around the island with its gripper. The default 1,000 actions cover about
+a fifth of the task. To allow 7,000 actions per scene across the suite,
+run the following command. Both SweepSimple3D and ScoopPour3D can take
+several minutes per seed. A short `--timeout` may stop them early.
+
+```bash
+kinder-bench --all-planners --num-seeds 3 --workers 3 --max-steps 7000 \
+    --output reports/planners-long.md
+```
+
+**ScoopPour3D remains unsolved at 100 cubes.** The planner moves small
+groups with the gripper. It solved the [10-cube variant](benchmarks/ScoopPour3D/results/planner/ScoopPour3D-o10-v0.json)
+on all three seeds. The suite targets the 100-cube variant.
+
+KinDER can signal success before objects come to rest. In a separate
+[BalanceBeam3D settling check](benchmarks/BalanceBeam3D/results/planner/settled-validation.json),
+all three cubes remained in contact with the beam on seeds 0–10.
+[SweepSimple3D](benchmarks/SweepSimple3D/README.md) also has a validation
+command that continues through release and checks the final cube speeds.
 
 ## Visualize agents
 

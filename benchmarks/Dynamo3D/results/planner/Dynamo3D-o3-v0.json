@@ -1,0 +1,43 @@
+{
+  "environment": "kinder/Dynamo3D-o3-v0",
+  "kindergarden": "0.2.5",
+  "agent": "planner",
+  "first_seed": 0,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "max_steps": 1000,
+  "workers": 3,
+  "summary": {
+    "episodes": 3,
+    "average_reward": -90.33333333333333,
+    "reward_std": 3.681787005729087,
+    "success_rate": 1.0,
+    "average_steps": 90.33333333333333
+  },
+  "episodes": [
+    {
+      "seed": 0,
+      "reward": -86.0,
+      "steps": 86,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 1,
+      "reward": -90.0,
+      "steps": 90,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 2,
+      "reward": -95.0,
+      "steps": 95,
+      "terminated": true,
+      "truncated": false
+    }
+  ]
+}

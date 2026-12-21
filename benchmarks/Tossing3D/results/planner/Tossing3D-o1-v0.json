@@ -1,0 +1,43 @@
+{
+  "environment": "kinder/Tossing3D-o1-v0",
+  "kindergarden": "0.2.5",
+  "agent": "planner",
+  "first_seed": 0,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "max_steps": 1000,
+  "workers": 3,
+  "summary": {
+    "episodes": 3,
+    "average_reward": -369.6666666666667,
+    "reward_std": 3.858612300930075,
+    "success_rate": 1.0,
+    "average_steps": 369.6666666666667
+  },
+  "episodes": [
+    {
+      "seed": 0,
+      "reward": -375.0,
+      "steps": 375,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 1,
+      "reward": -368.0,
+      "steps": 368,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 2,
+      "reward": -366.0,
+      "steps": 366,
+      "terminated": true,
+      "truncated": false
+    }
+  ]
+}

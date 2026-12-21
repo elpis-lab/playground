@@ -1,8 +1,8 @@
 """Feedback pick-and-place controller for the standard three-cube balance task."""
 
-import numpy as np
+from math import acos, atan2, cos, pi, sin
 
-from benchmarks.PrplLab3D.planner_agent import configuration
+import numpy as np
 
 
 CUBES = ("large_block", "small_block_1", "small_block_2")
@@ -11,8 +11,26 @@ ROBOT_FIELDS = ["pos_base_x", "pos_base_y", "pos_base_rot"] + [
 ]
 
 
+def configuration(x, y, z, roll):
+    """Solve for the mobile base and a downward grasp aligned with the cube."""
+    # Gen3 link lengths, shoulder and fingertip offsets in metres.
+    yaw, reach, lateral = 1.05, 0.54, 0.00135
+    upper, lower = 0.42076, 0.31436
+    dx = reach - 0.1199
+    dz = z + 0.287455 - 0.67961
+    bend = acos((dx**2 + dz**2 - upper**2 - lower**2) / (2 * upper * lower))
+    shoulder = atan2(dx, dz) - atan2(lower * sin(bend), upper + lower * cos(bend))
+    return np.array([
+        x - reach * cos(yaw) + lateral * sin(yaw),
+        y - reach * sin(yaw) - lateral * cos(yaw),
+        yaw, 0, shoulder, -pi, -bend, 0, shoulder + bend - pi, pi / 2 - yaw + roll,
+    ])
+
+
 class Agent:
     """Move observed cubes to mass-balanced beam slots with a physical gripper."""
+
+    benchmark_env_id = "kinder/BalanceBeam3D-o3-v0"
 
     def __init__(self, *, observation_space, action_space, seed):
         self.observation_space = observation_space
@@ -66,10 +84,11 @@ class Agent:
         if self.failed or self.index >= len(self.queue):
             return action
 
-        # Check the object itself moved upward before attempting transport.
-        if self.index % 8 == 4 and self.elapsed == 0:
+        # Keep checking the cube during transport. It can slip out even when
+        # the initial lift succeeded. Wait for a falling cube to land first.
+        if self.index % 8 == 4:
             obj = state.get_object_from_name(CUBES[self.index // 8])
-            if state.get(obj, "z") < 0.08:
+            if state.get(obj, "z") < 0.03:
                 self.retries += 1
                 if self.retries > 2:
                     self.failed = True
@@ -79,11 +98,15 @@ class Agent:
                 self.index -= 4
                 self.queue[self.index:] = fresh[self.index:]
                 self.dwell = 0
+                self.elapsed = 0
 
         goal, grip, hold = self.queue[self.index]
         delta = goal - q
         delta[2:] = (delta[2:] + np.pi) % (2 * np.pi) - np.pi
         action[:10] = np.clip(delta, -0.07, 0.07)
+        if self.index % 8 == 4:
+            # A lateral jolt at the start of a carry can eject a small cube.
+            action[:2] = np.clip(delta[:2], -0.03, 0.03)
         action[-1] = grip
         self.elapsed += 1
         # Closing or opening at an already-reached pose can introduce a small
