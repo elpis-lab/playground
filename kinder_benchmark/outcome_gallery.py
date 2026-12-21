@@ -469,6 +469,7 @@ def html_report(data):
                         f'<p><a href="{video_url}">MP4</a> · <a href="{escape(quote(video["report"]), quote=True)}">Episode JSON</a></p>')
                 if outcome == 'after_fix':
                     evaluation = escape(quote(comparison['evaluation_report_link']), quote=True)
+                    body += f'<p><a href="{video_url}" target="_blank" rel="noopener">Open fixed-seed video in a new tab</a></p>'
                     body += (f'<p class="comparison-note">The new run reaches the environment goal on '
                              f'<strong>the same seed {comparison["seed"]}</strong> as the preserved failure beside it. '
                              f'<a href="{evaluation}">Updated evaluation after the fix</a>.</p>')
@@ -489,10 +490,22 @@ def html_report(data):
         if row['search_attempts']:
             attempt_note = f'<p class="meta">{escape(search_note(row))} Outcomes and provenance are included in outcomes.json.</p>'
         slots_class = 'slots has-comparison' if comparison else 'slots'
+        notes = row.get('planner_notes', {})
+        explanation = ''
+        if notes.get('strategy'):
+            explanation = '<div class="planner-notes"><p><strong>Strategy:</strong> ' + escape(notes['strategy']) + '</p>'
+            for field, label in [('previous_failure', 'Why it failed before'), ('fix', 'What changed'), ('validation', 'Verified results')]:
+                if notes.get(field):
+                    explanation += f'<p><strong>{label}:</strong> {escape(notes[field])}</p>'
+            if notes.get('report_link'):
+                explanation += f'<p><a href="{escape(quote(notes["report_link"]), quote=True)}">Evaluation and diagnosis</a></p>'
+            elif notes.get('source_link'):
+                explanation += f'<p class="meta"><a href="{escape(quote(notes["source_link"]), quote=True)}">Planner strategy documentation</a></p>'
+            explanation += '</div>'
         anchor = escape(variant_anchor(row['environment']), quote=True)
         cards.append(f'<article id="{anchor}" data-family="{escape(row["family"], quote=True)}" data-tags="{tags}">'
                      f'<h2>{escape(row["name"])}</h2><p class="meta">{escape(evaluation_note)}</p>'
-                     + attempt_note + f'<div class="{slots_class}">' + ''.join(slots) + '</div></article>')
+                     + explanation + attempt_note + f'<div class="{slots_class}">' + ''.join(slots) + '</div></article>')
     family_options = ''.join(f'<option>{escape(family)}</option>' for family in sorted({r['family'] for r in data['variants']}))
     stamp = escape(data['generated_at_utc'])
     comparison_intro = (f'<p><strong>{len(data["comparisons"])} same-seed comparison(s)</strong>: '
@@ -552,6 +565,7 @@ def generate(directory, audit_path, inventory_path, *, jobs=2, refresh=False, po
     if not audit or not inventory:
         raise ValueError('The failure audit and original video inventory must exist before gallery generation')
     previous = read_json(directory / 'outcomes.json', {})
+    strategies = read_json(directory / 'planner_strategies.json', {})
     seed_records = read_seed_report(seed_report_path)
     original_by_name = {r['video']: r for r in inventory.get('videos', [])}
     previous_by_name = {r['video']: r for r in previous.get('videos', [])}
@@ -621,6 +635,13 @@ def generate(directory, audit_path, inventory_path, *, jobs=2, refresh=False, po
                'current_failed_seeds': sorted(current_failed_seeds),
                'search_attempts': variant_attempts}
         variants.append(row)
+        notes = {**strategies.get('families', {}).get(row['family'], {}),
+                 **strategies.get('variants', {}).get(env_id, {})}
+        if notes.get('report'):
+            notes['report_link'] = relative(root / notes['report'], directory)
+        if notes.get('source'):
+            notes['source_link'] = relative(root / notes['source'], directory)
+        row['planner_notes'] = notes
     if posters:
         protected = {Path(r['path']).name for r in inventory.get('original_files', [])}
         for row in variants:

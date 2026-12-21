@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "families": {
+    "BalanceBeam3D": {
+      "strategy": "Grasp the cubes and place them at positions chosen to balance their masses on the beam.",
+      "source": "benchmarks/BalanceBeam3D/README.md"
+    },
+    "BaseMotion3D": {
+      "strategy": "Drive the base toward the observed target while keeping the arm folded.",
+      "source": "benchmarks/BaseMotion3D/README.md"
+    },
+    "ClutteredRetrieval2D": {
+      "strategy": "Plan collision-free grasps and carrying paths through the observed clutter to retrieve the target.",
+      "source": "benchmarks/ClutteredRetrieval2D/README.md"
+    },
+    "ClutteredStorage2D": {
+      "strategy": "Move existing shelf blocks into a back row, then insert the remaining blocks upright along collision-checked paths.",
+      "source": "benchmarks/ClutteredStorage2D/README.md"
+    },
+    "ConstrainedCupboard3D": {
+      "strategy": "Grasp an exposed end of each rod, lift it, insert it into its assigned shelf region, and verify placement from the observed rod pose.",
+      "source": "benchmarks/ConstrainedCupboard3D/README.md"
+    },
+    "Dynamo3D": {
+      "strategy": "Push the blocking chair in small scenes or navigate around the outside of larger chair groups.",
+      "source": "benchmarks/Dynamo3D/README.md"
+    },
+    "DynObstruction2D": {
+      "strategy": "Approach the target block from above and push it toward the marked surface, replanning after stalls. On the empty table, carry narrow blocks upright and move wide wall-side blocks outward before pushing.",
+      "source": "benchmarks/DynObstruction2D/README.md"
+    },
+    "DynPushPullHook2D": {
+      "strategy": "Align with and grasp the hook handle, then use the hook to bring the target block to the divider while observing its movement.",
+      "source": "benchmarks/DynPushPullHook2D/README.md"
+    },
+    "DynPushT2D": {
+      "strategy": "Try candidate pushing contacts in a separate physics predictor and choose pushes that improve the T-shaped block’s position and orientation.",
+      "source": "benchmarks/DynPushT2D/README.md"
+    },
+    "DynScoopPour2D": {
+      "strategy": "Grasp the scoop, collect a batch of particles, carry it while retaining the particles, and tilt it over the destination to pour.",
+      "source": "benchmarks/DynScoopPour2D/README.md"
+    },
+    "FrankaPickPlace3D": {
+      "strategy": "Approach the cube from above, grasp it, and carry it to the center of the desk’s goal region.",
+      "source": "benchmarks/FrankaPickPlace3D/README.md"
+    },
+    "KinematicCylinderShelf3D": {
+      "strategy": "Grasp each cylinder from the side, lift it, and insert it onto the top shelf, adjusting the approach for close neighbors.",
+      "source": "benchmarks/KinematicCylinderShelf3D/README.md"
+    },
+    "KinematicShelf3D": {
+      "strategy": "Pick objects from above, carry them to the shelf, release them, and withdraw the gripper.",
+      "source": "benchmarks/KinematicShelf3D/README.md"
+    },
+    "LimbRepositioning3D": {
+      "strategy": "Estimate how the limb responds to torque and use feedback to move it toward the target while damping motion.",
+      "source": "benchmarks/LimbRepositioning3D/README.md"
+    },
+    "Motion2D": {
+      "strategy": "Retract the arm and follow a collision-free shortest route through the observed passages.",
+      "source": "benchmarks/Motion2D/README.md"
+    },
+    "Obstruction2D": {
+      "strategy": "Clear blocks that occupy the target surface, then grasp and carry the target onto it along collision-checked paths.",
+      "source": "benchmarks/Obstruction2D/README.md"
+    },
+    "Obstruction3D": {
+      "strategy": "Move obstructing blocks to clear tabletop locations, starting with taller blockers, then place the target block on its goal.",
+      "source": "benchmarks/Obstruction3D/README.md"
+    },
+    "Packing3D": {
+      "strategy": "Assign each part a position inside the rack, then pick, lift, insert, and release it from above.",
+      "source": "benchmarks/Packing3D/README.md"
+    },
+    "PickPlace3D": {
+      "strategy": "Pick the floor cube and carry it to the marked square, retrying from its observed position if needed.",
+      "source": "benchmarks/PickPlace3D/README.md"
+    },
+    "PrplLab3D": {
+      "strategy": "Pick the two floor blocks from above and keep them level while placing each at a separate landing spot.",
+      "source": "benchmarks/PrplLab3D/README.md"
+    },
+    "PushPullHook2D": {
+      "strategy": "Attach to the hook, carry it into position, and plan a straight push or pull of the movable button.",
+      "source": "benchmarks/PushPullHook2D/README.md"
+    },
+    "Rearrange3D": {
+      "strategy": "Choose an order for moving the drinks and place them upright in their task-specific regions relative to the bowl.",
+      "source": "benchmarks/Rearrange3D/README.md"
+    },
+    "ScoopPour3D": {
+      "strategy": "Pinch small groups of cubes, verify that they lifted, and carry them to the green bin; repeat for the remaining cubes.",
+      "source": "benchmarks/ScoopPour3D/README.md"
+    },
+    "Shelf3D": {
+      "strategy": "Pick the cubes and insert them into the cupboard’s third level using a tilted wrist approach.",
+      "source": "benchmarks/Shelf3D/README.md"
+    },
+    "SortClutteredBlocks3D": {
+      "strategy": "Choose exposed cubes and grasps with finger clearance, then carry each cube to its designated sorting location.",
+      "source": "benchmarks/SortClutteredBlocks3D/README.md"
+    },
+    "StickButton2D": {
+      "strategy": "Attach to the stick and plan contact motions that use its tip to press the button.",
+      "source": "benchmarks/StickButton2D/README.md"
+    },
+    "SweepIntoDrawer3D": {
+      "strategy": "Pull the middle drawer open, then push the rearmost remaining cubes into it with closed fingertips, observing and replanning each push.",
+      "source": "benchmarks/SweepIntoDrawer3D/README.md"
+    },
+    "SweepSimple3D": {
+      "strategy": "Carry cubes individually around the island corner and release them into free positions in the goal area.",
+      "source": "benchmarks/SweepSimple3D/README.md"
+    },
+    "Table3D": {
+      "strategy": "Approach an exposed cube from above, align the gripper with its face, close the fingers, and lift it off the table.",
+      "source": "benchmarks/Table3D/README.md"
+    },
+    "Tossing3D": {
+      "strategy": "Lift each cube above the barrier and release it with a forward motion aimed into the bin.",
+      "source": "benchmarks/Tossing3D/README.md"
+    },
+    "Transport3D": {
+      "strategy": "Pack the floor cubes into a box, then grasp and carry the loaded box to the table.",
+      "source": "benchmarks/Transport3D/README.md"
+    },
+    "VegaMotion3D": {
+      "strategy": "Adjust the right arm’s joints from the observed position error until its end effector reaches the target.",
+      "source": "benchmarks/VegaMotion3D/README.md"
+    },
+    "VegaPickPlace3D": {
+      "strategy": "Use the arm nearest the object and goal, staging the object near the table center when a handoff is needed.",
+      "source": "benchmarks/VegaPickPlace3D/README.md"
+    }
+  },
+  "variants": {
+    "kinder/DynObstruction2D-o0-v0": {
+      "previous_failure": "Narrow blocks tipped onto a side too wide for the goal. Wall collisions blocked approaches, and continued contact held some blocks tilted at the target.",
+      "fix": "Carry narrow blocks upright; create clearance before pushing wider blocks near walls; release contact at the goal and normalize angles after mirrored approaches.",
+      "validation": "300/300 seeds solved, including all 32 originally failing seeds.",
+      "report": "reports/dyn_obstruction_o0_300_after.md"
+    }
+  }
+}

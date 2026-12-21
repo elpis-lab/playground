@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-21T18:31:29.029917+00:00",
+  "generated_at_utc": "2026-12-21T18:39:40.942378+00:00",
   "comparison_manifest": {
     "source": "vidoes/planner_comparisons.json",
     "sha256": "b706ad9a1be7900aff1cd53e36794d916ca0fd4e656b5e06e51b3b8efb2ea54e"
@@ -99,7 +99,7 @@
         ],
         "duration_seconds": 4.534,
         "codec": "h264",
-        "validation": "ffprobe -count_frames"
+        "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "evaluation_report": "reports/dyn_obstruction_o0_300_after.md",
       "evaluation_report_sha256": "02707d0237ffa71ffe353adf206bd3a65c5694efbbe4e7a2955d791e1e62d05b",
@@ -1057,7 +1057,12 @@
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Grasp the cubes and place them at positions chosen to balance their masses on the beam.",
+        "source": "benchmarks/BalanceBeam3D/README.md",
+        "source_link": "../benchmarks/BalanceBeam3D/README.md"
+      }
     },
     {
       "environment": "kinder/BaseMotion3D-v0",
@@ -1120,7 +1125,12 @@
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Drive the base toward the observed target while keeping the arm folded.",
+        "source": "benchmarks/BaseMotion3D/README.md",
+        "source_link": "../benchmarks/BaseMotion3D/README.md"
+      }
     },
     {
       "environment": "kinder/ClutteredRetrieval2D-o1-v0",
@@ -1199,7 +1209,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Plan collision-free grasps and carrying paths through the observed clutter to retrieve the target.",
+        "source": "benchmarks/ClutteredRetrieval2D/README.md",
+        "source_link": "../benchmarks/ClutteredRetrieval2D/README.md"
+      }
     },
     {
       "environment": "kinder/ClutteredRetrieval2D-o10-v0",
@@ -1262,7 +1277,12 @@
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Plan collision-free grasps and carrying paths through the observed clutter to retrieve the target.",
+        "source": "benchmarks/ClutteredRetrieval2D/README.md",
+        "source_link": "../benchmarks/ClutteredRetrieval2D/README.md"
+      }
     },
     {
       "environment": "kinder/ClutteredRetrieval2D-o25-v0",
@@ -1356,7 +1376,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Plan collision-free grasps and carrying paths through the observed clutter to retrieve the target.",
+        "source": "benchmarks/ClutteredRetrieval2D/README.md",
+        "source_link": "../benchmarks/ClutteredRetrieval2D/README.md"
+      }
     },
     {
       "environment": "kinder/ClutteredStorage2D-b1-v0",
@@ -1435,7 +1460,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Move existing shelf blocks into a back row, then insert the remaining blocks upright along collision-checked paths.",
+        "source": "benchmarks/ClutteredStorage2D/README.md",
+        "source_link": "../benchmarks/ClutteredStorage2D/README.md"
+      }
     },
     {
       "environment": "kinder/ClutteredStorage2D-b15-v0",
@@ -1514,7 +1544,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Move existing shelf blocks into a back row, then insert the remaining blocks upright along collision-checked paths.",
+        "source": "benchmarks/ClutteredStorage2D/README.md",
+        "source_link": "../benchmarks/ClutteredStorage2D/README.md"
+      }
     },
     {
       "environment": "kinder/ClutteredStorage2D-b3-v0",
@@ -1593,7 +1628,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Move existing shelf blocks into a back row, then insert the remaining blocks upright along collision-checked paths.",
+        "source": "benchmarks/ClutteredStorage2D/README.md",
+        "source_link": "../benchmarks/ClutteredStorage2D/README.md"
+      }
     },
     {
       "environment": "kinder/ClutteredStorage2D-b7-v0",
@@ -1656,7 +1696,12 @@
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Move existing shelf blocks into a back row, then insert the remaining blocks upright along collision-checked paths.",
+        "source": "benchmarks/ClutteredStorage2D/README.md",
+        "source_link": "../benchmarks/ClutteredStorage2D/README.md"
+      }
     },
     {
       "environment": "kinder/ConstrainedCupboard3D-o1-v0",
@@ -1719,7 +1764,12 @@
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Grasp an exposed end of each rod, lift it, insert it into its assigned shelf region, and verify placement from the observed rod pose.",
+        "source": "benchmarks/ConstrainedCupboard3D/README.md",
+        "source_link": "../benchmarks/ConstrainedCupboard3D/README.md"
+      }
     },
     {
       "environment": "kinder/ConstrainedCupboard3D-o2-v0",
@@ -1802,7 +1852,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Grasp an exposed end of each rod, lift it, insert it into its assigned shelf region, and verify placement from the observed rod pose.",
+        "source": "benchmarks/ConstrainedCupboard3D/README.md",
+        "source_link": "../benchmarks/ConstrainedCupboard3D/README.md"
+      }
     },
     {
       "environment": "kinder/ConstrainedCupboard3D-o3-v0",
@@ -1897,7 +1952,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Grasp an exposed end of each rod, lift it, insert it into its assigned shelf region, and verify placement from the observed rod pose.",
+        "source": "benchmarks/ConstrainedCupboard3D/README.md",
+        "source_link": "../benchmarks/ConstrainedCupboard3D/README.md"
+      }
     },
     {
       "environment": "kinder/ConstrainedCupboard3D-o4-v0",
@@ -2001,7 +2061,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Grasp an exposed end of each rod, lift it, insert it into its assigned shelf region, and verify placement from the observed rod pose.",
+        "source": "benchmarks/ConstrainedCupboard3D/README.md",
+        "source_link": "../benchmarks/ConstrainedCupboard3D/README.md"
+      }
     },
     {
       "environment": "kinder/ConstrainedCupboard3D-o5-v0",
@@ -2119,7 +2184,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Grasp an exposed end of each rod, lift it, insert it into its assigned shelf region, and verify placement from the observed rod pose.",
+        "source": "benchmarks/ConstrainedCupboard3D/README.md",
+        "source_link": "../benchmarks/ConstrainedCupboard3D/README.md"
+      }
     },
     {
       "environment": "kinder/ConstrainedCupboard3D-o6-v0",
@@ -2251,7 +2321,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Grasp an exposed end of each rod, lift it, insert it into its assigned shelf region, and verify placement from the observed rod pose.",
+        "source": "benchmarks/ConstrainedCupboard3D/README.md",
+        "source_link": "../benchmarks/ConstrainedCupboard3D/README.md"
+      }
     },
     {
       "environment": "kinder/DynObstruction2D-o0-v0",
@@ -2495,7 +2570,7 @@
           ],
           "duration_seconds": 4.534,
           "codec": "h264",
-          "validation": "ffprobe -count_frames"
+          "validation": "Cached ffprobe result; SHA-256 unchanged"
         },
         "evaluation_report": "reports/dyn_obstruction_o0_300_after.md",
         "evaluation_report_sha256": "02707d0237ffa71ffe353adf206bd3a65c5694efbbe4e7a2955d791e1e62d05b",
@@ -2509,7 +2584,17 @@
       "current_failed_seeds": [
         7
       ],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Approach the target block from above and push it toward the marked surface, replanning after stalls. On the empty table, carry narrow blocks upright and move wide wall-side blocks outward before pushing.",
+        "source": "benchmarks/DynObstruction2D/README.md",
+        "previous_failure": "Narrow blocks tipped onto a side too wide for the goal. Wall collisions blocked approaches, and continued contact held some blocks tilted at the target.",
+        "fix": "Carry narrow blocks upright; create clearance before pushing wider blocks near walls; release contact at the goal and normalize angles after mirrored approaches.",
+        "validation": "300/300 seeds solved, including all 32 originally failing seeds.",
+        "report": "reports/dyn_obstruction_o0_300_after.md",
+        "report_link": "../reports/dyn_obstruction_o0_300_after.md",
+        "source_link": "../benchmarks/DynObstruction2D/README.md"
+      }
     },
     {
       "environment": "kinder/DynObstruction2D-o1-v0",
@@ -2664,7 +2749,12 @@
       "current_failed_seeds": [
         7
       ],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Approach the target block from above and push it toward the marked surface, replanning after stalls. On the empty table, carry narrow blocks upright and move wide wall-side blocks outward before pushing.",
+        "source": "benchmarks/DynObstruction2D/README.md",
+        "source_link": "../benchmarks/DynObstruction2D/README.md"
+      }
     },
     {
       "environment": "kinder/DynObstruction2D-o2-v0",
@@ -2815,7 +2905,12 @@
       "current_failed_seeds": [
         10
       ],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Approach the target block from above and push it toward the marked surface, replanning after stalls. On the empty table, carry narrow blocks upright and move wide wall-side blocks outward before pushing.",
+        "source": "benchmarks/DynObstruction2D/README.md",
+        "source_link": "../benchmarks/DynObstruction2D/README.md"
+      }
     },
     {
       "environment": "kinder/DynObstruction2D-o3-v0",
@@ -2999,7 +3094,12 @@
       "current_failed_seeds": [
         7
       ],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Approach the target block from above and push it toward the marked surface, replanning after stalls. On the empty table, carry narrow blocks upright and move wide wall-side blocks outward before pushing.",
+        "source": "benchmarks/DynObstruction2D/README.md",
+        "source_link": "../benchmarks/DynObstruction2D/README.md"
+      }
     },
     {
       "environment": "kinder/DynPushPullHook2D-o0-v0",
@@ -3139,7 +3239,12 @@
       "current_failed_seeds": [
         54
       ],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Align with and grasp the hook handle, then use the hook to bring the target block to the divider while observing its movement.",
+        "source": "benchmarks/DynPushPullHook2D/README.md",
+        "source_link": "../benchmarks/DynPushPullHook2D/README.md"
+      }
     },
     {
       "environment": "kinder/DynPushPullHook2D-o1-v0",
@@ -3279,7 +3384,12 @@
       "current_failed_seeds": [
         19
       ],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Align with and grasp the hook handle, then use the hook to bring the target block to the divider while observing its movement.",
+        "source": "benchmarks/DynPushPullHook2D/README.md",
+        "source_link": "../benchmarks/DynPushPullHook2D/README.md"
+      }
     },
     {
       "environment": "kinder/DynPushPullHook2D-o5-v0",
@@ -3451,7 +3561,12 @@
       "current_failed_seeds": [
         13
       ],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Align with and grasp the hook handle, then use the hook to bring the target block to the divider while observing its movement.",
+        "source": "benchmarks/DynPushPullHook2D/README.md",
+        "source_link": "../benchmarks/DynPushPullHook2D/README.md"
+      }
     },
     {
       "environment": "kinder/DynPushT2D-t1-v0",
@@ -3593,7 +3708,12 @@
       "current_failed_seeds": [
         14
       ],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Try candidate pushing contacts in a separate physics predictor and choose pushes that improve the T-shaped block\u2019s position and orientation.",
+        "source": "benchmarks/DynPushT2D/README.md",
+        "source_link": "../benchmarks/DynPushT2D/README.md"
+      }
     },
     {
       "environment": "kinder/DynScoopPour2D-o10-v0",
@@ -3867,7 +3987,12 @@
       "current_failed_seeds": [
         1
       ],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Grasp the scoop, collect a batch of particles, carry it while retaining the particles, and tilt it over the destination to pour.",
+        "source": "benchmarks/DynScoopPour2D/README.md",
+        "source_link": "../benchmarks/DynScoopPour2D/README.md"
+      }
     },
     {
       "environment": "kinder/DynScoopPour2D-o20-v0",
@@ -4140,7 +4265,12 @@
       "current_failed_seeds": [
         1
       ],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Grasp the scoop, collect a batch of particles, carry it while retaining the particles, and tilt it over the destination to pour.",
+        "source": "benchmarks/DynScoopPour2D/README.md",
+        "source_link": "../benchmarks/DynScoopPour2D/README.md"
+      }
     },
     {
       "environment": "kinder/DynScoopPour2D-o30-v0",
@@ -4390,7 +4520,12 @@
       "current_failed_seeds": [
         1
       ],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Grasp the scoop, collect a batch of particles, carry it while retaining the particles, and tilt it over the destination to pour.",
+        "source": "benchmarks/DynScoopPour2D/README.md",
+        "source_link": "../benchmarks/DynScoopPour2D/README.md"
+      }
     },
     {
       "environment": "kinder/DynScoopPour2D-o50-v0",
@@ -4655,7 +4790,12 @@
       "current_failed_seeds": [
         1
       ],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Grasp the scoop, collect a batch of particles, carry it while retaining the particles, and tilt it over the destination to pour.",
+        "source": "benchmarks/DynScoopPour2D/README.md",
+        "source_link": "../benchmarks/DynScoopPour2D/README.md"
+      }
     },
     {
       "environment": "kinder/Dynamo3D-o1-v0",
@@ -4734,7 +4874,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Push the blocking chair in small scenes or navigate around the outside of larger chair groups.",
+        "source": "benchmarks/Dynamo3D/README.md",
+        "source_link": "../benchmarks/Dynamo3D/README.md"
+      }
     },
     {
       "environment": "kinder/Dynamo3D-o12-v0",
@@ -4813,7 +4958,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Push the blocking chair in small scenes or navigate around the outside of larger chair groups.",
+        "source": "benchmarks/Dynamo3D/README.md",
+        "source_link": "../benchmarks/Dynamo3D/README.md"
+      }
     },
     {
       "environment": "kinder/Dynamo3D-o3-v0",
@@ -4876,7 +5026,12 @@
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Push the blocking chair in small scenes or navigate around the outside of larger chair groups.",
+        "source": "benchmarks/Dynamo3D/README.md",
+        "source_link": "../benchmarks/Dynamo3D/README.md"
+      }
     },
     {
       "environment": "kinder/FrankaPickPlace3D-o1-v0",
@@ -4941,7 +5096,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Approach the cube from above, grasp it, and carry it to the center of the desk\u2019s goal region.",
+        "source": "benchmarks/FrankaPickPlace3D/README.md",
+        "source_link": "../benchmarks/FrankaPickPlace3D/README.md"
+      }
     },
     {
       "environment": "kinder/KinematicCylinderShelf3D-o1-v0",
@@ -5020,7 +5180,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Grasp each cylinder from the side, lift it, and insert it onto the top shelf, adjusting the approach for close neighbors.",
+        "source": "benchmarks/KinematicCylinderShelf3D/README.md",
+        "source_link": "../benchmarks/KinematicCylinderShelf3D/README.md"
+      }
     },
     {
       "environment": "kinder/KinematicCylinderShelf3D-o2-v0",
@@ -5099,7 +5264,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Grasp each cylinder from the side, lift it, and insert it onto the top shelf, adjusting the approach for close neighbors.",
+        "source": "benchmarks/KinematicCylinderShelf3D/README.md",
+        "source_link": "../benchmarks/KinematicCylinderShelf3D/README.md"
+      }
     },
     {
       "environment": "kinder/KinematicCylinderShelf3D-o3-v0",
@@ -5180,7 +5350,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Grasp each cylinder from the side, lift it, and insert it onto the top shelf, adjusting the approach for close neighbors.",
+        "source": "benchmarks/KinematicCylinderShelf3D/README.md",
+        "source_link": "../benchmarks/KinematicCylinderShelf3D/README.md"
+      }
     },
     {
       "environment": "kinder/KinematicShelf3D-o1-v0",
@@ -5259,7 +5434,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Pick objects from above, carry them to the shelf, release them, and withdraw the gripper.",
+        "source": "benchmarks/KinematicShelf3D/README.md",
+        "source_link": "../benchmarks/KinematicShelf3D/README.md"
+      }
     },
     {
       "environment": "kinder/KinematicShelf3D-o10-v0",
@@ -5347,7 +5527,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Pick objects from above, carry them to the shelf, release them, and withdraw the gripper.",
+        "source": "benchmarks/KinematicShelf3D/README.md",
+        "source_link": "../benchmarks/KinematicShelf3D/README.md"
+      }
     },
     {
       "environment": "kinder/KinematicShelf3D-o2-v0",
@@ -5426,7 +5611,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Pick objects from above, carry them to the shelf, release them, and withdraw the gripper.",
+        "source": "benchmarks/KinematicShelf3D/README.md",
+        "source_link": "../benchmarks/KinematicShelf3D/README.md"
+      }
     },
     {
       "environment": "kinder/KinematicShelf3D-o3-v0",
@@ -5489,7 +5679,12 @@
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Pick objects from above, carry them to the shelf, release them, and withdraw the gripper.",
+        "source": "benchmarks/KinematicShelf3D/README.md",
+        "source_link": "../benchmarks/KinematicShelf3D/README.md"
+      }
     },
     {
       "environment": "kinder/KinematicShelf3D-o5-v0",
@@ -5570,7 +5765,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Pick objects from above, carry them to the shelf, release them, and withdraw the gripper.",
+        "source": "benchmarks/KinematicShelf3D/README.md",
+        "source_link": "../benchmarks/KinematicShelf3D/README.md"
+      }
     },
     {
       "environment": "kinder/LimbRepositioning3D-bed-left-arm-v0",
@@ -5649,7 +5849,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Estimate how the limb responds to torque and use feedback to move it toward the target while damping motion.",
+        "source": "benchmarks/LimbRepositioning3D/README.md",
+        "source_link": "../benchmarks/LimbRepositioning3D/README.md"
+      }
     },
     {
       "environment": "kinder/LimbRepositioning3D-bed-left-leg-v0",
@@ -5728,7 +5933,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Estimate how the limb responds to torque and use feedback to move it toward the target while damping motion.",
+        "source": "benchmarks/LimbRepositioning3D/README.md",
+        "source_link": "../benchmarks/LimbRepositioning3D/README.md"
+      }
     },
     {
       "environment": "kinder/LimbRepositioning3D-bed-right-arm-v0",
@@ -6279,7 +6489,12 @@
           "evidence_kind": "supplementary_episode_report",
           "report": "reports/video_seed_search/LimbRepositioning3D-bed-right-arm-v0_planner_seed-9.json"
         }
-      ]
+      ],
+      "planner_notes": {
+        "strategy": "Estimate how the limb responds to torque and use feedback to move it toward the target while damping motion.",
+        "source": "benchmarks/LimbRepositioning3D/README.md",
+        "source_link": "../benchmarks/LimbRepositioning3D/README.md"
+      }
     },
     {
       "environment": "kinder/LimbRepositioning3D-bed-right-leg-v0",
@@ -6358,7 +6573,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Estimate how the limb responds to torque and use feedback to move it toward the target while damping motion.",
+        "source": "benchmarks/LimbRepositioning3D/README.md",
+        "source_link": "../benchmarks/LimbRepositioning3D/README.md"
+      }
     },
     {
       "environment": "kinder/LimbRepositioning3D-human-left-arm-v0",
@@ -6498,7 +6718,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Estimate how the limb responds to torque and use feedback to move it toward the target while damping motion.",
+        "source": "benchmarks/LimbRepositioning3D/README.md",
+        "source_link": "../benchmarks/LimbRepositioning3D/README.md"
+      }
     },
     {
       "environment": "kinder/LimbRepositioning3D-human-left-leg-v0",
@@ -7119,7 +7344,12 @@
           "evidence_kind": "staged_recording_report",
           "report": ".venv/video_staging/LimbRepositioning3D-human-left-leg-v0_planner_seed-2/LimbRepositioning3D-human-left-leg-v0_planner_seed-2.json"
         }
-      ]
+      ],
+      "planner_notes": {
+        "strategy": "Estimate how the limb responds to torque and use feedback to move it toward the target while damping motion.",
+        "source": "benchmarks/LimbRepositioning3D/README.md",
+        "source_link": "../benchmarks/LimbRepositioning3D/README.md"
+      }
     },
     {
       "environment": "kinder/LimbRepositioning3D-human-right-arm-v0",
@@ -7198,7 +7428,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Estimate how the limb responds to torque and use feedback to move it toward the target while damping motion.",
+        "source": "benchmarks/LimbRepositioning3D/README.md",
+        "source_link": "../benchmarks/LimbRepositioning3D/README.md"
+      }
     },
     {
       "environment": "kinder/LimbRepositioning3D-human-right-leg-v0",
@@ -7279,7 +7514,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Estimate how the limb responds to torque and use feedback to move it toward the target while damping motion.",
+        "source": "benchmarks/LimbRepositioning3D/README.md",
+        "source_link": "../benchmarks/LimbRepositioning3D/README.md"
+      }
     },
     {
       "environment": "kinder/LimbRepositioning3D-isolated-left-arm-v0",
@@ -7738,7 +7978,12 @@
           "evidence_kind": "supplementary_episode_report",
           "report": "reports/video_seed_search/LimbRepositioning3D-isolated-left-arm-v0_sequential-replay.json"
         }
-      ]
+      ],
+      "planner_notes": {
+        "strategy": "Estimate how the limb responds to torque and use feedback to move it toward the target while damping motion.",
+        "source": "benchmarks/LimbRepositioning3D/README.md",
+        "source_link": "../benchmarks/LimbRepositioning3D/README.md"
+      }
     },
     {
       "environment": "kinder/LimbRepositioning3D-isolated-left-leg-v0",
@@ -7824,7 +8069,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Estimate how the limb responds to torque and use feedback to move it toward the target while damping motion.",
+        "source": "benchmarks/LimbRepositioning3D/README.md",
+        "source_link": "../benchmarks/LimbRepositioning3D/README.md"
+      }
     },
     {
       "environment": "kinder/LimbRepositioning3D-isolated-right-arm-v0",
@@ -7903,7 +8153,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Estimate how the limb responds to torque and use feedback to move it toward the target while damping motion.",
+        "source": "benchmarks/LimbRepositioning3D/README.md",
+        "source_link": "../benchmarks/LimbRepositioning3D/README.md"
+      }
     },
     {
       "environment": "kinder/LimbRepositioning3D-isolated-right-leg-v0",
@@ -7982,7 +8237,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Estimate how the limb responds to torque and use feedback to move it toward the target while damping motion.",
+        "source": "benchmarks/LimbRepositioning3D/README.md",
+        "source_link": "../benchmarks/LimbRepositioning3D/README.md"
+      }
     },
     {
       "environment": "kinder/LimbRepositioning3D-wheelchair-left-arm-v0",
@@ -8045,7 +8305,12 @@
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Estimate how the limb responds to torque and use feedback to move it toward the target while damping motion.",
+        "source": "benchmarks/LimbRepositioning3D/README.md",
+        "source_link": "../benchmarks/LimbRepositioning3D/README.md"
+      }
     },
     {
       "environment": "kinder/LimbRepositioning3D-wheelchair-left-leg-v0",
@@ -8595,7 +8860,12 @@
           "evidence_kind": "supplementary_episode_report",
           "report": "reports/video_seed_search/LimbRepositioning3D-wheelchair-left-leg-v0_planner_seed-9.json"
         }
-      ]
+      ],
+      "planner_notes": {
+        "strategy": "Estimate how the limb responds to torque and use feedback to move it toward the target while damping motion.",
+        "source": "benchmarks/LimbRepositioning3D/README.md",
+        "source_link": "../benchmarks/LimbRepositioning3D/README.md"
+      }
     },
     {
       "environment": "kinder/LimbRepositioning3D-wheelchair-right-arm-v0",
@@ -8674,7 +8944,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Estimate how the limb responds to torque and use feedback to move it toward the target while damping motion.",
+        "source": "benchmarks/LimbRepositioning3D/README.md",
+        "source_link": "../benchmarks/LimbRepositioning3D/README.md"
+      }
     },
     {
       "environment": "kinder/LimbRepositioning3D-wheelchair-right-leg-v0",
@@ -8753,7 +9028,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Estimate how the limb responds to torque and use feedback to move it toward the target while damping motion.",
+        "source": "benchmarks/LimbRepositioning3D/README.md",
+        "source_link": "../benchmarks/LimbRepositioning3D/README.md"
+      }
     },
     {
       "environment": "kinder/Motion2D-p0-v0",
@@ -8832,7 +9112,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Retract the arm and follow a collision-free shortest route through the observed passages.",
+        "source": "benchmarks/Motion2D/README.md",
+        "source_link": "../benchmarks/Motion2D/README.md"
+      }
     },
     {
       "environment": "kinder/Motion2D-p1-v0",
@@ -8911,7 +9196,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Retract the arm and follow a collision-free shortest route through the observed passages.",
+        "source": "benchmarks/Motion2D/README.md",
+        "source_link": "../benchmarks/Motion2D/README.md"
+      }
     },
     {
       "environment": "kinder/Motion2D-p2-v0",
@@ -8990,7 +9280,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Retract the arm and follow a collision-free shortest route through the observed passages.",
+        "source": "benchmarks/Motion2D/README.md",
+        "source_link": "../benchmarks/Motion2D/README.md"
+      }
     },
     {
       "environment": "kinder/Motion2D-p3-v0",
@@ -9053,7 +9348,12 @@
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Retract the arm and follow a collision-free shortest route through the observed passages.",
+        "source": "benchmarks/Motion2D/README.md",
+        "source_link": "../benchmarks/Motion2D/README.md"
+      }
     },
     {
       "environment": "kinder/Motion2D-p4-v0",
@@ -9132,7 +9432,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Retract the arm and follow a collision-free shortest route through the observed passages.",
+        "source": "benchmarks/Motion2D/README.md",
+        "source_link": "../benchmarks/Motion2D/README.md"
+      }
     },
     {
       "environment": "kinder/Motion2D-p5-v0",
@@ -9211,7 +9516,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Retract the arm and follow a collision-free shortest route through the observed passages.",
+        "source": "benchmarks/Motion2D/README.md",
+        "source_link": "../benchmarks/Motion2D/README.md"
+      }
     },
     {
       "environment": "kinder/Obstruction2D-o0-v0",
@@ -9292,7 +9602,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Clear blocks that occupy the target surface, then grasp and carry the target onto it along collision-checked paths.",
+        "source": "benchmarks/Obstruction2D/README.md",
+        "source_link": "../benchmarks/Obstruction2D/README.md"
+      }
     },
     {
       "environment": "kinder/Obstruction2D-o1-v0",
@@ -9375,7 +9690,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Clear blocks that occupy the target surface, then grasp and carry the target onto it along collision-checked paths.",
+        "source": "benchmarks/Obstruction2D/README.md",
+        "source_link": "../benchmarks/Obstruction2D/README.md"
+      }
     },
     {
       "environment": "kinder/Obstruction2D-o2-v0",
@@ -9441,7 +9761,12 @@
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Clear blocks that occupy the target surface, then grasp and carry the target onto it along collision-checked paths.",
+        "source": "benchmarks/Obstruction2D/README.md",
+        "source_link": "../benchmarks/Obstruction2D/README.md"
+      }
     },
     {
       "environment": "kinder/Obstruction2D-o3-v0",
@@ -9525,7 +9850,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Clear blocks that occupy the target surface, then grasp and carry the target onto it along collision-checked paths.",
+        "source": "benchmarks/Obstruction2D/README.md",
+        "source_link": "../benchmarks/Obstruction2D/README.md"
+      }
     },
     {
       "environment": "kinder/Obstruction2D-o4-v0",
@@ -9609,7 +9939,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Clear blocks that occupy the target surface, then grasp and carry the target onto it along collision-checked paths.",
+        "source": "benchmarks/Obstruction2D/README.md",
+        "source_link": "../benchmarks/Obstruction2D/README.md"
+      }
     },
     {
       "environment": "kinder/Obstruction3D-o0-v0",
@@ -9688,7 +10023,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Move obstructing blocks to clear tabletop locations, starting with taller blockers, then place the target block on its goal.",
+        "source": "benchmarks/Obstruction3D/README.md",
+        "source_link": "../benchmarks/Obstruction3D/README.md"
+      }
     },
     {
       "environment": "kinder/Obstruction3D-o1-v0",
@@ -9767,7 +10107,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Move obstructing blocks to clear tabletop locations, starting with taller blockers, then place the target block on its goal.",
+        "source": "benchmarks/Obstruction3D/README.md",
+        "source_link": "../benchmarks/Obstruction3D/README.md"
+      }
     },
     {
       "environment": "kinder/Obstruction3D-o2-v0",
@@ -9830,7 +10175,12 @@
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Move obstructing blocks to clear tabletop locations, starting with taller blockers, then place the target block on its goal.",
+        "source": "benchmarks/Obstruction3D/README.md",
+        "source_link": "../benchmarks/Obstruction3D/README.md"
+      }
     },
     {
       "environment": "kinder/Obstruction3D-o3-v0",
@@ -9914,7 +10264,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Move obstructing blocks to clear tabletop locations, starting with taller blockers, then place the target block on its goal.",
+        "source": "benchmarks/Obstruction3D/README.md",
+        "source_link": "../benchmarks/Obstruction3D/README.md"
+      }
     },
     {
       "environment": "kinder/Obstruction3D-o4-v0",
@@ -10011,7 +10366,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Move obstructing blocks to clear tabletop locations, starting with taller blockers, then place the target block on its goal.",
+        "source": "benchmarks/Obstruction3D/README.md",
+        "source_link": "../benchmarks/Obstruction3D/README.md"
+      }
     },
     {
       "environment": "kinder/Packing3D-p1-v0",
@@ -10090,7 +10450,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Assign each part a position inside the rack, then pick, lift, insert, and release it from above.",
+        "source": "benchmarks/Packing3D/README.md",
+        "source_link": "../benchmarks/Packing3D/README.md"
+      }
     },
     {
       "environment": "kinder/Packing3D-p2-v0",
@@ -10153,7 +10518,12 @@
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Assign each part a position inside the rack, then pick, lift, insert, and release it from above.",
+        "source": "benchmarks/Packing3D/README.md",
+        "source_link": "../benchmarks/Packing3D/README.md"
+      }
     },
     {
       "environment": "kinder/Packing3D-p3-v0",
@@ -10232,7 +10602,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Assign each part a position inside the rack, then pick, lift, insert, and release it from above.",
+        "source": "benchmarks/Packing3D/README.md",
+        "source_link": "../benchmarks/Packing3D/README.md"
+      }
     },
     {
       "environment": "kinder/PickPlace3D-o1-v0",
@@ -10311,7 +10686,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Pick the floor cube and carry it to the marked square, retrying from its observed position if needed.",
+        "source": "benchmarks/PickPlace3D/README.md",
+        "source_link": "../benchmarks/PickPlace3D/README.md"
+      }
     },
     {
       "environment": "kinder/PrplLab3D-o1-v0",
@@ -10390,7 +10770,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Pick the two floor blocks from above and keep them level while placing each at a separate landing spot.",
+        "source": "benchmarks/PrplLab3D/README.md",
+        "source_link": "../benchmarks/PrplLab3D/README.md"
+      }
     },
     {
       "environment": "kinder/PrplLab3D-o2-v0",
@@ -10453,7 +10838,12 @@
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Pick the two floor blocks from above and keep them level while placing each at a separate landing spot.",
+        "source": "benchmarks/PrplLab3D/README.md",
+        "source_link": "../benchmarks/PrplLab3D/README.md"
+      }
     },
     {
       "environment": "kinder/PushPullHook2D-v0",
@@ -10516,7 +10906,12 @@
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Attach to the hook, carry it into position, and plan a straight push or pull of the movable button.",
+        "source": "benchmarks/PushPullHook2D/README.md",
+        "source_link": "../benchmarks/PushPullHook2D/README.md"
+      }
     },
     {
       "environment": "kinder/Rearrange3D-o1-put_the_boxed_drink_behind_the_bowl-v0",
@@ -10623,7 +11018,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Choose an order for moving the drinks and place them upright in their task-specific regions relative to the bowl.",
+        "source": "benchmarks/Rearrange3D/README.md",
+        "source_link": "../benchmarks/Rearrange3D/README.md"
+      }
     },
     {
       "environment": "kinder/Rearrange3D-o1-put_the_boxed_drink_in_front_of_the_bowl-v0",
@@ -10730,7 +11130,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Choose an order for moving the drinks and place them upright in their task-specific regions relative to the bowl.",
+        "source": "benchmarks/Rearrange3D/README.md",
+        "source_link": "../benchmarks/Rearrange3D/README.md"
+      }
     },
     {
       "environment": "kinder/Rearrange3D-o1-put_the_boxed_drink_next_to_the_bowl-v0",
@@ -10837,7 +11242,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Choose an order for moving the drinks and place them upright in their task-specific regions relative to the bowl.",
+        "source": "benchmarks/Rearrange3D/README.md",
+        "source_link": "../benchmarks/Rearrange3D/README.md"
+      }
     },
     {
       "environment": "kinder/Rearrange3D-o1-put_the_boxed_drink_on_the_left_side_of_the_bowl-v0",
@@ -10944,7 +11354,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Choose an order for moving the drinks and place them upright in their task-specific regions relative to the bowl.",
+        "source": "benchmarks/Rearrange3D/README.md",
+        "source_link": "../benchmarks/Rearrange3D/README.md"
+      }
     },
     {
       "environment": "kinder/Rearrange3D-o1-put_the_boxed_drink_on_the_right_side_of_the_bowl-v0",
@@ -11023,7 +11438,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Choose an order for moving the drinks and place them upright in their task-specific regions relative to the bowl.",
+        "source": "benchmarks/Rearrange3D/README.md",
+        "source_link": "../benchmarks/Rearrange3D/README.md"
+      }
     },
     {
       "environment": "kinder/Rearrange3D-o2-put_the_boxed_drink_and_the_can_next_to_the_bowl-v0",
@@ -11129,7 +11549,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Choose an order for moving the drinks and place them upright in their task-specific regions relative to the bowl.",
+        "source": "benchmarks/Rearrange3D/README.md",
+        "source_link": "../benchmarks/Rearrange3D/README.md"
+      }
     },
     {
       "environment": "kinder/Rearrange3D-o2-put_the_boxed_drink_in_front_of_and_the_can_behind_the_bowl-v0",
@@ -11235,7 +11660,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Choose an order for moving the drinks and place them upright in their task-specific regions relative to the bowl.",
+        "source": "benchmarks/Rearrange3D/README.md",
+        "source_link": "../benchmarks/Rearrange3D/README.md"
+      }
     },
     {
       "environment": "kinder/Rearrange3D-o2-put_the_boxed_drink_on_the_left_and_the_can_on_the_right_side_of_the_bowl-v0",
@@ -11326,7 +11756,12 @@
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Choose an order for moving the drinks and place them upright in their task-specific regions relative to the bowl.",
+        "source": "benchmarks/Rearrange3D/README.md",
+        "source_link": "../benchmarks/Rearrange3D/README.md"
+      }
     },
     {
       "environment": "kinder/Rearrange3D-o2-put_the_can_in_front_of_and_the_boxed_drink_behind_the_bowl-v0",
@@ -11433,7 +11868,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Choose an order for moving the drinks and place them upright in their task-specific regions relative to the bowl.",
+        "source": "benchmarks/Rearrange3D/README.md",
+        "source_link": "../benchmarks/Rearrange3D/README.md"
+      }
     },
     {
       "environment": "kinder/Rearrange3D-o2-put_the_can_on_the_left_and_the_boxed_drink_on_the_right_side_of_the_bowl-v0",
@@ -11540,7 +11980,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Choose an order for moving the drinks and place them upright in their task-specific regions relative to the bowl.",
+        "source": "benchmarks/Rearrange3D/README.md",
+        "source_link": "../benchmarks/Rearrange3D/README.md"
+      }
     },
     {
       "environment": "kinder/ScoopPour3D-o10-v0",
@@ -11615,7 +12060,12 @@
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Pinch small groups of cubes, verify that they lifted, and carry them to the green bin; repeat for the remaining cubes.",
+        "source": "benchmarks/ScoopPour3D/README.md",
+        "source_link": "../benchmarks/ScoopPour3D/README.md"
+      }
     },
     {
       "environment": "kinder/ScoopPour3D-o100-v0",
@@ -11902,7 +12352,12 @@
           "evidence_kind": "supplementary_episode_report",
           "report": "reports/video_seed_search/ScoopPour3D-o100-v0_planner_seed-7.json"
         }
-      ]
+      ],
+      "planner_notes": {
+        "strategy": "Pinch small groups of cubes, verify that they lifted, and carry them to the green bin; repeat for the remaining cubes.",
+        "source": "benchmarks/ScoopPour3D/README.md",
+        "source_link": "../benchmarks/ScoopPour3D/README.md"
+      }
     },
     {
       "environment": "kinder/ScoopPour3D-o20-v0",
@@ -12023,7 +12478,12 @@
       "current_failed_seeds": [
         2
       ],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Pinch small groups of cubes, verify that they lifted, and carry them to the green bin; repeat for the remaining cubes.",
+        "source": "benchmarks/ScoopPour3D/README.md",
+        "source_link": "../benchmarks/ScoopPour3D/README.md"
+      }
     },
     {
       "environment": "kinder/ScoopPour3D-o30-v0",
@@ -12144,7 +12604,12 @@
       "current_failed_seeds": [
         1
       ],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Pinch small groups of cubes, verify that they lifted, and carry them to the green bin; repeat for the remaining cubes.",
+        "source": "benchmarks/ScoopPour3D/README.md",
+        "source_link": "../benchmarks/ScoopPour3D/README.md"
+      }
     },
     {
       "environment": "kinder/ScoopPour3D-o40-v0",
@@ -12317,7 +12782,12 @@
           "evidence_kind": "supplementary_episode_report",
           "report": "reports/video_seed_search/ScoopPour3D-o40-v0_planner_seed-5.json"
         }
-      ]
+      ],
+      "planner_notes": {
+        "strategy": "Pinch small groups of cubes, verify that they lifted, and carry them to the green bin; repeat for the remaining cubes.",
+        "source": "benchmarks/ScoopPour3D/README.md",
+        "source_link": "../benchmarks/ScoopPour3D/README.md"
+      }
     },
     {
       "environment": "kinder/ScoopPour3D-o50-v0",
@@ -12478,7 +12948,12 @@
           "evidence_kind": "supplementary_episode_report",
           "report": "reports/video_seed_search/ScoopPour3D-o50-v0_planner_seed-7.json"
         }
-      ]
+      ],
+      "planner_notes": {
+        "strategy": "Pinch small groups of cubes, verify that they lifted, and carry them to the green bin; repeat for the remaining cubes.",
+        "source": "benchmarks/ScoopPour3D/README.md",
+        "source_link": "../benchmarks/ScoopPour3D/README.md"
+      }
     },
     {
       "environment": "kinder/Shelf3D-o1-v0",
@@ -12549,7 +13024,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Pick the cubes and insert them into the cupboard\u2019s third level using a tilted wrist approach.",
+        "source": "benchmarks/Shelf3D/README.md",
+        "source_link": "../benchmarks/Shelf3D/README.md"
+      }
     },
     {
       "environment": "kinder/Shelf3D-o2-v0",
@@ -12604,7 +13084,12 @@
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Pick the cubes and insert them into the cupboard\u2019s third level using a tilted wrist approach.",
+        "source": "benchmarks/Shelf3D/README.md",
+        "source_link": "../benchmarks/Shelf3D/README.md"
+      }
     },
     {
       "environment": "kinder/Shelf3D-o3-v0",
@@ -12675,7 +13160,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Pick the cubes and insert them into the cupboard\u2019s third level using a tilted wrist approach.",
+        "source": "benchmarks/Shelf3D/README.md",
+        "source_link": "../benchmarks/Shelf3D/README.md"
+      }
     },
     {
       "environment": "kinder/Shelf3D-o4-v0",
@@ -12746,7 +13236,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Pick the cubes and insert them into the cupboard\u2019s third level using a tilted wrist approach.",
+        "source": "benchmarks/Shelf3D/README.md",
+        "source_link": "../benchmarks/Shelf3D/README.md"
+      }
     },
     {
       "environment": "kinder/Shelf3D-o6-v0",
@@ -12817,7 +13312,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Pick the cubes and insert them into the cupboard\u2019s third level using a tilted wrist approach.",
+        "source": "benchmarks/Shelf3D/README.md",
+        "source_link": "../benchmarks/Shelf3D/README.md"
+      }
     },
     {
       "environment": "kinder/Shelf3D-o8-v0",
@@ -12888,7 +13388,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Pick the cubes and insert them into the cupboard\u2019s third level using a tilted wrist approach.",
+        "source": "benchmarks/Shelf3D/README.md",
+        "source_link": "../benchmarks/Shelf3D/README.md"
+      }
     },
     {
       "environment": "kinder/SortClutteredBlocks3D-o12-sort_the_blocks_into_the_cupboard-v0",
@@ -13130,7 +13635,12 @@
           "evidence_kind": "supplementary_episode_report",
           "report": "reports/video_seed_search/SortClutteredBlocks3D-o12-sort_the_blocks_into_the_cupboard-v0_planner_seed-9.json"
         }
-      ]
+      ],
+      "planner_notes": {
+        "strategy": "Choose exposed cubes and grasps with finger clearance, then carry each cube to its designated sorting location.",
+        "source": "benchmarks/SortClutteredBlocks3D/README.md",
+        "source_link": "../benchmarks/SortClutteredBlocks3D/README.md"
+      }
     },
     {
       "environment": "kinder/SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bins-v0",
@@ -13201,7 +13711,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Choose exposed cubes and grasps with finger clearance, then carry each cube to its designated sorting location.",
+        "source": "benchmarks/SortClutteredBlocks3D/README.md",
+        "source_link": "../benchmarks/SortClutteredBlocks3D/README.md"
+      }
     },
     {
       "environment": "kinder/SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0",
@@ -13370,7 +13885,12 @@
           "evidence_kind": "supplementary_episode_report",
           "report": "reports/video_seed_search/SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0_planner_seed-5.json"
         }
-      ]
+      ],
+      "planner_notes": {
+        "strategy": "Choose exposed cubes and grasps with finger clearance, then carry each cube to its designated sorting location.",
+        "source": "benchmarks/SortClutteredBlocks3D/README.md",
+        "source_link": "../benchmarks/SortClutteredBlocks3D/README.md"
+      }
     },
     {
       "environment": "kinder/SortClutteredBlocks3D-o4-sort_the_cluttered_blocks_into_bins-v0",
@@ -13425,7 +13945,12 @@
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Choose exposed cubes and grasps with finger clearance, then carry each cube to its designated sorting location.",
+        "source": "benchmarks/SortClutteredBlocks3D/README.md",
+        "source_link": "../benchmarks/SortClutteredBlocks3D/README.md"
+      }
     },
     {
       "environment": "kinder/StickButton2D-b1-v0",
@@ -13496,7 +14021,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Attach to the stick and plan contact motions that use its tip to press the button.",
+        "source": "benchmarks/StickButton2D/README.md",
+        "source_link": "../benchmarks/StickButton2D/README.md"
+      }
     },
     {
       "environment": "kinder/StickButton2D-b10-v0",
@@ -13567,7 +14097,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Attach to the stick and plan contact motions that use its tip to press the button.",
+        "source": "benchmarks/StickButton2D/README.md",
+        "source_link": "../benchmarks/StickButton2D/README.md"
+      }
     },
     {
       "environment": "kinder/StickButton2D-b2-v0",
@@ -13638,7 +14173,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Attach to the stick and plan contact motions that use its tip to press the button.",
+        "source": "benchmarks/StickButton2D/README.md",
+        "source_link": "../benchmarks/StickButton2D/README.md"
+      }
     },
     {
       "environment": "kinder/StickButton2D-b3-v0",
@@ -13693,7 +14233,12 @@
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Attach to the stick and plan contact motions that use its tip to press the button.",
+        "source": "benchmarks/StickButton2D/README.md",
+        "source_link": "../benchmarks/StickButton2D/README.md"
+      }
     },
     {
       "environment": "kinder/StickButton2D-b5-v0",
@@ -13764,7 +14309,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Attach to the stick and plan contact motions that use its tip to press the button.",
+        "source": "benchmarks/StickButton2D/README.md",
+        "source_link": "../benchmarks/StickButton2D/README.md"
+      }
     },
     {
       "environment": "kinder/SweepIntoDrawer3D-o5-v0",
@@ -13819,7 +14369,12 @@
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Pull the middle drawer open, then push the rearmost remaining cubes into it with closed fingertips, observing and replanning each push.",
+        "source": "benchmarks/SweepIntoDrawer3D/README.md",
+        "source_link": "../benchmarks/SweepIntoDrawer3D/README.md"
+      }
     },
     {
       "environment": "kinder/SweepSimple3D-o1-sweep_the_blocks_to_the_left_side_of_the_kitchen_island-v0",
@@ -13890,7 +14445,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Carry cubes individually around the island corner and release them into free positions in the goal area.",
+        "source": "benchmarks/SweepSimple3D/README.md",
+        "source_link": "../benchmarks/SweepSimple3D/README.md"
+      }
     },
     {
       "environment": "kinder/SweepSimple3D-o10-sweep_the_blocks_to_the_left_side_of_the_kitchen_island-v0",
@@ -13961,7 +14521,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Carry cubes individually around the island corner and release them into free positions in the goal area.",
+        "source": "benchmarks/SweepSimple3D/README.md",
+        "source_link": "../benchmarks/SweepSimple3D/README.md"
+      }
     },
     {
       "environment": "kinder/SweepSimple3D-o5-sweep_the_blocks_to_the_left_side_of_the_kitchen_island-v0",
@@ -14032,7 +14597,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Carry cubes individually around the island corner and release them into free positions in the goal area.",
+        "source": "benchmarks/SweepSimple3D/README.md",
+        "source_link": "../benchmarks/SweepSimple3D/README.md"
+      }
     },
     {
       "environment": "kinder/SweepSimple3D-o50-sweep_the_blocks_to_the_left_side_of_the_kitchen_island-v0",
@@ -14134,7 +14704,12 @@
           "evidence_kind": "staged_recording_report",
           "report": ".venv/video_staging/SweepSimple3D-o50-sweep_the_blocks_to_the_left_side_of_the_kitchen_island-v0_planner_seed-0/SweepSimple3D-o50-sweep_the_blocks_to_the_left_side_of_the_kitchen_island-v0_planner_seed-0.json"
         }
-      ]
+      ],
+      "planner_notes": {
+        "strategy": "Carry cubes individually around the island corner and release them into free positions in the goal area.",
+        "source": "benchmarks/SweepSimple3D/README.md",
+        "source_link": "../benchmarks/SweepSimple3D/README.md"
+      }
     },
     {
       "environment": "kinder/SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_counter-v0",
@@ -14337,7 +14912,12 @@
           "evidence_kind": "staged_recording_report",
           "report": ".venv/video_staging/SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_counter-v0_planner_seed-0/SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_counter-v0_planner_seed-0.json"
         }
-      ]
+      ],
+      "planner_notes": {
+        "strategy": "Carry cubes individually around the island corner and release them into free positions in the goal area.",
+        "source": "benchmarks/SweepSimple3D/README.md",
+        "source_link": "../benchmarks/SweepSimple3D/README.md"
+      }
     },
     {
       "environment": "kinder/SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0",
@@ -14408,7 +14988,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Carry cubes individually around the island corner and release them into free positions in the goal area.",
+        "source": "benchmarks/SweepSimple3D/README.md",
+        "source_link": "../benchmarks/SweepSimple3D/README.md"
+      }
     },
     {
       "environment": "kinder/Table3D-o1-v0",
@@ -14479,7 +15064,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Approach an exposed cube from above, align the gripper with its face, close the fingers, and lift it off the table.",
+        "source": "benchmarks/Table3D/README.md",
+        "source_link": "../benchmarks/Table3D/README.md"
+      }
     },
     {
       "environment": "kinder/Table3D-o2-v0",
@@ -14534,7 +15124,12 @@
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Approach an exposed cube from above, align the gripper with its face, close the fingers, and lift it off the table.",
+        "source": "benchmarks/Table3D/README.md",
+        "source_link": "../benchmarks/Table3D/README.md"
+      }
     },
     {
       "environment": "kinder/Table3D-o3-v0",
@@ -14605,7 +15200,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Approach an exposed cube from above, align the gripper with its face, close the fingers, and lift it off the table.",
+        "source": "benchmarks/Table3D/README.md",
+        "source_link": "../benchmarks/Table3D/README.md"
+      }
     },
     {
       "environment": "kinder/Tossing3D-o1-v0",
@@ -14660,7 +15260,12 @@
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Lift each cube above the barrier and release it with a forward motion aimed into the bin.",
+        "source": "benchmarks/Tossing3D/README.md",
+        "source_link": "../benchmarks/Tossing3D/README.md"
+      }
     },
     {
       "environment": "kinder/Tossing3D-o2-v0",
@@ -14731,7 +15336,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Lift each cube above the barrier and release it with a forward motion aimed into the bin.",
+        "source": "benchmarks/Tossing3D/README.md",
+        "source_link": "../benchmarks/Tossing3D/README.md"
+      }
     },
     {
       "environment": "kinder/Transport3D-o1-v0",
@@ -14802,7 +15412,12 @@
         0
       ],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Pack the floor cubes into a box, then grasp and carry the loaded box to the table.",
+        "source": "benchmarks/Transport3D/README.md",
+        "source_link": "../benchmarks/Transport3D/README.md"
+      }
     },
     {
       "environment": "kinder/Transport3D-o2-v0",
@@ -14857,7 +15472,12 @@
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Pack the floor cubes into a box, then grasp and carry the loaded box to the table.",
+        "source": "benchmarks/Transport3D/README.md",
+        "source_link": "../benchmarks/Transport3D/README.md"
+      }
     },
     {
       "environment": "kinder/VegaMotion3D-v0",
@@ -14912,7 +15532,12 @@
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Adjust the right arm\u2019s joints from the observed position error until its end effector reaches the target.",
+        "source": "benchmarks/VegaMotion3D/README.md",
+        "source_link": "../benchmarks/VegaMotion3D/README.md"
+      }
     },
     {
       "environment": "kinder/VegaPickPlace3D-v0",
@@ -14967,7 +15592,12 @@
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
-      "search_attempts": []
+      "search_attempts": [],
+      "planner_notes": {
+        "strategy": "Use the arm nearest the object and goal, staging the object near the table center when a handoff is needed.",
+        "source": "benchmarks/VegaPickPlace3D/README.md",
+        "source_link": "../benchmarks/VegaPickPlace3D/README.md"
+      }
     }
   ],
   "videos": [
@@ -15727,7 +16357,7 @@
       ],
       "duration_seconds": 4.534,
       "codec": "h264",
-      "validation": "ffprobe -count_frames"
+      "validation": "Cached ffprobe result; SHA-256 unchanged"
     },
     {
       "video": "DynObstruction2D-o1-v0_planner_seed-0.mp4",
