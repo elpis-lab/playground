@@ -70,7 +70,8 @@ def plan(world, start, goal, limits, rng, iterations=250, smooth=60):
             trees.reverse()
             flipped = not flipped
         sample = np.array([
-            rng.uniform(0.11, 2.39), rng.uniform(0.11, 2.39),
+            rng.uniform(world.radius + .01, world.bounds[0] - world.radius - .01),
+            rng.uniform(world.radius + .01, world.bounds[1] - world.radius - .01),
             rng.uniform(-np.pi, np.pi), rng.uniform(world.radius, world.arm_max),
         ])
         first, _ = extend(trees[0], sample)

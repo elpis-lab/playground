@@ -24,26 +24,29 @@ def difference(a, b):
 class World:
     """Oriented-box and circle collision tests, including the carried object.
 
-    The room is fixed at [0, 2.5]^2 for this specific benchmark. Object positions,
-    sizes and robot geometry come from the supplied observation.
+    The room defaults to [0, 2.5]^2 for retrieval. Other tasks may supply room
+    bounds and decomposed obstacle rectangles. Robot geometry comes from the
+    supplied observation.
     """
 
-    def __init__(self, state, held=None, grasp=None):
+    def __init__(self, state, held=None, grasp=None, *, bounds=(2.5, 2.5), rectangles=None):
         self.state = state
+        self.bounds = np.asarray(bounds, dtype=float)
         self.objects = {obj.name: obj for obj in state}
         robot = self.objects["robot"]
         self.q = np.array([state.get(robot, f) for f in ("x", "y", "theta", "arm_joint")])
         self.radius = state.get(robot, "base_radius")
         self.gripper = np.array([state.get(robot, "gripper_width"), state.get(robot, "gripper_height")])
         self.arm_max = state.get(robot, "arm_length")
-        self.rectangles = {}
-        for name, obj in self.objects.items():
-            if name == "robot":
-                continue
-            angle = state.get(obj, "theta")
-            half = np.array([state.get(obj, "width"), state.get(obj, "height")]) / 2
-            center = np.array([state.get(obj, "x"), state.get(obj, "y")]) + rotation(angle) @ half
-            self.rectangles[name] = (center, angle, half)
+        self.rectangles = {} if rectangles is None else rectangles
+        if rectangles is None:
+            for name, obj in self.objects.items():
+                if name == "robot":
+                    continue
+                angle = state.get(obj, "theta")
+                half = np.array([state.get(obj, "width"), state.get(obj, "height")]) / 2
+                center = np.array([state.get(obj, "x"), state.get(obj, "y")]) + rotation(angle) @ half
+                self.rectangles[name] = (center, angle, half)
         self.held = held
         self.relative = None
         if held is not None:
@@ -66,7 +69,7 @@ class World:
         for center, axes, half in zip(self.centers, self.axes, self.half):
             polygon = Polygon((corners * half) @ axes.T + center)
             blocked.append(polygon.buffer(self.radius + 0.0002, quad_segs=16))
-        room = box(self.radius, self.radius, 2.5 - self.radius, 2.5 - self.radius)
+        room = box(self.radius, self.radius, *(self.bounds - self.radius))
         return list(get_parts(room.difference(unary_union(blocked))))
 
     def connected(self, a, b):
@@ -87,7 +90,7 @@ class World:
 
     def box_in_room(self, center, angle, half, margin=0.0002):
         extent = np.abs(rotation(angle)) @ half
-        return np.all(center - extent > margin) and np.all(center + extent < 2.5 - margin)
+        return np.all(center - extent > margin) and np.all(center + extent < self.bounds - margin)
 
     def carried_box(self, q):
         offset, angle, half = self.relative
@@ -96,7 +99,7 @@ class World:
 
     def collision(self, q, margin=0.0002):
         """Check physical collision plus an optional extra planning clearance."""
-        if np.any(q[:2] < self.radius + margin) or np.any(q[:2] > 2.5 - self.radius - margin):
+        if np.any(q[:2] < self.radius + margin) or np.any(q[:2] > self.bounds - self.radius - margin):
             return True
         local = np.einsum("ni,nij->nj", q[:2] - self.centers, self.axes)
         nearest = np.maximum(np.abs(local) - self.half, 0)

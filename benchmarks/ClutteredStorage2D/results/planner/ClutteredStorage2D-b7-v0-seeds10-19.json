@@ -1,0 +1,99 @@
+{
+  "environment": "kinder/ClutteredStorage2D-b7-v0",
+  "kindergarden": "0.2.5",
+  "agent": "planner",
+  "first_seed": 10,
+  "seeds": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "max_steps": 1000,
+  "workers": 4,
+  "summary": {
+    "episodes": 10,
+    "average_reward": -304.0,
+    "reward_std": 84.02975663418287,
+    "success_rate": 1.0,
+    "average_steps": 304.0
+  },
+  "episodes": [
+    {
+      "seed": 10,
+      "reward": -344.0,
+      "steps": 344,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 11,
+      "reward": -374.0,
+      "steps": 374,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 12,
+      "reward": -206.0,
+      "steps": 206,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 13,
+      "reward": -308.0,
+      "steps": 308,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 14,
+      "reward": -214.0,
+      "steps": 214,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 15,
+      "reward": -490.0,
+      "steps": 490,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 16,
+      "reward": -228.0,
+      "steps": 228,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 17,
+      "reward": -263.0,
+      "steps": 263,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 18,
+      "reward": -260.0,
+      "steps": 260,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 19,
+      "reward": -353.0,
+      "steps": 353,
+      "terminated": true,
+      "truncated": false
+    }
+  ]
+}
