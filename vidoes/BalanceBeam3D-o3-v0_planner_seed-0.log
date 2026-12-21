@@ -1,0 +1,14 @@
+pybullet build time: Mar 13 2026 19:11:15
+Environment: kinder/BalanceBeam3D-o3-v0
+Agent: planner
+Problem: A 3D task where the robot must balance multiple objects onto a balance beam.
+Variant: Place three cubes onto a seesaw without tipping it past the balance threshold.
+Recording BalanceBeam3D-o3-v0: step 250
+Recording BalanceBeam3D-o3-v0: step 500
+Video saved to /home/cchamzas/code/playground/vidoes/BalanceBeam3D-o3-v0_planner_seed-0.mp4
+[  1/1] seed=0 reward=-683.0 steps=683 success
+Average reward (total per episode): -683.00
+Reward standard deviation: 0.00
+Success rate: 100.0%
+Average steps: 683.0
+Results saved to /home/cchamzas/code/playground/vidoes/BalanceBeam3D-o3-v0_planner_seed-0.json

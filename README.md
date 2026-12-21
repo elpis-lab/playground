@@ -317,6 +317,39 @@ to select scenes. Families run their variants sequentially. Rendering requires
 early does not save a partial report for that variant. A graphical display is
 required for the live window.
 
+### Save solution videos
+
+Install the optional encoder dependencies with `python -m pip install -e '.[video]'`.
+Record one episode to MP4 without opening a viewer:
+
+```bash
+kinder-bench --env kinder/ScoopPour3D-o100-v0 --agent planner --seed 0 \
+  --episodes 1 --max-steps 1000 --fps 60 \
+  --video vidoes/ScoopPour3D-o100-v0_planner_seed-0.mp4
+```
+
+Add `--render` to watch while recording. On a headless machine with EGL support,
+set `MUJOCO_GL=egl`. Video output requires one episode, one worker and no
+`--timeout`. Existing MP4 files are preserved; choose a new filename to rerun.
+The video includes the initial state, every action, and a final outcome caption.
+Playback uses `--fps` actions per second, omits planning delays, and adds one
+second at the start and two seconds at the end. Episode scoring is unchanged.
+For TidyBot scenes, recording draws only the selected camera and disables
+shadows and reflections to keep software rendering practical.
+
+Record seed 0 for every implemented planner's documented variant, beginning
+with ScoopPour3D, and create a local video gallery:
+
+```bash
+python -m kinder_benchmark.record_solutions --directory vidoes --seed 0 --fps 60 --jobs 2
+```
+
+This uses documented action budgets (including 7,000 for SweepSimple3D), includes
+both the requested 100-cube ScoopPour3D attempt and its solved 10-cube variant,
+and resumes recordings that already have an MP4 and matching JSON report.
+Open [vidoes/index.html](vidoes/index.html) to browse the videos. Incomplete
+attempts are labelled in the gallery and [recording index](vidoes/README.md).
+
 ## Run baselines
 
 Every run prints the problem's goal and selected variant details from KinDER's

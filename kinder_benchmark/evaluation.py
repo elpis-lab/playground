@@ -77,7 +77,7 @@ def _print_progress(result, index, episodes):
     )
 
 
-def run_episode(env, agent_class, seed, max_steps, viewer=None, *, on_step=None):
+def run_episode(env, agent_class, seed, max_steps, viewer=None, *, on_step=None, recorder=None):
     """Run one seed with a fresh agent in an open KinDER environment."""
     observation, info = env.reset(seed=seed)
     # Tasks with identical state layouts can have different goals. Only
@@ -92,8 +92,14 @@ def run_episode(env, agent_class, seed, max_steps, viewer=None, *, on_step=None)
         **options,
     )
     total_reward = 0.0
-    if viewer is not None:
-        viewer.draw(env.render(), seed=seed, step=0, total_reward=0.0)
+    def draw(step):
+        if viewer is not None or recorder is not None:
+            frame = recorder.render(env) if recorder is not None else env.render()
+            for output in (viewer, recorder):
+                if output is not None:
+                    output.draw(frame, seed=seed, step=step, total_reward=total_reward)
+
+    draw(0)
     for step in range(1, max_steps + 1):
         if viewer is not None:
             viewer.wait_for_step()
@@ -104,21 +110,21 @@ def run_episode(env, agent_class, seed, max_steps, viewer=None, *, on_step=None)
         total_reward += float(reward)
         if on_step is not None:
             on_step(step, total_reward)
-        if viewer is not None:
-            viewer.draw(
-                env.render(), seed=seed, step=step, total_reward=total_reward
-            )
+        draw(step)
         if terminated or truncated:
             break
-    return EpisodeResult(
+    result = EpisodeResult(
         seed, total_reward, step, bool(terminated), bool(truncated)
     )
+    if recorder is not None:
+        recorder.finish(result)
+    return result
 
 
 def evaluate(
     agent_class, *, episodes=10, max_steps=1000, seed=0, progress=True,
     workers=1, seeds=None, env_id=ENV_ID, render=False, fps=20, paused=False, describe=None,
-    timeout=None,
+    timeout=None, video=None,
 ):
     """Evaluate scene seeds; task descriptions follow progress unless overridden."""
     if episodes <= 0 or max_steps <= 0 or workers <= 0 or seed < 0:
@@ -135,6 +141,8 @@ def evaluate(
     if len(set(episode_seeds)) != len(episode_seeds):
         raise ValueError("Explicit seeds must not contain duplicates")
     episodes = len(episode_seeds)
+    if video is not None and (episodes != 1 or workers != 1 or timeout is not None):
+        raise ValueError("Video recording requires one episode, workers=1, and no --timeout")
     if describe is None:
         describe = progress
     if timeout is not None:
@@ -175,11 +183,16 @@ def evaluate(
                     _print_progress(result, index, episodes)
         return results
     kinder.register_all_environments()
-    render_options = {"render_mode": "rgb_array"} if render else {}
+    render_options = {"render_mode": "rgb_array"} if render or video is not None else {}
     env = None
     results = []
     viewer = None
+    recorder = None
     try:
+        if video is not None:
+            from .video import VideoRecorder
+
+            recorder = VideoRecorder(video, env_id, fps=fps)
         # Create and paint SDL's window before MuJoCo creates its GL context.
         if render:
             viewer = Viewer(env_id, fps=fps, paused=paused)
@@ -187,7 +200,7 @@ def evaluate(
         if describe:
             print_problem(env)
         for index, episode_seed in enumerate(episode_seeds):
-            result = run_episode(env, agent_class, episode_seed, max_steps, viewer)
+            result = run_episode(env, agent_class, episode_seed, max_steps, viewer, recorder=recorder)
             results.append(result)
             if progress:
                 _print_progress(result, index, episodes)
@@ -196,8 +209,12 @@ def evaluate(
             if env is not None:
                 env.close()
         finally:
-            if viewer is not None:
-                viewer.close()
+            try:
+                if viewer is not None:
+                    viewer.close()
+            finally:
+                if recorder is not None:
+                    recorder.close()
     return results
 
 

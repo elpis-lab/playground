@@ -1,0 +1,14 @@
+pybullet build time: Mar 13 2026 19:11:15
+Environment: kinder/DynPushT2D-t1-v0
+Agent: planner
+Problem: A 2D physics-based environment where the goal is to push a T-shaped block to match a goal
+  pose using a simple dot robot (kinematic circle) with PyMunk physics simulation.
+Variant: This variant has a T-shaped block to push to a goal pose.
+Recording DynPushT2D-t1-v0: step 250
+Video saved to /home/cchamzas/code/playground/vidoes/DynPushT2D-t1-v0_planner_seed-0.mp4
+[  1/1] seed=0 reward=-260.0 steps=260 success
+Average reward (total per episode): -260.00
+Reward standard deviation: 0.00
+Success rate: 100.0%
+Average steps: 260.0
+Results saved to /home/cchamzas/code/playground/vidoes/DynPushT2D-t1-v0_planner_seed-0.json

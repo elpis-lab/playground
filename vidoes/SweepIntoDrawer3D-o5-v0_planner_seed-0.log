@@ -1,0 +1,14 @@
+pybullet build time: Mar 13 2026 19:11:15
+Environment: kinder/SweepIntoDrawer3D-o5-v0
+Agent: planner
+Problem: A 3D task where the robot must open a drawer and sweep a pile of objects into the drawer.
+Variant: Open a kitchen-island drawer and sweep five cubes into it.
+Recording SweepIntoDrawer3D-o5-v0: step 250
+Recording SweepIntoDrawer3D-o5-v0: step 500
+Video saved to /home/cchamzas/code/playground/vidoes/SweepIntoDrawer3D-o5-v0_planner_seed-0.mp4
+[  1/1] seed=0 reward=-561.0 steps=561 success
+Average reward (total per episode): -561.00
+Reward standard deviation: 0.00
+Success rate: 100.0%
+Average steps: 561.0
+Results saved to /home/cchamzas/code/playground/vidoes/SweepIntoDrawer3D-o5-v0_planner_seed-0.json

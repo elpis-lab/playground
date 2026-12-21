@@ -1,0 +1,14 @@
+pybullet build time: Mar 13 2026 19:11:15
+Environment: kinder/SortClutteredBlocks3D-o4-sort_the_cluttered_blocks_into_bins-v0
+Agent: planner
+Problem: A 3D task where the robot must sort a pile of objects into different receptacles based on
+  their color. The objects may be initially in contact with each other.
+Variant: Sort 4 cubes by color into 4 colored bins on a table.
+Recording SortClutteredBlocks3D-o4-sort_the_cluttered_blocks_into_bins-v0: step 250
+Video saved to /home/cchamzas/code/playground/vidoes/SortClutteredBlocks3D-o4-sort_the_cluttered_blocks_into_bins-v0_planner_seed-0.mp4
+[  1/1] seed=0 reward=-426.0 steps=426 success
+Average reward (total per episode): -426.00
+Reward standard deviation: 0.00
+Success rate: 100.0%
+Average steps: 426.0
+Results saved to /home/cchamzas/code/playground/vidoes/SortClutteredBlocks3D-o4-sort_the_cluttered_blocks_into_bins-v0_planner_seed-0.json

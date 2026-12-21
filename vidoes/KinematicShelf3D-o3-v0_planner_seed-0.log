@@ -1,0 +1,15 @@
+pybullet build time: Mar 13 2026 19:11:15
+Environment: kinder/KinematicShelf3D-o3-v0
+Agent: planner
+b3Warning[examples/Importers/ImportURDFDemo/BulletUrdfImporter.cpp,126]:
+No inertial data for link, using mass=1, localinertiadiagonal = 1,1,1, identity local inertial frameb3Warning[examples/Importers/ImportURDFDemo/BulletUrdfImporter.cpp,126]:
+base_rootProblem: A 3D environment where the goal is to pick up objects from the ground and place them onto a
+  shelf.
+Variant: This variant has 3 objects to place on the shelf.
+Video saved to /home/cchamzas/code/playground/vidoes/KinematicShelf3D-o3-v0_planner_seed-0.mp4
+[  1/1] seed=0 reward=-71.0 steps=71 success
+Average reward (total per episode): -71.00
+Reward standard deviation: 0.00
+Success rate: 100.0%
+Average steps: 71.0
+Results saved to /home/cchamzas/code/playground/vidoes/KinematicShelf3D-o3-v0_planner_seed-0.json

@@ -1,0 +1,15 @@
+pybullet build time: Mar 13 2026 19:11:15
+Environment: kinder/Packing3D-p2-v0
+Agent: planner
+b3Warning[examples/Importers/ImportURDFDemo/BulletUrdfImporter.cpp,126]:
+No inertial data for link, using mass=1, localinertiadiagonal = 1,1,1, identity local inertial frameb3Warning[examples/Importers/ImportURDFDemo/BulletUrdfImporter.cpp,126]:
+base_rootProblem: A 3D packing environment where the goal is to place a set of parts into a rack without
+  collisions.
+Variant: This variant has 2 parts to pack into the rack.
+Video saved to /home/cchamzas/code/playground/vidoes/Packing3D-p2-v0_planner_seed-0.mp4
+[  1/1] seed=0 reward=-19.0 steps=19 success
+Average reward (total per episode): -19.00
+Reward standard deviation: 0.00
+Success rate: 100.0%
+Average steps: 19.0
+Results saved to /home/cchamzas/code/playground/vidoes/Packing3D-p2-v0_planner_seed-0.json

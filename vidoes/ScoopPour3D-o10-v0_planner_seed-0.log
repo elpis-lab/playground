@@ -1,0 +1,13 @@
+pybullet build time: Mar 13 2026 19:11:15
+Environment: kinder/ScoopPour3D-o10-v0
+Agent: planner
+Problem: A 3D task where the robot must transfer a pile of objects from one bin to another.
+Variant: Transfer 10 cubes from a source bin to a target bin on the kitchen island.
+Recording ScoopPour3D-o10-v0: step 250
+Video saved to /home/cchamzas/code/playground/vidoes/ScoopPour3D-o10-v0_planner_seed-0.mp4
+[  1/1] seed=0 reward=-466.0 steps=466 success
+Average reward (total per episode): -466.00
+Reward standard deviation: 0.00
+Success rate: 100.0%
+Average steps: 466.0
+Results saved to /home/cchamzas/code/playground/vidoes/ScoopPour3D-o10-v0_planner_seed-0.json

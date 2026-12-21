@@ -1,0 +1,13 @@
+pybullet build time: Mar 13 2026 19:11:15
+Environment: kinder/Obstruction2D-o2-v0
+Agent: planner
+Problem: A 2D environment where the goal is to place a target block onto a target surface. The block
+  must be completely contained within the surface boundaries.
+Variant: This variant has 2 obstructions.
+Video saved to /home/cchamzas/code/playground/vidoes/Obstruction2D-o2-v0_planner_seed-0.mp4
+[  1/1] seed=0 reward=-86.0 steps=86 success
+Average reward (total per episode): -86.00
+Reward standard deviation: 0.00
+Success rate: 100.0%
+Average steps: 86.0
+Results saved to /home/cchamzas/code/playground/vidoes/Obstruction2D-o2-v0_planner_seed-0.json

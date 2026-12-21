@@ -1,0 +1,12 @@
+pybullet build time: Mar 13 2026 19:11:15
+Environment: kinder/StickButton2D-b3-v0
+Agent: planner
+Problem: A 2D environment where the goal is to touch all buttons.
+Variant: This variant has 3 buttons to press.
+Video saved to /home/cchamzas/code/playground/vidoes/StickButton2D-b3-v0_planner_seed-0.mp4
+[  1/1] seed=0 reward=-98.0 steps=99 success
+Average reward (total per episode): -98.00
+Reward standard deviation: 0.00
+Success rate: 100.0%
+Average steps: 99.0
+Results saved to /home/cchamzas/code/playground/vidoes/StickButton2D-b3-v0_planner_seed-0.json

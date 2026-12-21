@@ -65,7 +65,8 @@ def main():
         "--render", "--visualize", action="store_true",
         help="Show a live agent viewer (requires --workers 1)",
     )
-    parser.add_argument("--fps", type=int, default=20, help="Maximum viewer actions per second")
+    parser.add_argument("--fps", type=int, default=20, help="Viewer/video actions per second")
+    parser.add_argument("--video", type=Path, help="Save one episode as MP4, with or without --render")
     parser.add_argument("--paused", action="store_true", help="Start the viewer paused")
     output = parser.add_mutually_exclusive_group()
     output.add_argument("--output", type=Path, help="Markdown for --all-planners, JSON for one variant")
@@ -81,6 +82,12 @@ def main():
         parser.error("--fps must be positive")
     if args.render and (args.list or args.new_agent is not None):
         parser.error("--render is only available when running an agent")
+    if args.video and (args.all_planners or args.list or args.new_agent is not None):
+        parser.error("--video requires a single benchmark run")
+    if args.video and (args.workers != 1 or args.timeout is not None):
+        parser.error("--video requires --workers 1 and no --timeout")
+    if args.video and len(args.seeds or range(args.episodes)) != 1:
+        parser.error("--video requires --episodes 1 or exactly one --seeds value")
     families = catalog()
     if args.list:
         planners = set(planner_families()).intersection(families)
@@ -123,6 +130,8 @@ def main():
             return
         if args.output and len(jobs) != 1:
             parser.error("--output requires a single variant. Use --save for multiple IDs.")
+        if args.video and len(jobs) != 1:
+            parser.error("--video requires a single variant")
         agents = {family: load_agent(args.agent, family) for family in selected}
     except ValueError as exc:
         parser.error(str(exc))
@@ -136,6 +145,7 @@ def main():
                 max_steps=args.max_steps, seed=args.seed, seeds=args.seeds,
                 workers=args.workers, render=args.render, fps=args.fps, paused=args.paused,
                 timeout=args.timeout,
+                **({"video": args.video} if args.video is not None else {}),
             )
         except VisualizationClosed:
             print("Visualization stopped. No report saved for the interrupted variant.")

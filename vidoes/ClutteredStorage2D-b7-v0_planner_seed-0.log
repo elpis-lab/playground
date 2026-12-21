@@ -1,0 +1,13 @@
+pybullet build time: Mar 13 2026 19:11:15
+Environment: kinder/ClutteredStorage2D-b7-v0
+Agent: planner
+Problem: A 2D environment where the goal is to put all blocks inside a shelf.
+Variant: This variant has 7 blocks (3 initially in the shelf, 4 initially outside).
+Recording ClutteredStorage2D-b7-v0: step 250
+Video saved to /home/cchamzas/code/playground/vidoes/ClutteredStorage2D-b7-v0_planner_seed-0.mp4
+[  1/1] seed=0 reward=-373.0 steps=373 success
+Average reward (total per episode): -373.00
+Reward standard deviation: 0.00
+Success rate: 100.0%
+Average steps: 373.0
+Results saved to /home/cchamzas/code/playground/vidoes/ClutteredStorage2D-b7-v0_planner_seed-0.json

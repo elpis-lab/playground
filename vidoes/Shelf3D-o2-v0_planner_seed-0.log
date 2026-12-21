@@ -1,0 +1,15 @@
+pybullet build time: Mar 13 2026 19:11:15
+Environment: kinder/Shelf3D-o2-v0
+Agent: planner
+Problem: A 3D task where the robot must pick up objects from the ground and place them onto a space-
+  constrained shelf in a cupboard with three layers.
+Variant: Pick up two cubes from the floor and place them onto a space-constrained cupboard shelf.
+Recording Shelf3D-o2-v0: step 250
+Recording Shelf3D-o2-v0: step 500
+Video saved to /home/cchamzas/code/playground/vidoes/Shelf3D-o2-v0_planner_seed-0.mp4
+[  1/1] seed=0 reward=-591.0 steps=591 success
+Average reward (total per episode): -591.00
+Reward standard deviation: 0.00
+Success rate: 100.0%
+Average steps: 591.0
+Results saved to /home/cchamzas/code/playground/vidoes/Shelf3D-o2-v0_planner_seed-0.json

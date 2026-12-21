@@ -1,0 +1,15 @@
+pybullet build time: Mar 13 2026 19:11:15
+Environment: kinder/PushPullHook2D-v0
+Agent: planner
+Problem: A 2D environment with a robot, a hook (L-shape), a movable button, and a target button. The
+  goal is to move the movable button onto the target button. The robot has a movable circular base
+  and a retractable arm with a rectangular vacuum end effector. Objects can be grasped and ungrasped
+  when the end effector makes contact.
+Variant: This variant has one hook, one movable button, and one target button.
+Video saved to /home/cchamzas/code/playground/vidoes/PushPullHook2D-v0_planner_seed-0.mp4
+[  1/1] seed=0 reward=-38.0 steps=39 success
+Average reward (total per episode): -38.00
+Reward standard deviation: 0.00
+Success rate: 100.0%
+Average steps: 39.0
+Results saved to /home/cchamzas/code/playground/vidoes/PushPullHook2D-v0_planner_seed-0.json

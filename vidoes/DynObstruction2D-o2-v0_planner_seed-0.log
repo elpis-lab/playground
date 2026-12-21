@@ -1,0 +1,14 @@
+pybullet build time: Mar 13 2026 19:11:15
+Environment: kinder/DynObstruction2D-o2-v0
+Agent: planner
+Problem: A 2D physics-based environment where the goal is to place a target block onto a target
+  surface using a two-fingered robot with PyMunk physics simulation. The block must be completely on
+  the surface. The target surface may be initially obstructed.
+Variant: This variant has 2 obstructions.
+Video saved to /home/cchamzas/code/playground/vidoes/DynObstruction2D-o2-v0_planner_seed-0.mp4
+[  1/1] seed=0 reward=-31.0 steps=31 success
+Average reward (total per episode): -31.00
+Reward standard deviation: 0.00
+Success rate: 100.0%
+Average steps: 31.0
+Results saved to /home/cchamzas/code/playground/vidoes/DynObstruction2D-o2-v0_planner_seed-0.json
