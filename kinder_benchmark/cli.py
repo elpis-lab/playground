@@ -8,6 +8,7 @@ from pathlib import Path
 
 from .catalog import ROOT, catalog, scaffold, select, unavailable
 from .evaluation import ENV_ID, evaluate, load_agent, summarize
+from .suite import run_suite
 from .visualization import VisualizationClosed
 
 
@@ -34,12 +35,13 @@ def save(path, env_id, agent, max_steps, workers, results):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--env", default=ENV_ID, help="Family, full KinDER ID, or all")
+    parser.add_argument("--env", help="Family, full KinDER ID, or all")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--list", action="store_true", help="List registered families and IDs")
     mode.add_argument("--new-agent", metavar="NAME", help="Create missing agent files")
     mode.add_argument("--agent", default="random", help="Local agent name (default random)")
-    parser.add_argument("--episodes", type=int, default=10)
+    mode.add_argument("--all-planners", action="store_true", help="Run every local planner and write Markdown")
+    parser.add_argument("--episodes", "--num-seeds", type=int, default=10, help="Seeds per benchmark")
     parser.add_argument("--max-steps", type=int, default=1000)
     selection = parser.add_mutually_exclusive_group()
     selection.add_argument("--seed", type=int, default=0, help="First environment/agent seed")
@@ -52,7 +54,7 @@ def main():
     parser.add_argument("--fps", type=int, default=20, help="Maximum viewer actions per second")
     parser.add_argument("--paused", action="store_true", help="Start the viewer paused")
     output = parser.add_mutually_exclusive_group()
-    output.add_argument("--output", type=Path, help="JSON file for one variant")
+    output.add_argument("--output", type=Path, help="Markdown for --all-planners, JSON for one variant")
     output.add_argument("--save", action="store_true", help="Save in each benchmark's results folder")
     args = parser.parse_args()
     if args.render and args.workers != 1:
@@ -70,8 +72,26 @@ def main():
         for family in unavailable(families):
             print(f"{family} (unavailable, check backend installation)")
         return
+    if min(args.episodes, args.max_steps, args.workers) <= 0 or args.seed < 0:
+        parser.error("--episodes/--max-steps/--workers must be positive and --seed nonnegative")
+    if args.seeds and (min(args.seeds) < 0 or len(set(args.seeds)) != len(args.seeds)):
+        parser.error("--seeds must contain unique nonnegative integers")
+    if args.all_planners:
+        if args.env is not None or args.render or args.save:
+            parser.error("--all-planners cannot be combined with --env, --render or --save")
+        path = args.output or Path("planner_results.md")
+        if path.suffix.lower() != ".md":
+            parser.error("--all-planners requires a Markdown (.md) output path")
+        seeds = args.seeds or list(range(args.seed, args.seed + args.episodes))
+        try:
+            ok = run_suite(families, seeds, args.max_steps, args.workers, path)
+        except ValueError as exc:
+            parser.error(str(exc))
+        if not ok:
+            parser.exit(1, f"Some benchmarks encountered errors. See {path}\n")
+        return
     try:
-        jobs = select(families, args.env)
+        jobs = select(families, args.env if args.env is not None else ENV_ID)
         selected = sorted({family for family, _ in jobs})
         if args.new_agent is not None:
             for family in selected:
@@ -83,10 +103,6 @@ def main():
         agents = {family: load_agent(args.agent, family) for family in selected}
     except ValueError as exc:
         parser.error(str(exc))
-    if min(args.episodes, args.max_steps, args.workers) <= 0 or args.seed < 0:
-        parser.error("--episodes/--max-steps/--workers must be positive and --seed nonnegative")
-    if args.seeds and (min(args.seeds) < 0 or len(set(args.seeds)) != len(args.seeds)):
-        parser.error("--seeds must contain unique nonnegative integers")
 
     failed = []
     for family, env_id in jobs:

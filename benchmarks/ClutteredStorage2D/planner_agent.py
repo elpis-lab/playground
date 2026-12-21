@@ -47,6 +47,8 @@ class World(RectangleWorld):
 class Agent:
     """Move existing shelf blocks to a back row, then insert upright front blocks."""
 
+    benchmark_env_id = "kinder/ClutteredStorage2D-b7-v0"
+
     def __init__(self, *, observation_space, action_space, seed):
         self.observation_space = observation_space
         self.action_space = action_space

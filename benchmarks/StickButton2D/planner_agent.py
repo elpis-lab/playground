@@ -36,6 +36,8 @@ class World(BaseWorld):
 
 
 class Agent:
+    benchmark_env_id = "kinder/StickButton2D-b3-v0"
+
     def __init__(self, *, observation_space, action_space, seed):
         self.observation_space = observation_space
         self.action_space = action_space

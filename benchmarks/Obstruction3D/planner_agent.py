@@ -106,6 +106,8 @@ def waypoints(state):
 class Agent:
     """Track waypoints with bounded base and joint deltas from the observation."""
 
+    benchmark_env_id = "kinder/Obstruction3D-o2-v0"
+
     def __init__(self, *, observation_space, action_space, seed):
         self.observation_space = observation_space
         self.action_space = action_space

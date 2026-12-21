@@ -45,6 +45,39 @@ When using OpenBLAS on Ubuntu with `liblapack.a` in `/usr/lib/x86_64-linux-gnu`,
 export `LAPACK_DIR=/usr/lib/x86_64-linux-gnu`. Run the first episode with one
 worker so the initial build and downloads finish before parallel use.
 
+## Benchmark all planners
+
+From the repository root, run every implemented planner on the same seeds
+and write [planner_results.md](planner_results.md).
+
+```bash
+source .venv/bin/activate
+kinder-bench --all-planners --num-seeds 10 --workers 4
+```
+
+The command discovers `planner_agent.py` files and `planner_agent/` packages
+under `benchmarks/`. It skips random-only folders. Each current planner runs
+on its documented variant. For a new planner, set `benchmark_env_id` on its
+`Agent` class to target one variant. Without that attribute, the suite runs
+every registered variant in that family.
+
+The defaults are 10 seeds starting at 0, one worker and a limit of 1,000
+actions per episode. Workers split the seeds within each benchmark.
+`--episodes` is an alias for `--num-seeds`. Use `--seeds 3 7 42` for an
+explicit list, or change the starting seed, action limit and report path.
+
+```bash
+kinder-bench --all-planners --seed 100 --num-seeds 50 --workers 8 \
+    --max-steps 100 --output reports/planners-100-149.md
+```
+
+The report updates after each family and replaces the file at the selected
+path. It shows completed runs, successes, success rates and average steps
+including timeouts. Click a benchmark name to see the task, observation
+fields, action definitions and any unsolved seeds. A missing backend or a
+planner error appears in the report and sets a nonzero exit status after the
+remaining benchmarks finish. The suite leaves the per-variant JSON files alone.
+
 ## Create an agent
 
 ```bash
@@ -63,21 +96,25 @@ and `seed`. The evaluator checks each action against the environment's action
 space. Larger agents can use a `<name>_agent/` package exporting `Agent` from
 `__init__.py`, as in [the planner](benchmarks/ClutteredRetrieval2D/planner_agent/).
 
-## Kinematic3D planners
+## Kinematic3D, Vega and Dynamic2D planners
 
-Each of these benchmarks has its own `planner` agent. Use the full environment
-ID to select the variant the planner was designed for. To run all five on
-the same ten scenes per variant as the random baselines, use
+Each benchmark has its own `planner` agent. Select a specific variant by its
+full ID. This loop runs the same seeds 0–9 and 100-action limit used for the
+random baselines.
 
 ```bash
-for variant in BaseMotion3D-v0 KinematicShelf3D-o3-v0 Obstruction3D-o2-v0 Packing3D-p2-v0 PrplLab3D-o2-v0
+for variant in BaseMotion3D-v0 KinematicShelf3D-o3-v0 Obstruction3D-o2-v0 \
+    Packing3D-p2-v0 PrplLab3D-o2-v0 Table3D-o2-v0 Transport3D-o2-v0 \
+    VegaMotion3D-v0 VegaPickPlace3D-v0 DynObstruction2D-o2-v0 DynPushPullHook2D-o1-v0
 do
     kinder-bench --env "kinder/$variant" --agent planner --max-steps 100
 done
 ```
 
-See the benchmark folders for the algorithms, test commands, and limits of
-each planner.
+See the benchmark folders for algorithms, test commands and limitations.
+To try 100 more scenes, add `--seed 300 --episodes 100 --workers 6` to a
+run. Keep `--save` for the standard comparison, as it replaces the report
+for that agent and variant. Use `--output` to keep a separate report.
 
 | Benchmark | Task | Results by seed |
 | --- | --- | --- |
@@ -86,6 +123,12 @@ each planner.
 | [Obstruction3D](benchmarks/Obstruction3D/) | Clear the target area and place the block inside it. | [Planner](benchmarks/Obstruction3D/results/planner/Obstruction3D-o2-v0.json) · [Random](benchmarks/Obstruction3D/results/random/Obstruction3D-o2-v0.json) |
 | [Packing3D](benchmarks/Packing3D/) | Fit both parts into the rack. | [Planner](benchmarks/Packing3D/results/planner/Packing3D-p2-v0.json) · [Random](benchmarks/Packing3D/results/random/Packing3D-p2-v0.json) |
 | [PrplLab3D](benchmarks/PrplLab3D/) | Move two cubes from the floor to the countertop. | [Planner](benchmarks/PrplLab3D/results/planner/PrplLab3D-o2-v0.json) · [Random](benchmarks/PrplLab3D/results/random/PrplLab3D-o2-v0.json) |
+| [Table3D](benchmarks/Table3D/) | Lift either cube more than 10 cm above the table. | [Planner](benchmarks/Table3D/results/planner/Table3D-o2-v0.json) · [Random](benchmarks/Table3D/results/random/Table3D-o2-v0.json) |
+| [Transport3D](benchmarks/Transport3D/) | Move both cubes and the box onto the table. | [Planner](benchmarks/Transport3D/results/planner/Transport3D-o2-v0.json) · [Random](benchmarks/Transport3D/results/random/Transport3D-o2-v0.json) |
+| [VegaMotion3D](benchmarks/VegaMotion3D/) | Reach the target sphere with Vega’s right arm. | [Planner](benchmarks/VegaMotion3D/results/planner/VegaMotion3D-v0.json) · [Random](benchmarks/VegaMotion3D/results/random/VegaMotion3D-v0.json) |
+| [VegaPickPlace3D](benchmarks/VegaPickPlace3D/) | Move the cube onto the target patch and release it. | [Planner](benchmarks/VegaPickPlace3D/results/planner/VegaPickPlace3D-v0.json) · [Random](benchmarks/VegaPickPlace3D/results/random/VegaPickPlace3D-v0.json) |
+| [DynObstruction2D](benchmarks/DynObstruction2D/) | Clear the goal surface and place the block on it. | [Planner](benchmarks/DynObstruction2D/results/planner/DynObstruction2D-o2-v0.json) · [Random](benchmarks/DynObstruction2D/results/random/DynObstruction2D-o2-v0.json) |
+| [DynPushPullHook2D](benchmarks/DynPushPullHook2D/) | Pull the target block to the middle wall. | [Planner](benchmarks/DynPushPullHook2D/results/planner/DynPushPullHook2D-o1-v0.json) · [Random](benchmarks/DynPushPullHook2D/results/random/DynPushPullHook2D-o1-v0.json) |
 
 ## Dynamic planners
 
@@ -129,6 +172,8 @@ kinder-bench --env kinder/Obstruction2D-o2-v0 --agent planner --render --max-ste
 kinder-bench --env kinder/PushPullHook2D-v0 --agent planner --render --max-steps 100
 kinder-bench --env kinder/StickButton2D-b3-v0 --agent random --render --max-steps 100
 kinder-bench --env kinder/KinematicShelf3D-o3-v0 --agent planner --render --seeds 1 --fps 10
+kinder-bench --env kinder/VegaPickPlace3D-v0 --agent planner --render --seeds 1 --fps 10
+kinder-bench --env kinder/DynPushPullHook2D-o1-v0 --agent planner --render --seeds 3 --fps 10
 ```
 
 Space pauses/resumes, N advances one action and pauses, and Esc or closing the

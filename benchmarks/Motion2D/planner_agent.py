@@ -13,6 +13,8 @@ from benchmarks.ClutteredRetrieval2D.planner_agent.motion import interpolate
 class Agent:
     """Retract and face right, then follow a collision-free planar shortest path."""
 
+    benchmark_env_id = "kinder/Motion2D-p3-v0"
+
     def __init__(self, *, observation_space, action_space, seed):
         self.observation_space = observation_space
         self.action_space = action_space

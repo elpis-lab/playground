@@ -68,6 +68,8 @@ def plan(state):
 class Agent:
     """Track waypoints using the observed robot state and action limits."""
 
+    benchmark_env_id = "kinder/PrplLab3D-o2-v0"
+
     def __init__(self, *, observation_space, action_space, seed):
         self.observation_space = observation_space
         self.action_space = action_space

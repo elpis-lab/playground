@@ -1,0 +1,99 @@
+{
+  "environment": "kinder/VegaPickPlace3D-v0",
+  "kindergarden": "0.2.5",
+  "agent": "planner",
+  "first_seed": 0,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "max_steps": 100,
+  "workers": 1,
+  "summary": {
+    "episodes": 10,
+    "average_reward": -32.7,
+    "reward_std": 11.480853626799707,
+    "success_rate": 1.0,
+    "average_steps": 32.7
+  },
+  "episodes": [
+    {
+      "seed": 0,
+      "reward": -17.0,
+      "steps": 17,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 1,
+      "reward": -43.0,
+      "steps": 43,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 2,
+      "reward": -18.0,
+      "steps": 18,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 3,
+      "reward": -43.0,
+      "steps": 43,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 4,
+      "reward": -46.0,
+      "steps": 46,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 5,
+      "reward": -35.0,
+      "steps": 35,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 6,
+      "reward": -33.0,
+      "steps": 33,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 7,
+      "reward": -43.0,
+      "steps": 43,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 8,
+      "reward": -14.0,
+      "steps": 14,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 9,
+      "reward": -35.0,
+      "steps": 35,
+      "terminated": true,
+      "truncated": false
+    }
+  ]
+}
