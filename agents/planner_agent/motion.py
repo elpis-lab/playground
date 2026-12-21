@@ -30,7 +30,11 @@ def cost(a, b, limits):
 
 
 def plan(world, start, goal, limits, rng, iterations=250, smooth=60):
-    if world.collision(start) or world.collision(goal) or not world.connected(start, goal):
+    # Generated scenes can have positive object gaps smaller than our planning
+    # buffer. A grasp preserves those gaps. Accept the physically valid root so
+    # it can move into clear space; all new samples and edge midpoints still use
+    # the normal clearance. Reject actual overlap even at the root.
+    if world.collision(start, margin=0.0) or world.collision(goal) or not world.connected(start, goal):
         return None
     direct = edge(world, start, goal, limits)
     if direct is not None:

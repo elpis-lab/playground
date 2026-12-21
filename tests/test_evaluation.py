@@ -91,6 +91,19 @@ class EvaluationTests(unittest.TestCase):
             main()
         run.assert_called_once_with(Agent, episodes=10, max_steps=1000, seed=0, workers=1)
 
+    def test_explicit_seed_selection_preserves_order(self):
+        env = SmallEnv()
+        with patch("kinder.register_all_environments"), patch(
+            "kinder.make", return_value=gym.wrappers.TimeLimit(env, max_episode_steps=3)
+        ):
+            results = evaluate(Agent, seeds=[7, 0, 3], max_steps=3, progress=False)
+        self.assertEqual(env.seeds, [7, 0, 3])
+        self.assertEqual([r.seed for r in results], [7, 0, 3])
+        self.assertEqual([r.reward for r in results], [6.0, 4.0, 6.0])
+        for seeds in ([], [-1], [0, 0]):
+            with self.assertRaises(ValueError):
+                evaluate(Agent, seeds=seeds)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -57,10 +57,16 @@ def _print_progress(result, index, episodes):
     )
 
 
-def evaluate(agent_class, *, episodes=10, max_steps=1000, seed=0, progress=True, workers=1):
-    """Return per-episode results, using seeds seed through seed + episodes - 1."""
+def evaluate(agent_class, *, episodes=10, max_steps=1000, seed=0, progress=True, workers=1, seeds=None):
+    """Evaluate a consecutive range, or an explicit list of scene seeds."""
     if episodes <= 0 or max_steps <= 0 or workers <= 0 or seed < 0:
         raise ValueError("episodes/max_steps/workers must be positive and seed nonnegative")
+    episode_seeds = list(range(seed, seed + episodes)) if seeds is None else list(seeds)
+    if not episode_seeds or any(s < 0 for s in episode_seeds):
+        raise ValueError("Explicit seeds must be a nonempty list of nonnegative integers")
+    if len(set(episode_seeds)) != len(episode_seeds):
+        raise ValueError("Explicit seeds must not contain duplicates")
+    episodes = len(episode_seeds)
     if workers > 1:
         # Each process owns its environment and agent. Seeds and result order match
         # sequential evaluation, regardless of scheduling.
@@ -70,7 +76,7 @@ def evaluate(agent_class, *, episodes=10, max_steps=1000, seed=0, progress=True,
             max_workers=min(workers, episodes),
             mp_context=multiprocessing.get_context("spawn"),
         ) as pool:
-            for index, result in enumerate(pool.map(run_episode, range(seed, seed + episodes))):
+            for index, result in enumerate(pool.map(run_episode, episode_seeds)):
                 results.append(result)
                 if progress:
                     _print_progress(result, index, episodes)
@@ -79,8 +85,7 @@ def evaluate(agent_class, *, episodes=10, max_steps=1000, seed=0, progress=True,
     env = kinder.make(ENV_ID, max_episode_steps=max_steps)
     results = []
     try:
-        for index in range(episodes):
-            episode_seed = seed + index
+        for index, episode_seed in enumerate(episode_seeds):
             observation, info = env.reset(seed=episode_seed)
             agent = agent_class(
                 observation_space=env.observation_space,
@@ -123,12 +128,16 @@ def main():
     parser.add_argument("--agent", required=True, help="Loads agents/<name>_agent/main.py")
     parser.add_argument("--episodes", type=int, default=10)
     parser.add_argument("--max-steps", type=int, default=1000)
-    parser.add_argument("--seed", type=int, default=0, help="First environment/agent seed")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--seed", type=int, default=0, help="First environment/agent seed")
+    selection.add_argument("--seeds", type=int, nargs="+", help="Explicit scene seeds; episode count equals list length")
     parser.add_argument("--workers", type=int, default=1, help="Parallel worker processes")
     parser.add_argument("--output", type=Path, help="Optionally save all results as JSON")
     args = parser.parse_args()
     if args.episodes <= 0 or args.max_steps <= 0 or args.workers <= 0 or args.seed < 0:
         parser.error("--episodes/--max-steps/--workers must be positive; --seed must be nonnegative")
+    if args.seeds is not None and (any(s < 0 for s in args.seeds) or len(set(args.seeds)) != len(args.seeds)):
+        parser.error("--seeds must contain unique nonnegative integers")
     try:
         agent_class = load_agent(args.agent)
     except ValueError as exc:
@@ -138,6 +147,7 @@ def main():
     results = evaluate(
         agent_class, episodes=args.episodes, max_steps=args.max_steps, seed=args.seed,
         workers=args.workers,
+        **({"seeds": args.seeds} if args.seeds is not None else {}),
     )
     summary = summarize(results)
     print(f"\nAverage reward (total per episode): {summary['average_reward']:.2f}")
@@ -151,7 +161,8 @@ def main():
                 {
                     "environment": ENV_ID,
                     "agent": args.agent,
-                    "first_seed": args.seed,
+                    "first_seed": results[0].seed,
+                    "seeds": [result.seed for result in results],
                     "max_steps": args.max_steps,
                     "workers": args.workers,
                     "summary": summary,

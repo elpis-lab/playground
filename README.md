@@ -36,6 +36,13 @@ evaluation_cluttered_retrieval --agent random --episodes 100
 the same scene seeds, action seeds, step limits, and ordered results as the default
 single-process run. Speedup depends on available CPU capacity and agent cost.
 
+To rerun specific scenes, provide `--seeds` instead of a consecutive seed range.
+The episode count is the number of seeds supplied:
+
+```bash
+evaluation_cluttered_retrieval --agent planner --seeds 96 232 249 --workers 3 --output results/planner_failures_fixed.json
+```
+
 You can also run `python evaluation_cluttered_retrieval.py --agent random`.
 
 ## Add an agent
@@ -97,6 +104,23 @@ Measured with the installed KinDER 0.2.5 and a 1,000-action episode limit:
 The final planner runs took about 81 seconds and 70 seconds respectively with four
 workers on this machine. Per-scene results are saved in `results/planner.json` and
 `results/planner_unseen.json`; the random baseline is in `results/random.json`.
+
+The larger evaluation in `results/planner_1000_seeds.json` succeeded on 997/1,000
+scenes, with an average return of -61.838. Seeds 96, 232, and 249 failed because
+valid initial target/blocker gaps were smaller than the planner's 0.0002 clearance
+buffer. The corrected planner permits a physically collision-free starting pose
+inside that buffer while retaining the normal buffer on subsequent waypoints,
+edge midpoints, and goals. Actual initial overlaps are still rejected.
+
+Targeted reruns solved those seeds in 50, 38, and 118 actions respectively. The
+original 1,000-seed result is retained as the pre-fix baseline; it is not a complete
+evaluation of the corrected planner.
+
+The follow-up in `results/planner_failure_regression.json` passed all 26 scenes:
+the 11 initial scenes with gaps inside the clearance buffer, seeds 0–9, and the
+five longest successful episodes from the original run. The original 10-scene
+benchmark kept its exact scores. Eleven unit tests pass, including close-gap
+escape, rejection of actual overlap, and selection of explicit evaluation seeds.
 
 Run a separate set of scenes with:
 

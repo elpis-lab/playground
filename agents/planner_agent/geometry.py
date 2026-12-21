@@ -85,21 +85,22 @@ class World:
         radii_b = self.half + np.einsum("nji,j->ni", cross, half)
         return overlap_a & np.all(projections_b <= radii_b + margin, axis=1)
 
-    def box_in_room(self, center, angle, half):
+    def box_in_room(self, center, angle, half, margin=0.0002):
         extent = np.abs(rotation(angle)) @ half
-        return np.all(center - extent > 0.0002) and np.all(center + extent < 2.4998)
+        return np.all(center - extent > margin) and np.all(center + extent < 2.5 - margin)
 
     def carried_box(self, q):
         offset, angle, half = self.relative
         center = q[:2] + rotation(q[2]) @ (offset + np.array([q[3] + self.gripper[0] / 2, 0]))
         return center, wrap(q[2] + angle), half
 
-    def collision(self, q):
-        if np.any(q[:2] < self.radius + 0.0002) or np.any(q[:2] > 2.5 - self.radius - 0.0002):
+    def collision(self, q, margin=0.0002):
+        """Check physical collision plus an optional extra planning clearance."""
+        if np.any(q[:2] < self.radius + margin) or np.any(q[:2] > 2.5 - self.radius - margin):
             return True
         local = np.einsum("ni,nij->nj", q[:2] - self.centers, self.axes)
         nearest = np.maximum(np.abs(local) - self.half, 0)
-        if np.any(np.sum(nearest * nearest, axis=1) <= (self.radius + 0.0002) ** 2):
+        if np.any(np.sum(nearest * nearest, axis=1) <= (self.radius + margin) ** 2):
             return True
         heading = rotation(q[2])[:, 0]
         boxes = [
@@ -109,7 +110,7 @@ class World:
         if self.held:
             boxes.append(self.carried_box(q))
         for center, angle, half in boxes:
-            if not self.box_in_room(center, angle, half) or np.any(self.box_hits(center, angle, half)):
+            if not self.box_in_room(center, angle, half, margin) or np.any(self.box_hits(center, angle, half, margin)):
                 return True
         return False
 

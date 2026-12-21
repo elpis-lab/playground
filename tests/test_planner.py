@@ -15,7 +15,7 @@ from relational_structs.utils import create_state_from_dict
 
 from agents.planner_agent.geometry import World, difference
 from agents.planner_agent.main import Agent
-from agents.planner_agent.motion import interpolate
+from agents.planner_agent.motion import edge, interpolate, plan
 
 
 class PlannerTests(unittest.TestCase):
@@ -86,6 +86,57 @@ class PlannerTests(unittest.TestCase):
             self.assertTrue(np.all(np.abs(difference(previous, q)) <= self.agent.limits + 1e-8))
             previous = q
         np.testing.assert_allclose(previous, end)
+
+    def test_can_escape_valid_start_inside_clearance_buffer(self):
+        # These seeds failed in the 1,000-scene evaluation: their positive gaps
+        # are smaller than 0.0002. No seed-specific behavior belongs in the agent.
+        for seed, blocker in ((96, "obstruction0"), (232, "obstruction2"), (249, "obstruction5")):
+            with self.subTest(seed=seed):
+                observation, _ = self.env.reset(seed=seed)
+                state = self.env.observation_space.devectorize(observation)
+                # Isolate the offending pair. Other clutter can prevent a direct
+                # translation independently of the start-clearance regression.
+                for obj in list(state):
+                    if obj.name.startswith("obstruction") and obj.name != blocker:
+                        del state.data[obj]
+                world = World(state)
+                grasp = self.agent.grasps(world, "target_block")[0]
+                carrying = World(state, held="target_block", grasp=grasp)
+                self.assertTrue(carrying.collision(grasp))
+                self.assertFalse(carrying.collision(grasp, margin=0.0))
+                escape = None
+                for angle in np.linspace(-np.pi, np.pi, 32, endpoint=False):
+                    goal = grasp.copy()
+                    goal[:2] += .03 * np.array([np.cos(angle), np.sin(angle)])
+                    if (carrying.connected(grasp, goal)
+                            and edge(carrying, grasp, goal, self.agent.limits) is not None):
+                        escape = goal
+                        break
+                self.assertIsNotNone(escape)
+                path = plan(carrying, grasp, escape, self.agent.limits,
+                            np.random.default_rng(seed), iterations=0)
+                self.assertIsNotNone(path)
+                self.assertTrue(all(not carrying.collision(q) for q in path[1:]))
+
+    def test_real_start_overlap_is_still_rejected(self):
+        observation, _ = self.env.reset(seed=96)
+        state = self.env.observation_space.devectorize(observation)
+        for obj in list(state):
+            if obj.name.startswith("obstruction") and obj.name != "obstruction0":
+                del state.data[obj]
+        world = World(state)
+        grasp = self.agent.grasps(world, "target_block")[0]
+        carrying = World(state, held="target_block", grasp=grasp)
+        toward = world.rectangles["obstruction0"][0] - world.rectangles["target_block"][0]
+        start = grasp.copy()
+        start[:2] += .01 * toward / np.linalg.norm(toward)
+        goal = grasp.copy()
+        goal[:2] -= .1 * toward / np.linalg.norm(toward)
+        self.assertTrue(carrying.collision(start, margin=0.0))
+        self.assertFalse(carrying.collision(goal))
+        self.assertTrue(carrying.connected(start, goal))
+        self.assertIsNone(plan(carrying, start, goal, self.agent.limits,
+                               np.random.default_rng(0), iterations=0))
 
 
 if __name__ == "__main__":
