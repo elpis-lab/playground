@@ -1,0 +1,85 @@
+{
+  "environment": "kinder/DynScoopPour2D-o30-v0",
+  "kindergarden": "0.2.5",
+  "agent": "planner",
+  "first_seed": 0,
+  "seeds": [
+    0,
+    1,
+    10,
+    14
+  ],
+  "max_steps": 2500,
+  "workers": 2,
+  "summary": {
+    "episodes": 4,
+    "average_reward": -1844.75,
+    "reward_std": 655.3302125646276,
+    "success_rate": 0.5,
+    "average_steps": 1844.75
+  },
+  "episodes": [
+    {
+      "seed": 0,
+      "reward": -1204.0,
+      "steps": 1204,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 1,
+      "reward": -2500.0,
+      "steps": 2500,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "seed": 10,
+      "reward": -1175.0,
+      "steps": 1175,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 14,
+      "reward": -2500.0,
+      "steps": 2500,
+      "terminated": false,
+      "truncated": true
+    }
+  ],
+  "physical_validation": [
+    {
+      "seed": 0,
+      "transferred_at_first_done": 16,
+      "settled_at_first_done": 15,
+      "continuation_steps": 100,
+      "settled_after_100": 17,
+      "minimum_settled_last_20": 17,
+      "settled_particles_in_room": true,
+      "physical_success": true
+    },
+    {
+      "seed": 1,
+      "transferred_at_first_done": 0,
+      "settled_at_first_done": 0,
+      "continuation_steps": 0
+    },
+    {
+      "seed": 10,
+      "transferred_at_first_done": 16,
+      "settled_at_first_done": 15,
+      "continuation_steps": 100,
+      "settled_after_100": 16,
+      "minimum_settled_last_20": 16,
+      "settled_particles_in_room": true,
+      "physical_success": true
+    },
+    {
+      "seed": 14,
+      "transferred_at_first_done": 0,
+      "settled_at_first_done": 0,
+      "continuation_steps": 0
+    }
+  ]
+}

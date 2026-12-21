@@ -87,6 +87,35 @@ each planner.
 | [Packing3D](benchmarks/Packing3D/) | Fit both parts into the rack. | [Planner](benchmarks/Packing3D/results/planner/Packing3D-p2-v0.json) · [Random](benchmarks/Packing3D/results/random/Packing3D-p2-v0.json) |
 | [PrplLab3D](benchmarks/PrplLab3D/) | Move two cubes from the floor to the countertop. | [Planner](benchmarks/PrplLab3D/results/planner/PrplLab3D-o2-v0.json) · [Random](benchmarks/PrplLab3D/results/random/PrplLab3D-o2-v0.json) |
 
+## Dynamic planners
+
+These controllers use observation feedback to push the T-shaped object, scoop
+and pour particles with a hook, or place three cubes on the balance beam.
+See each benchmark's documentation for validation results and limitations:
+[DynPushT2D](benchmarks/DynPushT2D/README.md),
+[DynScoopPour2D](benchmarks/DynScoopPour2D/README.md), and
+[BalanceBeam3D](benchmarks/BalanceBeam3D/README.md).
+
+| Planner | Tested scenes | Result | Action limit |
+| --- | --- | --- | --- |
+| DynPushT2D | Seeds 0–9 | 10/10 solved | 2,000 |
+| DynScoopPour2D | Seeds 0, 1, 10, 14 | 2/4 solved; wall-adjacent hooks timed out | 2,500 |
+| BalanceBeam3D | Seeds 0, 1, 10 | 3/3 stable after release and settling | 1,500 |
+
+These are limited validation sets, not guarantees for every scene.
+
+```bash
+source .venv/bin/activate
+kinder-bench --env kinder/DynPushT2D-t1-v0 --agent planner --render --episodes 1 --max-steps 2000 --fps 60
+kinder-bench --env kinder/DynScoopPour2D-o30-v0 --agent planner --render --episodes 1 --max-steps 2500 --fps 60
+kinder-bench --env kinder/BalanceBeam3D-o3-v0 --agent planner --render --episodes 1 --max-steps 1500 --fps 60
+```
+
+Omit `--render` for evaluation. The standard success flag can precede physical
+settling: BalanceBeam checks a broad region above the beam, and ScoopPour uses
+the previous observation. Their benchmark folders document additional checks
+that continue through settling.
+
 ## Visualize agents
 
 Use `--render` (or `--visualize`) from a desktop terminal to open a live viewer.
