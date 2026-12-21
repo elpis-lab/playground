@@ -25,6 +25,48 @@ def pose(x, y, z, yaw=0.0):
     ])
 
 
+def long_axis(state, rod):
+    """World direction of the rod, including tilt and rolls onto another face."""
+    w, x, y, z = (state.get(rod, key) for key in ("qw", "qx", "qy", "qz"))
+    return np.array([2 * (x * y - w * z), 1 - 2 * (x * x + z * z), 2 * (y * z + w * x)])
+
+
+def grasp_choice(state, rod):
+    """Choose an exposed end and its observed height for a downward grasp."""
+    axis = long_axis(state, rod)
+    yaw = (atan2(axis[1], axis[0]) + pi / 2) % pi - pi / 2
+    direction = 1 if np.dot(axis[:2], [cos(yaw), sin(yaw)]) > 0 else -1
+    center = np.array([state.get(rod, key) for key in ("x", "y", "z")])
+    others = [obj for obj in state if obj.name.startswith("cuboid_") and obj != rod]
+
+    def clearance(sign):
+        point = center - sign * 0.125 * axis
+        distances = []
+        for other in others:
+            other_axis = long_axis(state, other)
+            delta = point - np.array([state.get(other, key) for key in ("x", "y", "z")])
+            along = np.clip(delta @ other_axis, -0.15, 0.15)
+            distances.append(np.linalg.norm(delta - along * other_axis) - 0.015)
+        return min(distances, default=1.0)
+
+    # Prefer a small rotation unless the other end avoids a nearby rod.
+    usual, alternate = clearance(direction), clearance(-direction)
+    if usual < 0.08 and alternate > usual + 0.02:
+        direction = -direction
+        yaw = (yaw + 2 * pi) % (2 * pi) - pi
+    return center - direction * 0.125 * axis, yaw
+
+
+def placed(state, index, count):
+    """Check the rod center against its designated shelf region."""
+    rod = state.get_object_from_name(f"cuboid_{index}")
+    cupboard = state.get_object_from_name(f"cupboard_{1 if count <= 2 else index}")
+    floor = state.get(cupboard, "z") + (0.14 if count >= 3 and index < 3 else 0.02)
+    return (abs(state.get(rod, "x") - state.get(cupboard, "x")) <= 0.15
+            and abs(state.get(rod, "y") - state.get(cupboard, "y")) <= 0.05
+            and floor <= state.get(rod, "z") <= floor + 0.4)
+
+
 def plan(state, index, count):
     """Yield joint targets, gripper commands, dwell times and speed limits."""
     rod = state.get_object_from_name(f"cuboid_{index}")
@@ -40,6 +82,7 @@ def plan(state, index, count):
     x, y = (state.get(rod, k) for k in ("x", "y"))
     cx, cy = (state.get(cupboard, k) for k in ("x", "y"))
 
+    axis = long_axis(state, rod)
     # Local y is the rod's long axis. Either end can lead, so choose the
     # direction requiring at most a quarter turn to point along world x.
     yaw = 2 * atan2(state.get(rod, "qz"), state.get(rod, "qw")) % pi - pi / 2
@@ -47,17 +90,22 @@ def plan(state, index, count):
         yield from single_rod_plan(x, y, yaw, cx, cy)
         return
 
-    # With multiple rods, insert each past the balance point before opening.
-    # This leaves the neighboring slots clear during withdrawal.
-    x -= 0.125 * cos(yaw)
-    y -= 0.125 * sin(yaw)
-    grasp = pose(x, y, 0.035, yaw)
-    yield pose(x, y, 0.09, yaw), 0, 1, 0.099
+    # Use the actual endpoint height for tilted or stacked rods. Carry
+    # above the remaining rods, then insert beyond the shelf edge.
+    (x, y, end_z), yaw = grasp_choice(state, rod)
+    grasp_z = max(0.035, end_z + 0.02)
+    grasp = pose(x, y, grasp_z, yaw)
+    yield pose(x, y, max(0.16, grasp_z + 0.08), yaw), 0, 3, 0.099
     yield grasp, 0, 3, 0.099
     yield grasp, 1, 8, 0.099
-    yield pose(x, y, 0.1 + height), 1, 1, 0.099
-    yield pose(cx - 0.52, cy, 0.1 + height), 1, 3, 0.085
-    release = pose(cx - 0.24, cy, 0.092 + height)
+    if state.get(rod, "x") + 0.15 * abs(axis[0]) > cx - 0.17:
+        # A failed insertion can lodge the tip below a shelf. Pull it out
+        # at its observed height before lifting past the shelf above it.
+        x -= 0.30
+        yield pose(x, y, grasp_z, yaw), 1, 8, 0.04
+    yield pose(x, y, max(0.16 + height, grasp_z + 0.1), yaw), 1, 3, 0.085
+    yield pose(cx - 0.52, cy, 0.16 + height), 1, 6, 0.067
+    release = pose(cx - 0.23, cy, 0.092 + height)
     yield release, 1, 4, 0.05
     yield release, 0, 9, 0.05
     yield pose(cx - 0.43, cy, 0.11 + height), 0, 2, 0.08
@@ -103,6 +151,7 @@ class Agent:
         self.dwell = 0
         self.elapsed = 0
         self.timed_grip = False
+        self.attempts = {}
 
     def act(self, observation, info):
         state = self.observation_space.devectorize(observation)
@@ -132,6 +181,13 @@ class Agent:
             self.dwell += 1
         if self.dwell >= hold or self.elapsed >= 160:
             self.target = next(self.waypoints, None)
+            if self.target is None and not self.pending and self.count > 1:
+                # Revisit missed placements using fresh observations after
+                # other rods have been removed from the crowded pickup area.
+                for index in range(self.count):
+                    if not placed(state, index, self.count) and self.attempts.get(index, 0) < 6:
+                        self.attempts[index] = self.attempts.get(index, 0) + 1
+                        self.pending.append(index)
             if self.target is None and self.pending:
                 self.waypoints = plan(state, self.pending.pop(0), self.count)
                 self.target = next(self.waypoints)
