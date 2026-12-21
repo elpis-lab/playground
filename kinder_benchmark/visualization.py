@@ -1,5 +1,7 @@
 """Display benchmark frames without changing episode or agent state."""
 
+import os
+
 
 class VisualizationClosed(Exception):
     """The user stopped the run before all requested episodes completed."""
@@ -9,20 +11,26 @@ class Viewer:
     """A paced RGB viewer with pause, single-step, and quit controls."""
 
     def __init__(self, title, *, fps=20, paused=False):
+        # Frames are already rendered by the simulator. Keep SDL's window
+        # surface in software so it does not create a competing GL context.
+        os.environ.setdefault("SDL_FRAMEBUFFER_ACCELERATION", "0")
+        os.environ.setdefault("SDL_RENDER_DRIVER", "software")
         import pygame
 
         self.pygame = pygame
         self.fps = fps
         self.paused = paused
         self.surface = None
-        self.status = ""
+        self.status = "Loading scene…"
         try:
             pygame.display.init()
             pygame.font.init()
-            self.screen = pygame.display.set_mode((900, 710))
             pygame.display.set_caption(title)
+            self.screen = pygame.display.set_mode((900, 710))
             self.font = pygame.font.Font(None, 24)
             self.clock = pygame.time.Clock()
+            self._paint()
+            pygame.event.pump()
         except Exception:
             self.close()
             raise
