@@ -1,8 +1,8 @@
 # KinDER planner benchmark
 
-**21767 successes in 23860 completed runs** · 16 errors
+**24363 successes in 26816 completed runs** · 16 errors
 
-33 planner families · 125 scheduled variants · 37500 scheduled runs · 78/125 rows finished
+33 planner families · 125 scheduled variants · 37500 scheduled runs · 89/125 rows finished
 
 KinDER 0.2.5 · Seeds 0–299 · Step limit 7000 · Worker limit 30 · Scene timeout 600 s
 
@@ -33,8 +33,8 @@ Success requires KinDER termination. Average steps include timeouts. Errors are 
 | PickPlace3D | 1 | 1 | 1 |
 | PrplLab3D | 2 | 2 | 0 |
 | PushPullHook2D | 1 | 1 | 1 |
-| Rearrange3D | 10 | 2 | 0 |
-| ScoopPour3D | 6 | 0 | 0 |
+| Rearrange3D | 10 | 10 | 1 |
+| ScoopPour3D | 6 | 1 | 0 |
 | Shelf3D | 6 | 0 | 0 |
 | SortClutteredBlocks3D | 4 | 0 | 0 |
 | StickButton2D | 5 | 0 | 0 |
@@ -45,7 +45,7 @@ Success requires KinDER termination. Average steps include timeouts. Errors are 
 | Transport3D | 2 | 0 | 0 |
 | VegaMotion3D | 1 | 0 | 0 |
 | VegaPickPlace3D | 1 | 0 | 0 |
-| **Total** | **125** | **78** | **33** |
+| **Total** | **125** | **87** | **34** |
 
 ## Results by variant
 
@@ -129,8 +129,18 @@ Success requires KinDER termination. Average steps include timeouts. Errors are 
 | [PrplLab3D-o1-v0](#prpllab3d-o1-v0) | 299 | 299 | 100.0% | 15.28 | 0 | 1 |
 | [PrplLab3D-o2-v0](#prpllab3d-o2-v0) | 299 | 299 | 100.0% | 34.02 | 0 | 1 |
 | [PushPullHook2D-v0](#pushpullhook2d-v0) | 300 | 300 | 100.0% | 33.64 | 0 | 0 |
-| [Rearrange3D-o1-put_the_boxed_drink_behind_the_bowl-v0](#rearrange3d-o1-put_the_boxed_drink_behind_the_bowl-v0) | 297 | 273 | 91.9% | 779.12 | 0 | 0 |
-| [Rearrange3D-o1-put_the_boxed_drink_in_front_of_the_bowl-v0](#rearrange3d-o1-put_the_boxed_drink_in_front_of_the_bowl-v0) | 179 | 179 | 100.0% | 233.51 | 0 | 0 |
+| [Rearrange3D-o1-put_the_boxed_drink_behind_the_bowl-v0](#rearrange3d-o1-put_the_boxed_drink_behind_the_bowl-v0) | 300 | 273 | 91.0% | 841.33 | 0 | 0 |
+| [Rearrange3D-o1-put_the_boxed_drink_in_front_of_the_bowl-v0](#rearrange3d-o1-put_the_boxed_drink_in_front_of_the_bowl-v0) | 300 | 273 | 91.0% | 842.62 | 0 | 0 |
+| [Rearrange3D-o1-put_the_boxed_drink_next_to_the_bowl-v0](#rearrange3d-o1-put_the_boxed_drink_next_to_the_bowl-v0) | 300 | 273 | 91.0% | 847.89 | 0 | 0 |
+| [Rearrange3D-o1-put_the_boxed_drink_on_the_left_side_of_the_bowl-v0](#rearrange3d-o1-put_the_boxed_drink_on_the_left_side_of_the_bowl-v0) | 300 | 273 | 91.0% | 847.89 | 0 | 0 |
+| [Rearrange3D-o1-put_the_boxed_drink_on_the_right_side_of_the_bowl-v0](#rearrange3d-o1-put_the_boxed_drink_on_the_right_side_of_the_bowl-v0) | 300 | 300 | 100.0% | 224.92 | 0 | 0 |
+| [Rearrange3D-o2-put_the_boxed_drink_and_the_can_next_to_the_bowl-v0](#rearrange3d-o2-put_the_boxed_drink_and_the_can_next_to_the_bowl-v0) | 300 | 274 | 91.3% | 997.39 | 0 | 0 |
+| [Rearrange3D-o2-put_the_boxed_drink_in_front_of_and_the_can_behind_the_bowl-v0](#rearrange3d-o2-put_the_boxed_drink_in_front_of_and_the_can_behind_the_bowl-v0) | 300 | 274 | 91.3% | 1053.39 | 0 | 0 |
+| [Rearrange3D-o2-put_the_boxed_drink_on_the_left_and_the_can_on_the_right_side_of_the_bowl-v0](#rearrange3d-o2-put_the_boxed_drink_on_the_left_and_the_can_on_the_right_side_of_the_bowl-v0) | 300 | 273 | 91.0% | 1018.05 | 0 | 0 |
+| [Rearrange3D-o2-put_the_can_in_front_of_and_the_boxed_drink_behind_the_bowl-v0](#rearrange3d-o2-put_the_can_in_front_of_and_the_boxed_drink_behind_the_bowl-v0) | 300 | 273 | 91.0% | 1053.83 | 0 | 0 |
+| [Rearrange3D-o2-put_the_can_on_the_left_and_the_boxed_drink_on_the_right_side_of_the_bowl-v0](#rearrange3d-o2-put_the_can_on_the_left_and_the_boxed_drink_on_the_right_side_of_the_bowl-v0) | 300 | 273 | 91.0% | 995.54 | 0 | 0 |
+| [ScoopPour3D-o10-v0](#scooppour3d-o10-v0) | 300 | 289 | 96.3% | 733.38 | 0 | 0 |
+| [ScoopPour3D-o100-v0](#scooppour3d-o100-v0) | 132 | 0 | 0.0% | 1810.84 | 132 | 0 |
 
 ## Tasks and spaces
 
@@ -2062,7 +2072,7 @@ A 3D task where the robot must rearrange objects into different spatial arrangem
 
 Actions: base pos and yaw (3), arm joints (7), gripper pos (1)
 
-**Unsolved seeds** 27, 32, 36, 46, 49, 53, 55, 60, 88, 96, 101, 125, 138, 142, 146, 151, 152, 160, 167, 174, 180, 235, 257, 273
+**Unsolved seeds** 27, 32, 36, 46, 49, 53, 55, 60, 88, 96, 101, 125, 138, 142, 146, 151, 152, 160, 167, 174, 180, 235, 257, 273, 278, 279, 283
 
 ### Rearrange3D-o1-put_the_boxed_drink_in_front_of_the_bowl-v0
 
@@ -2078,3 +2088,175 @@ A 3D task where the robot must rearrange objects into different spatial arrangem
 #### Action space · `(11,)` · `float32`
 
 Actions: base pos and yaw (3), arm joints (7), gripper pos (1)
+
+**Unsolved seeds** 27, 32, 36, 46, 49, 53, 55, 60, 88, 96, 101, 125, 138, 142, 146, 151, 152, 160, 167, 174, 180, 235, 257, 273, 278, 279, 283
+
+### Rearrange3D-o1-put_the_boxed_drink_next_to_the_bowl-v0
+
+A 3D task where the robot must rearrange objects into different spatial arrangements with respect to other objects. Place the boxed drink next to the bowl on the kitchen counter.
+
+#### Observation space · `(99,)` · `float32`
+
+- **bowl_0, boxed_drink_0** — x, y, z, qw, qx, qy, qz, vx, vy, vz, wx, wy, wz, bb_x, bb_y, bb_z
+- **kitchen_cooking_area, kitchen_cooking_area_upper, kitchen_island, kitchen_left_corner, kitchen_left_side** — x, y, z, qw, qx, qy, qz
+- **kitchen_cooking_area_drawer_s0c1, kitchen_cooking_area_drawer_s1c1, kitchen_island_drawer_s0c0, kitchen_island_drawer_s0c1, kitchen_island_drawer_s0c2, kitchen_island_drawer_s1c0, kitchen_island_drawer_s1c1, kitchen_island_drawer_s1c2, kitchen_left_side_drawer_s0c1, kitchen_left_side_drawer_s1c1** — pos
+- **robot** — pos_base_x, pos_base_y, pos_base_rot, pos_arm_joint1, pos_arm_joint2, pos_arm_joint3, pos_arm_joint4, pos_arm_joint5, pos_arm_joint6, pos_arm_joint7, pos_gripper, vel_base_x, vel_base_y, vel_base_rot, vel_arm_joint1, vel_arm_joint2, vel_arm_joint3, vel_arm_joint4, vel_arm_joint5, vel_arm_joint6, vel_arm_joint7, vel_gripper
+
+#### Action space · `(11,)` · `float32`
+
+Actions: base pos and yaw (3), arm joints (7), gripper pos (1)
+
+**Unsolved seeds** 27, 32, 36, 46, 49, 53, 55, 60, 88, 96, 101, 125, 138, 142, 146, 151, 152, 160, 167, 174, 180, 235, 257, 273, 278, 279, 283
+
+### Rearrange3D-o1-put_the_boxed_drink_on_the_left_side_of_the_bowl-v0
+
+A 3D task where the robot must rearrange objects into different spatial arrangements with respect to other objects. Place the boxed drink on the left side of the bowl on the kitchen counter.
+
+#### Observation space · `(99,)` · `float32`
+
+- **bowl_0, boxed_drink_0** — x, y, z, qw, qx, qy, qz, vx, vy, vz, wx, wy, wz, bb_x, bb_y, bb_z
+- **kitchen_cooking_area, kitchen_cooking_area_upper, kitchen_island, kitchen_left_corner, kitchen_left_side** — x, y, z, qw, qx, qy, qz
+- **kitchen_cooking_area_drawer_s0c1, kitchen_cooking_area_drawer_s1c1, kitchen_island_drawer_s0c0, kitchen_island_drawer_s0c1, kitchen_island_drawer_s0c2, kitchen_island_drawer_s1c0, kitchen_island_drawer_s1c1, kitchen_island_drawer_s1c2, kitchen_left_side_drawer_s0c1, kitchen_left_side_drawer_s1c1** — pos
+- **robot** — pos_base_x, pos_base_y, pos_base_rot, pos_arm_joint1, pos_arm_joint2, pos_arm_joint3, pos_arm_joint4, pos_arm_joint5, pos_arm_joint6, pos_arm_joint7, pos_gripper, vel_base_x, vel_base_y, vel_base_rot, vel_arm_joint1, vel_arm_joint2, vel_arm_joint3, vel_arm_joint4, vel_arm_joint5, vel_arm_joint6, vel_arm_joint7, vel_gripper
+
+#### Action space · `(11,)` · `float32`
+
+Actions: base pos and yaw (3), arm joints (7), gripper pos (1)
+
+**Unsolved seeds** 27, 32, 36, 46, 49, 53, 55, 60, 88, 96, 101, 125, 138, 142, 146, 151, 152, 160, 167, 174, 180, 235, 257, 273, 278, 279, 283
+
+### Rearrange3D-o1-put_the_boxed_drink_on_the_right_side_of_the_bowl-v0
+
+A 3D task where the robot must rearrange objects into different spatial arrangements with respect to other objects. Place the boxed drink on the right side of the bowl on the kitchen counter.
+
+#### Observation space · `(99,)` · `float32`
+
+- **bowl_0, boxed_drink_0** — x, y, z, qw, qx, qy, qz, vx, vy, vz, wx, wy, wz, bb_x, bb_y, bb_z
+- **kitchen_cooking_area, kitchen_cooking_area_upper, kitchen_island, kitchen_left_corner, kitchen_left_side** — x, y, z, qw, qx, qy, qz
+- **kitchen_cooking_area_drawer_s0c1, kitchen_cooking_area_drawer_s1c1, kitchen_island_drawer_s0c0, kitchen_island_drawer_s0c1, kitchen_island_drawer_s0c2, kitchen_island_drawer_s1c0, kitchen_island_drawer_s1c1, kitchen_island_drawer_s1c2, kitchen_left_side_drawer_s0c1, kitchen_left_side_drawer_s1c1** — pos
+- **robot** — pos_base_x, pos_base_y, pos_base_rot, pos_arm_joint1, pos_arm_joint2, pos_arm_joint3, pos_arm_joint4, pos_arm_joint5, pos_arm_joint6, pos_arm_joint7, pos_gripper, vel_base_x, vel_base_y, vel_base_rot, vel_arm_joint1, vel_arm_joint2, vel_arm_joint3, vel_arm_joint4, vel_arm_joint5, vel_arm_joint6, vel_arm_joint7, vel_gripper
+
+#### Action space · `(11,)` · `float32`
+
+Actions: base pos and yaw (3), arm joints (7), gripper pos (1)
+
+### Rearrange3D-o2-put_the_boxed_drink_and_the_can_next_to_the_bowl-v0
+
+A 3D task where the robot must rearrange objects into different spatial arrangements with respect to other objects. Place both the boxed drink and the can next to the bowl on the kitchen counter.
+
+#### Observation space · `(115,)` · `float32`
+
+- **bowl_0, boxed_drink_0, can_0** — x, y, z, qw, qx, qy, qz, vx, vy, vz, wx, wy, wz, bb_x, bb_y, bb_z
+- **kitchen_cooking_area, kitchen_cooking_area_upper, kitchen_island, kitchen_left_corner, kitchen_left_side** — x, y, z, qw, qx, qy, qz
+- **kitchen_cooking_area_drawer_s0c1, kitchen_cooking_area_drawer_s1c1, kitchen_island_drawer_s0c0, kitchen_island_drawer_s0c1, kitchen_island_drawer_s0c2, kitchen_island_drawer_s1c0, kitchen_island_drawer_s1c1, kitchen_island_drawer_s1c2, kitchen_left_side_drawer_s0c1, kitchen_left_side_drawer_s1c1** — pos
+- **robot** — pos_base_x, pos_base_y, pos_base_rot, pos_arm_joint1, pos_arm_joint2, pos_arm_joint3, pos_arm_joint4, pos_arm_joint5, pos_arm_joint6, pos_arm_joint7, pos_gripper, vel_base_x, vel_base_y, vel_base_rot, vel_arm_joint1, vel_arm_joint2, vel_arm_joint3, vel_arm_joint4, vel_arm_joint5, vel_arm_joint6, vel_arm_joint7, vel_gripper
+
+#### Action space · `(11,)` · `float32`
+
+Actions: base pos and yaw (3), arm joints (7), gripper pos (1)
+
+**Unsolved seeds** 27, 32, 36, 46, 49, 51, 60, 88, 96, 101, 125, 138, 142, 146, 151, 152, 160, 167, 174, 180, 214, 235, 268, 278, 279, 283
+
+### Rearrange3D-o2-put_the_boxed_drink_in_front_of_and_the_can_behind_the_bowl-v0
+
+A 3D task where the robot must rearrange objects into different spatial arrangements with respect to other objects. Place the boxed drink in front of the bowl and the can behind it.
+
+#### Observation space · `(115,)` · `float32`
+
+- **bowl_0, boxed_drink_0, can_0** — x, y, z, qw, qx, qy, qz, vx, vy, vz, wx, wy, wz, bb_x, bb_y, bb_z
+- **kitchen_cooking_area, kitchen_cooking_area_upper, kitchen_island, kitchen_left_corner, kitchen_left_side** — x, y, z, qw, qx, qy, qz
+- **kitchen_cooking_area_drawer_s0c1, kitchen_cooking_area_drawer_s1c1, kitchen_island_drawer_s0c0, kitchen_island_drawer_s0c1, kitchen_island_drawer_s0c2, kitchen_island_drawer_s1c0, kitchen_island_drawer_s1c1, kitchen_island_drawer_s1c2, kitchen_left_side_drawer_s0c1, kitchen_left_side_drawer_s1c1** — pos
+- **robot** — pos_base_x, pos_base_y, pos_base_rot, pos_arm_joint1, pos_arm_joint2, pos_arm_joint3, pos_arm_joint4, pos_arm_joint5, pos_arm_joint6, pos_arm_joint7, pos_gripper, vel_base_x, vel_base_y, vel_base_rot, vel_arm_joint1, vel_arm_joint2, vel_arm_joint3, vel_arm_joint4, vel_arm_joint5, vel_arm_joint6, vel_arm_joint7, vel_gripper
+
+#### Action space · `(11,)` · `float32`
+
+Actions: base pos and yaw (3), arm joints (7), gripper pos (1)
+
+**Unsolved seeds** 27, 32, 36, 46, 49, 51, 53, 88, 96, 101, 125, 138, 142, 146, 151, 152, 160, 167, 174, 180, 214, 235, 268, 278, 279, 283
+
+### Rearrange3D-o2-put_the_boxed_drink_on_the_left_and_the_can_on_the_right_side_of_the_bowl-v0
+
+A 3D task where the robot must rearrange objects into different spatial arrangements with respect to other objects. Place the boxed drink on the left side of the bowl and the can on the right side.
+
+#### Observation space · `(115,)` · `float32`
+
+- **bowl_0, boxed_drink_0, can_0** — x, y, z, qw, qx, qy, qz, vx, vy, vz, wx, wy, wz, bb_x, bb_y, bb_z
+- **kitchen_cooking_area, kitchen_cooking_area_upper, kitchen_island, kitchen_left_corner, kitchen_left_side** — x, y, z, qw, qx, qy, qz
+- **kitchen_cooking_area_drawer_s0c1, kitchen_cooking_area_drawer_s1c1, kitchen_island_drawer_s0c0, kitchen_island_drawer_s0c1, kitchen_island_drawer_s0c2, kitchen_island_drawer_s1c0, kitchen_island_drawer_s1c1, kitchen_island_drawer_s1c2, kitchen_left_side_drawer_s0c1, kitchen_left_side_drawer_s1c1** — pos
+- **robot** — pos_base_x, pos_base_y, pos_base_rot, pos_arm_joint1, pos_arm_joint2, pos_arm_joint3, pos_arm_joint4, pos_arm_joint5, pos_arm_joint6, pos_arm_joint7, pos_gripper, vel_base_x, vel_base_y, vel_base_rot, vel_arm_joint1, vel_arm_joint2, vel_arm_joint3, vel_arm_joint4, vel_arm_joint5, vel_arm_joint6, vel_arm_joint7, vel_gripper
+
+#### Action space · `(11,)` · `float32`
+
+Actions: base pos and yaw (3), arm joints (7), gripper pos (1)
+
+**Unsolved seeds** 27, 32, 36, 46, 49, 51, 53, 60, 88, 96, 101, 125, 138, 142, 146, 151, 152, 160, 167, 174, 180, 214, 235, 268, 278, 279, 283
+
+### Rearrange3D-o2-put_the_can_in_front_of_and_the_boxed_drink_behind_the_bowl-v0
+
+A 3D task where the robot must rearrange objects into different spatial arrangements with respect to other objects. Place the can in front of the bowl and the boxed drink behind it.
+
+#### Observation space · `(115,)` · `float32`
+
+- **bowl_0, boxed_drink_0, can_0** — x, y, z, qw, qx, qy, qz, vx, vy, vz, wx, wy, wz, bb_x, bb_y, bb_z
+- **kitchen_cooking_area, kitchen_cooking_area_upper, kitchen_island, kitchen_left_corner, kitchen_left_side** — x, y, z, qw, qx, qy, qz
+- **kitchen_cooking_area_drawer_s0c1, kitchen_cooking_area_drawer_s1c1, kitchen_island_drawer_s0c0, kitchen_island_drawer_s0c1, kitchen_island_drawer_s0c2, kitchen_island_drawer_s1c0, kitchen_island_drawer_s1c1, kitchen_island_drawer_s1c2, kitchen_left_side_drawer_s0c1, kitchen_left_side_drawer_s1c1** — pos
+- **robot** — pos_base_x, pos_base_y, pos_base_rot, pos_arm_joint1, pos_arm_joint2, pos_arm_joint3, pos_arm_joint4, pos_arm_joint5, pos_arm_joint6, pos_arm_joint7, pos_gripper, vel_base_x, vel_base_y, vel_base_rot, vel_arm_joint1, vel_arm_joint2, vel_arm_joint3, vel_arm_joint4, vel_arm_joint5, vel_arm_joint6, vel_arm_joint7, vel_gripper
+
+#### Action space · `(11,)` · `float32`
+
+Actions: base pos and yaw (3), arm joints (7), gripper pos (1)
+
+**Unsolved seeds** 27, 32, 36, 46, 49, 51, 53, 60, 88, 96, 101, 125, 138, 142, 146, 151, 152, 160, 167, 174, 180, 214, 235, 268, 278, 279, 283
+
+### Rearrange3D-o2-put_the_can_on_the_left_and_the_boxed_drink_on_the_right_side_of_the_bowl-v0
+
+A 3D task where the robot must rearrange objects into different spatial arrangements with respect to other objects. Place the can on the left side of the bowl and the boxed drink on the right side.
+
+#### Observation space · `(115,)` · `float32`
+
+- **bowl_0, boxed_drink_0, can_0** — x, y, z, qw, qx, qy, qz, vx, vy, vz, wx, wy, wz, bb_x, bb_y, bb_z
+- **kitchen_cooking_area, kitchen_cooking_area_upper, kitchen_island, kitchen_left_corner, kitchen_left_side** — x, y, z, qw, qx, qy, qz
+- **kitchen_cooking_area_drawer_s0c1, kitchen_cooking_area_drawer_s1c1, kitchen_island_drawer_s0c0, kitchen_island_drawer_s0c1, kitchen_island_drawer_s0c2, kitchen_island_drawer_s1c0, kitchen_island_drawer_s1c1, kitchen_island_drawer_s1c2, kitchen_left_side_drawer_s0c1, kitchen_left_side_drawer_s1c1** — pos
+- **robot** — pos_base_x, pos_base_y, pos_base_rot, pos_arm_joint1, pos_arm_joint2, pos_arm_joint3, pos_arm_joint4, pos_arm_joint5, pos_arm_joint6, pos_arm_joint7, pos_gripper, vel_base_x, vel_base_y, vel_base_rot, vel_arm_joint1, vel_arm_joint2, vel_arm_joint3, vel_arm_joint4, vel_arm_joint5, vel_arm_joint6, vel_arm_joint7, vel_gripper
+
+#### Action space · `(11,)` · `float32`
+
+Actions: base pos and yaw (3), arm joints (7), gripper pos (1)
+
+**Unsolved seeds** 27, 32, 36, 46, 49, 51, 53, 60, 88, 96, 101, 125, 138, 142, 146, 151, 152, 160, 167, 174, 180, 214, 235, 268, 278, 279, 283
+
+### ScoopPour3D-o10-v0
+
+A 3D task where the robot must transfer a pile of objects from one bin to another. Transfer 10 cubes from a source bin to a target bin on the kitchen island.
+
+#### Observation space · `(275,)` · `float32`
+
+- **bin_green_0, bin_yellow_0, cube_0, cube_1, cube_2, cube_3, cube_4, cube_5, cube_6, cube_7, cube_8, cube_9, scoop_0** — x, y, z, qw, qx, qy, qz, vx, vy, vz, wx, wy, wz, bb_x, bb_y, bb_z
+- **kitchen_cooking_area, kitchen_cooking_area_upper, kitchen_island, kitchen_left_corner, kitchen_left_side** — x, y, z, qw, qx, qy, qz
+- **kitchen_cooking_area_drawer_s0c1, kitchen_cooking_area_drawer_s1c1, kitchen_island_drawer_s0c0, kitchen_island_drawer_s0c1, kitchen_island_drawer_s0c2, kitchen_island_drawer_s1c0, kitchen_island_drawer_s1c1, kitchen_island_drawer_s1c2, kitchen_left_side_drawer_s0c1, kitchen_left_side_drawer_s1c1** — pos
+- **robot** — pos_base_x, pos_base_y, pos_base_rot, pos_arm_joint1, pos_arm_joint2, pos_arm_joint3, pos_arm_joint4, pos_arm_joint5, pos_arm_joint6, pos_arm_joint7, pos_gripper, vel_base_x, vel_base_y, vel_base_rot, vel_arm_joint1, vel_arm_joint2, vel_arm_joint3, vel_arm_joint4, vel_arm_joint5, vel_arm_joint6, vel_arm_joint7, vel_gripper
+
+#### Action space · `(11,)` · `float32`
+
+Actions: base pos and yaw (3), arm joints (7), gripper pos (1)
+
+**Unsolved seeds** 55, 68, 81, 101, 103, 106, 152, 208, 236, 267, 295
+
+### ScoopPour3D-o100-v0
+
+A 3D task where the robot must transfer a pile of objects from one bin to another. Transfer 100 cubes from a source bin to a target bin on the kitchen island.
+
+#### Observation space · `(1715,)` · `float32`
+
+- **bin_green_0, bin_yellow_0, cube_0, cube_1, cube_10, cube_11, cube_12, cube_13, cube_14, cube_15, cube_16, cube_17, cube_18, cube_19, cube_2, cube_20, cube_21, cube_22, cube_23, cube_24, cube_25, cube_26, cube_27, cube_28, cube_29, cube_3, cube_30, cube_31, cube_32, cube_33, cube_34, cube_35, cube_36, cube_37, cube_38, cube_39, cube_4, cube_40, cube_41, cube_42, cube_43, cube_44, cube_45, cube_46, cube_47, cube_48, cube_49, cube_5, cube_50, cube_51, cube_52, cube_53, cube_54, cube_55, cube_56, cube_57, cube_58, cube_59, cube_6, cube_60, cube_61, cube_62, cube_63, cube_64, cube_65, cube_66, cube_67, cube_68, cube_69, cube_7, cube_70, cube_71, cube_72, cube_73, cube_74, cube_75, cube_76, cube_77, cube_78, cube_79, cube_8, cube_80, cube_81, cube_82, cube_83, cube_84, cube_85, cube_86, cube_87, cube_88, cube_89, cube_9, cube_90, cube_91, cube_92, cube_93, cube_94, cube_95, cube_96, cube_97, cube_98, cube_99, scoop_0** — x, y, z, qw, qx, qy, qz, vx, vy, vz, wx, wy, wz, bb_x, bb_y, bb_z
+- **kitchen_cooking_area, kitchen_cooking_area_upper, kitchen_island, kitchen_left_corner, kitchen_left_side** — x, y, z, qw, qx, qy, qz
+- **kitchen_cooking_area_drawer_s0c1, kitchen_cooking_area_drawer_s1c1, kitchen_island_drawer_s0c0, kitchen_island_drawer_s0c1, kitchen_island_drawer_s0c2, kitchen_island_drawer_s1c0, kitchen_island_drawer_s1c1, kitchen_island_drawer_s1c2, kitchen_left_side_drawer_s0c1, kitchen_left_side_drawer_s1c1** — pos
+- **robot** — pos_base_x, pos_base_y, pos_base_rot, pos_arm_joint1, pos_arm_joint2, pos_arm_joint3, pos_arm_joint4, pos_arm_joint5, pos_arm_joint6, pos_arm_joint7, pos_gripper, vel_base_x, vel_base_y, vel_base_rot, vel_arm_joint1, vel_arm_joint2, vel_arm_joint3, vel_arm_joint4, vel_arm_joint5, vel_arm_joint6, vel_arm_joint7, vel_gripper
+
+#### Action space · `(11,)` · `float32`
+
+Actions: base pos and yaw (3), arm joints (7), gripper pos (1)
+
+**Unsolved seeds** 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 134
+
+**Scene timeout seeds** 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 134
