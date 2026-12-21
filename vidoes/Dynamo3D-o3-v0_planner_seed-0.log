@@ -1,0 +1,13 @@
+pybullet build time: Mar 13 2026 19:11:15
+Environment: kinder/Dynamo3D-o3-v0
+Agent: planner
+Problem: A 3D navigation-among-movable-objects task where the robot must reach a goal region on the
+  floor while several chair obstacles are placed in the workspace.
+Variant: Navigate to a goal region while avoiding three chair obstacles of varying styles.
+Video saved to /home/cchamzas/code/playground/vidoes/Dynamo3D-o3-v0_planner_seed-0.mp4
+[  1/1] seed=0 reward=-86.0 steps=86 success
+Average reward (total per episode): -86.00
+Reward standard deviation: 0.00
+Success rate: 100.0%
+Average steps: 86.0
+Results saved to /home/cchamzas/code/playground/vidoes/Dynamo3D-o3-v0_planner_seed-0.json

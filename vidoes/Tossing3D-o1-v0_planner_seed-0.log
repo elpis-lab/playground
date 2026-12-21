@@ -1,0 +1,13 @@
+pybullet build time: Mar 13 2026 19:11:15
+Environment: kinder/Tossing3D-o1-v0
+Agent: planner
+Problem: A 3D task where an object that is initially on the floor must be transferred to the bin.
+Variant: Get one cube into the bin.
+Recording Tossing3D-o1-v0: step 250
+Video saved to /home/cchamzas/code/playground/vidoes/Tossing3D-o1-v0_planner_seed-0.mp4
+[  1/1] seed=0 reward=-375.0 steps=375 success
+Average reward (total per episode): -375.00
+Reward standard deviation: 0.00
+Success rate: 100.0%
+Average steps: 375.0
+Results saved to /home/cchamzas/code/playground/vidoes/Tossing3D-o1-v0_planner_seed-0.json

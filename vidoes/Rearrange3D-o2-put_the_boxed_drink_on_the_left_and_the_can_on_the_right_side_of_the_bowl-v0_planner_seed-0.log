@@ -1,0 +1,14 @@
+pybullet build time: Mar 13 2026 19:11:15
+Environment: kinder/Rearrange3D-o2-put_the_boxed_drink_on_the_left_and_the_can_on_the_right_side_of_the_bowl-v0
+Agent: planner
+Problem: A 3D task where the robot must rearrange objects into different spatial arrangements with
+  respect to other objects.
+Variant: Place the boxed drink on the left side of the bowl and the can on the right side.
+Recording Rearrange3D-o2-put_the_boxed_drink_on_the_left_and_the_can_on_the_right_side_of_the_bowl-v0: step 250
+Video saved to /home/cchamzas/code/playground/vidoes/Rearrange3D-o2-put_the_boxed_drink_on_the_left_and_the_can_on_the_right_side_of_the_bowl-v0_planner_seed-0.mp4
+[  1/1] seed=0 reward=-423.0 steps=423 success
+Average reward (total per episode): -423.00
+Reward standard deviation: 0.00
+Success rate: 100.0%
+Average steps: 423.0
+Results saved to /home/cchamzas/code/playground/vidoes/Rearrange3D-o2-put_the_boxed_drink_on_the_left_and_the_can_on_the_right_side_of_the_bowl-v0_planner_seed-0.json

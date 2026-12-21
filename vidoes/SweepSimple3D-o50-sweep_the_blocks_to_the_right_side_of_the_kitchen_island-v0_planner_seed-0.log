@@ -1,0 +1,7 @@
+pybullet build time: Mar 13 2026 19:11:15
+Environment: kinder/SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0
+Agent: planner
+Problem: A 3D task where the robot must sweep objects that are spread out on the floor into
+  different regions around fixtures in the room.
+Variant: Sweep fifty cubes to the right side of the kitchen island.
+Recording SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0: step 250

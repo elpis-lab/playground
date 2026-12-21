@@ -1,0 +1,13 @@
+pybullet build time: Mar 13 2026 19:11:15
+Environment: kinder/Motion2D-p3-v0
+Agent: planner
+Problem: A 2D environment where the goal is to reach a target region while avoiding static
+  obstacles.
+Variant: This variant has 3 narrow passages.
+Video saved to /home/cchamzas/code/playground/vidoes/Motion2D-p3-v0_planner_seed-0.mp4
+[  1/1] seed=0 reward=-69.0 steps=69 success
+Average reward (total per episode): -69.00
+Reward standard deviation: 0.00
+Success rate: 100.0%
+Average steps: 69.0
+Results saved to /home/cchamzas/code/playground/vidoes/Motion2D-p3-v0_planner_seed-0.json

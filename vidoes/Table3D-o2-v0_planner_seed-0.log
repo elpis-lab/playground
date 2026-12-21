@@ -1,0 +1,16 @@
+pybullet build time: Mar 13 2026 19:11:15
+Environment: kinder/Table3D-o2-v0
+Agent: planner
+b3Warning[examples/Importers/ImportURDFDemo/BulletUrdfImporter.cpp,126]:
+No inertial data for link, using mass=1, localinertiadiagonal = 1,1,1, identity local inertial frameb3Warning[examples/Importers/ImportURDFDemo/BulletUrdfImporter.cpp,126]:
+base_rootProblem: A 3D environment where the goal is to pick up a cube from the table. The goal is reached
+  once a cube is grasped and lifted more than 0.1m above the table surface.
+Variant: This variant has 2 cubes on the table. The goal is reached when a cube is grasped and
+  lifted more than 0.1m above the table surface.
+Video saved to /home/cchamzas/code/playground/vidoes/Table3D-o2-v0_planner_seed-0.mp4
+[  1/1] seed=0 reward=-6.0 steps=6 success
+Average reward (total per episode): -6.00
+Reward standard deviation: 0.00
+Success rate: 100.0%
+Average steps: 6.0
+Results saved to /home/cchamzas/code/playground/vidoes/Table3D-o2-v0_planner_seed-0.json

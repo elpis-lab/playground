@@ -11,6 +11,7 @@ dependencies = ["kindergarden>=0.2.5"]
 
 [project.optional-dependencies]
 all = ["kindergarden[prpl-kinematics]>=0.2.5"]
+video = ["imageio[ffmpeg]>=2.31", "pillow>=9"]
 
 [project.scripts]
 kinder-bench = "kinder_benchmark.cli:main"

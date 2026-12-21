@@ -1,0 +1,13 @@
+pybullet build time: Mar 13 2026 19:11:15
+Environment: kinder/ClutteredRetrieval2D-o10-v0
+Agent: planner
+Problem: A 2D environment where the goal is to retrieve a target block and place it inside a target
+  region.
+Variant: This variant has 10 obstructions.
+Video saved to /home/cchamzas/code/playground/vidoes/ClutteredRetrieval2D-o10-v0_planner_seed-0.mp4
+[  1/1] seed=0 reward=-56.0 steps=56 success
+Average reward (total per episode): -56.00
+Reward standard deviation: 0.00
+Success rate: 100.0%
+Average steps: 56.0
+Results saved to /home/cchamzas/code/playground/vidoes/ClutteredRetrieval2D-o10-v0_planner_seed-0.json
