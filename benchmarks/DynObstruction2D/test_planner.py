@@ -22,6 +22,19 @@ class PlannerTest(unittest.TestCase):
                 self.assertFalse(result.truncated)
                 self.assertEqual(result.reward, -result.steps)
 
+    def test_recovers_reported_stalled_pushes(self):
+        results = evaluate(
+            load_agent("planner", "DynObstruction2D"),
+            env_id="kinder/DynObstruction2D-o2-v0",
+            seeds=[58, 125, 162, 179, 280],
+            max_steps=1000,
+            progress=False,
+        )
+        for result in results:
+            with self.subTest(seed=result.seed):
+                self.assertTrue(result.terminated)
+                self.assertFalse(result.truncated)
+
 
 if __name__ == "__main__":
     unittest.main()

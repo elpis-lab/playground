@@ -21,6 +21,10 @@ class Agent:
         self.observation_space = observation_space
         self.action_space = action_space
         self.phase = "start"
+        self.steps = 0
+        self.previous_x = None
+        self.stationary_steps = 0
+        self.recovering = False
 
     def _plan(self, x, width, goal):
         self.direction = np.sign(goal - x)
@@ -45,8 +49,27 @@ class Agent:
         x = state.get(block, "x")
         goal = state.get(objects["target_surface"], "x")
         robot = np.array([state.get(objects["robot"], f) for f in ROBOT_FEATURES])
+        self.steps += 1
+        if self.previous_x is not None and abs(x - self.previous_x) < .002:
+            self.stationary_steps += 1
+        else:
+            self.stationary_steps = 0
+        self.previous_x = x
         if self.phase == "start":
             self._plan(x, state.get(block, "width"), goal)
+        elif self.phase == "push" and self.steps > 100 and self.stationary_steps >= 25:
+            old_direction = self.direction
+            angle = state.get(block, "theta")
+            extent = abs(cos(angle)) * state.get(block, "width")
+            extent += abs(sin(angle)) * state.get(block, "height")
+            # Re-approach after an overshoot or a jam. A tilted block needs
+            # clearance for its observed footprint, rather than nominal width.
+            recovery_goal = goal
+            if abs(goal - x) < .015:
+                recovery_goal = x - old_direction * .02
+            self._plan(x, extent, recovery_goal)
+            self.stationary_steps = 0
+            self.recovering = True
 
         rx, ry, angle = robot[:3]
         approach = x - self.direction * self.offset
@@ -58,7 +81,7 @@ class Agent:
                 # Leave room to rotate when starting against a side wall.
                 margin = BASE_RADIUS + 0.05
                 lift_x = np.clip(rx, margin, WORLD_WIDTH - margin)
-                target = [lift_x, TRAVEL_HEIGHT, 0, BASE_RADIUS, GAP]
+                target = [lift_x, TRAVEL_HEIGHT, angle if self.recovering else 0, BASE_RADIUS, GAP]
             elif max(abs(rx - tx), abs(ry - TRAVEL_HEIGHT), abs(angle - self.heading)) < 0.01:
                 self.phase = "lower"
 

@@ -24,6 +24,8 @@ class Agent:
         self.observation_space = observation_space
         self.action_space = action_space
         self.phase = "start"
+        self.previous_target = None
+        self.stationary_steps = 0
 
     def act(self, observation, info):
         state = self.observation_space.devectorize(observation)
@@ -37,6 +39,18 @@ class Agent:
         elbow = complex(x, y)
         if held:
             tx, ty, width = read("target_block", "x", "y", "width")
+            target = np.array([tx, ty])
+            if (self.phase in {"drag", "pull"} and self.previous_target is not None
+                    and np.linalg.norm(target - self.previous_target) < .002):
+                self.stationary_steps += 1
+            else:
+                self.stationary_steps = 0
+            self.previous_target = target
+            if self.stationary_steps >= 60:
+                # A sweep can miss after the block slides along a wall or an
+                # obstruction. Approach above its newly observed position.
+                self.phase = "rotate"
+                self.stationary_steps = 0
             goal = self._transport(robot, elbow, angle, tx, ty, width)
         else:
             tip = elbow - complex(_SHAFT, _THICKNESS / 2) * _direction(angle)
@@ -131,6 +145,7 @@ class Agent:
         # Near the right wall, lift the short arm to clear the block before
         # moving over it. Track the block as it slides against the obstruction.
         tilt = np.pi / 2 + 0.22
+        pull_tilt = tilt if tx < .5 else np.pi / 2
         height = min(3.36, ty + width * 0.71 + 0.19)
         left = max(0.03, tx - 0.62 - width * 0.7)
         if self.phase == "rotate":
@@ -142,7 +157,7 @@ class Agent:
                 return move_hook(complex(left, height), tilt, 0.48)
             self.phase = "reach"
         if self.phase == "reach":
-            if elbow.real < tx - 0.39 or abs(angle - np.pi / 2) > 0.05:
-                return move_hook(complex(tx - 0.365, height), np.pi / 2, 0.48)
+            if elbow.real < tx - 0.39 or abs(angle - pull_tilt) > 0.05:
+                return move_hook(complex(tx - 0.365, height), pull_tilt, 0.48)
             self.phase = "pull"
-        return move_hook(complex(tx - 0.365, 1.75), np.pi / 2, 0.24)
+        return move_hook(complex(tx - 0.365, 1.75), pull_tilt, 0.24)

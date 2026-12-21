@@ -43,6 +43,15 @@ class World(RectangleWorld):
         return bool(np.all(center - extent >= self.shelf_min)
                     and np.all(center + extent <= self.shelf_max))
 
+    def collision(self, q, margin=0.0002):
+        if super().collision(q, margin):
+            return True
+        # Vacuum remains active during transport and can acquire another block
+        # without a solid-body collision. Keep that region clear as well.
+        return self.held is not None and any(
+            name.startswith("block") for name in self.suction_names(q)
+        )
+
 
 class Agent:
     """Move existing shelf blocks to a back row, then insert upright front blocks."""

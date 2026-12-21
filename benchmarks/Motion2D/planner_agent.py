@@ -22,14 +22,14 @@ class Agent:
         self.queue = deque()
         self.expected = None
 
-    def route(self, state):
+    def route(self, state, clearance=.001):
         objects = {obj.name: obj for obj in state}
         robot = objects['robot']
         q = np.array([state.get(robot, f) for f in ('x', 'y', 'theta', 'arm_joint')])
         radius = state.get(robot, 'base_radius')
         # With the arm retracted and heading zero, this rectangle contains the
         # entire robot, including the gripper. Extra clearance absorbs float32 error.
-        extent = np.array([radius + state.get(robot, 'gripper_width') / 2, radius]) + .001
+        extent = np.array([radius + state.get(robot, 'gripper_width') / 2, radius]) + clearance
         lower, upper = extent, 2.5 - extent
         obstacles = []
         nodes = [q[:2].copy()]
@@ -86,6 +86,10 @@ class Agent:
                     distances[j] = candidate
                     parent[j] = i
                     heapq.heappush(frontier, (candidate, j))
+        # A passage at the room boundary can have only a fraction of a
+        # millimetre of spare room. Relax planning clearance, never robot size.
+        if clearance > 1.1e-6:
+            return self.route(state, clearance / 10)
         raise RuntimeError('No collision-free route through the observed passages')
 
     def act(self, observation, info):

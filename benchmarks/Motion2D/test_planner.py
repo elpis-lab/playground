@@ -23,7 +23,7 @@ class MotionPlannerTests(unittest.TestCase):
             create_walls_from_world_boundaries(0, 0, 2.5, 2.5, -.05, -.05, .05, .05),
             Kinematic2DRobotEnvTypeFeatures,
         )
-        for seed in (0, 6, 9, 17):
+        for seed in (0, 6, 9, 17, 159):
             with self.subTest(seed=seed):
                 observation, info = self.env.reset(seed=seed)
                 agent = Agent(observation_space=self.env.observation_space,

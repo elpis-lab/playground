@@ -20,6 +20,8 @@ obstacles and candidate entry points in the target region. Dijkstra's algorithm
 selects a route using the maximum normalized x/y displacement as each edge's
 cost. The route is interpolated into valid actions with suction disabled.
 Unexpected robot motion discards the queued route and triggers replanning.
+If the extra clearance blocks a physically valid narrow passage, the planner
+reduces that margin while retaining the full robot footprint.
 
 Only observation geometry and action limits are used. The policy is deterministic
 and does not use the scene seed to select stored solutions. The model assumes
@@ -29,6 +31,10 @@ action counts: the footprint is conservative, the heading is fixed after the
 initial turn, and graph edge costs are rounded up when converted into actions.
 
 ## Measured results
+
+The latest 300-seed evaluation and remaining failures are recorded in the
+[combined planner report](../../planner_results.md). The smaller runs below
+are historical results from the original planner.
 
 KinDER 0.2.5:
 
@@ -43,7 +49,7 @@ actions. The 100-action failures are timeouts; those scenes succeed in 101,
 107, and 101 actions with the larger budget. Actual JSON reports are saved in
 [results/planner](results/planner/). Existing random baseline reports are preserved.
 
-The regression tests run complete episodes on four scenes. They check action
+The regression tests include the narrow boundary passage at seed 159. They check action
 bounds, unchanged input observations, successful goals, actual motion feedback,
 and KinDER's collision checks at intermediate points of every action—including
 the initial turn and arm retraction.

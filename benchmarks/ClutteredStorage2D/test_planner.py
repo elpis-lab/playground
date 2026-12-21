@@ -81,15 +81,24 @@ class StoragePlannerTests(unittest.TestCase):
                 self.assertGreater(safe, 0)
 
     def test_solves_seven_block_scene_with_valid_actions(self):
-        observation, info = self.env.reset(seed=2)
+        for seed in (2, 26, 153):
+            with self.subTest(seed=seed):
+                self.check_complete_scene(seed)
+
+    def check_complete_scene(self, seed):
+        observation, info = self.env.reset(seed=seed)
         agent = Agent(observation_space=self.env.observation_space,
-                      action_space=self.env.action_space, seed=2)
+                      action_space=self.env.action_space, seed=seed)
         for _ in range(1000):
             before = observation.copy()
             action = agent.act(observation, info)
             np.testing.assert_array_equal(observation, before)
             self.assertTrue(self.env.action_space.contains(action))
             observation, _, terminated, truncated, info = self.env.step(action)
+            state = self.env.observation_space.devectorize(observation)
+            self.assertLessEqual(len(get_suctioned_objects(
+                state, state.get_object_from_name("robot")
+            )), 1)
             if terminated or truncated:
                 break
         self.assertTrue(terminated)

@@ -21,8 +21,15 @@ right wall, where there is less room to swing, it lifts the hook over the
 block and pulls down. The controller tracks the block at each step. It uses
 the v0 dimensions and does not explicitly plan around the obstruction. A
 deflection can spoil the grasp or leave the block beyond the hook's reach.
+The controller tilts the hook to reach targets near the left wall. If the
+target stops moving during dragging or pulling, it retries the approach
+above the observed target position.
 
 ## Results
+
+The latest 300-seed evaluation and remaining failures are recorded in the
+[combined planner report](../../planner_results.md). The smaller runs below
+are historical results from the original planner.
 
 KinDER 0.2.5 charges one reward point per step. We used seeds 0–99 during
 development. Pymunk contacts can vary slightly between runs. For example,

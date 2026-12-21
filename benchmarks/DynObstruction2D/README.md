@@ -9,19 +9,25 @@ To watch the planner push left from near the right wall, run this after
 kinder-bench --env kinder/DynObstruction2D-o2-v0 --agent planner --seeds 5 --render --fps 10
 ```
 
-The [planner](planner_agent.py) uses the observed block width, position and
+The [planner](planner_agent.py) uses the observed block dimensions, position and
 target position to choose a side to push from. It lifts and retracts the arm,
 leaving space to turn near the walls, then lowers the fingers behind the block.
 If the wall leaves too little room for the base, the wrist tilts toward it.
 As the block nears the target, the controller shortens each push using the
 latest observation.
 It backs off at the goal to let the block settle flat.
+When the block stalls, the robot re-approaches using its current position and rotated
+footprint; near the goal it can approach from the opposite side to unjam it.
 
 This strategy pushes obstructions ahead of the block. It can fail if the
-blocks jam against a wall, tip over or slide past the target. The controller
-cannot recover from an overshoot. Pymunk contacts can vary between runs.
+blocks jam against a wall, tip over or slide past the target. Recovery does
+not resolve every pile or jam. Pymunk contacts can vary between runs.
 
 ## Results
+
+The latest 300-seed evaluation and remaining failures are recorded in the
+[combined planner report](../../planner_results.md). The smaller runs below
+are historical results from the original planner.
 
 KinDER 0.2.5 with a 100-action limit. The standard scenes were used during
 development. The additional run checks a separate set of scenes.
