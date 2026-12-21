@@ -7,6 +7,8 @@ For example, [Motion2D](benchmarks/Motion2D/) has one editable
 [six separate reports](benchmarks/Motion2D/results/random/) for different passage counts.
 [ClutteredRetrieval2D](benchmarks/ClutteredRetrieval2D/) also contains the original
 planner, demo, geometry tests, and historical measurements.
+[PushPullHook2D](benchmarks/PushPullHook2D/) includes a planner that grasps
+the hook and pushes or pulls the movable button onto its target.
 
 ## Setup
 
@@ -65,7 +67,7 @@ source .venv/bin/activate
 kinder-bench --env kinder/ClutteredStorage2D-b7-v0 --agent random --render --max-steps 100
 kinder-bench --env kinder/Motion2D-p3-v0 --agent random --render --max-steps 100
 kinder-bench --env kinder/Obstruction2D-o2-v0 --agent random --render --max-steps 100
-kinder-bench --env kinder/PushPullHook2D-v0 --agent random --render --max-steps 100
+kinder-bench --env kinder/PushPullHook2D-v0 --agent planner --render --max-steps 100
 kinder-bench --env kinder/StickButton2D-b3-v0 --agent random --render --max-steps 100
 ```
 
