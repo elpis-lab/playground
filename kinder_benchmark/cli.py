@@ -8,6 +8,7 @@ from pathlib import Path
 
 from .catalog import ROOT, catalog, scaffold, select, unavailable
 from .evaluation import ENV_ID, evaluate, load_agent, summarize
+from .visualization import VisualizationClosed
 
 
 def result_path(family, agent, env_id):
@@ -44,10 +45,24 @@ def main():
     selection.add_argument("--seed", type=int, default=0, help="First environment/agent seed")
     selection.add_argument("--seeds", type=int, nargs="+", help="Explicit scene seeds")
     parser.add_argument("--workers", type=int, default=1, help="Parallel episode processes")
+    parser.add_argument(
+        "--render", "--visualize", action="store_true",
+        help="Show a live agent viewer (requires --workers 1)",
+    )
+    parser.add_argument("--fps", type=int, default=20, help="Maximum viewer actions per second")
+    parser.add_argument("--paused", action="store_true", help="Start the viewer paused")
     output = parser.add_mutually_exclusive_group()
     output.add_argument("--output", type=Path, help="JSON file for one variant")
     output.add_argument("--save", action="store_true", help="Save in each benchmark's results folder")
     args = parser.parse_args()
+    if args.render and args.workers != 1:
+        parser.error("--render requires --workers 1")
+    if args.paused and not args.render:
+        parser.error("--paused requires --render")
+    if args.fps <= 0:
+        parser.error("--fps must be positive")
+    if args.render and (args.list or args.new_agent is not None):
+        parser.error("--render is only available when running an agent")
     families = catalog()
     if args.list:
         for family, ids in families.items():
@@ -80,8 +95,11 @@ def main():
             results = evaluate(
                 agents[family], env_id=env_id, episodes=args.episodes,
                 max_steps=args.max_steps, seed=args.seed, seeds=args.seeds,
-                workers=args.workers,
+                workers=args.workers, render=args.render, fps=args.fps, paused=args.paused,
             )
+        except VisualizationClosed:
+            print("Visualization stopped. No report saved for the interrupted variant.")
+            return
         except Exception as exc:
             if len(jobs) == 1:
                 raise

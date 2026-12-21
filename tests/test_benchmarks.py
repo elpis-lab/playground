@@ -8,6 +8,7 @@ from unittest.mock import patch
 
 from kinder_benchmark import catalog, cli
 from kinder_benchmark.evaluation import EpisodeResult, load_agent
+from kinder_benchmark.visualization import VisualizationClosed
 
 
 class BenchmarkTests(unittest.TestCase):
@@ -80,3 +81,38 @@ class BenchmarkTests(unittest.TestCase):
             self.run_cli("--env", "Motion2D", "--save")
         self.assertEqual(exit_status.exception.code, 1)
         self.assertEqual(len(list(self.root.rglob("*.json"))), 1)
+
+    def test_visualized_run_saves_complete_results_and_forwards_controls(self):
+        result = EpisodeResult(7, -1.0, 1, False, True)
+        with patch.object(cli, "evaluate", return_value=[result]) as run:
+            self.run_cli(
+                "--env", "kinder/Motion2D-p0-v0", "--visualize", "--paused",
+                "--fps", "5", "--seeds", "7", "--save",
+            )
+        self.assertTrue(run.call_args.kwargs["render"])
+        self.assertTrue(run.call_args.kwargs["paused"])
+        self.assertEqual(run.call_args.kwargs["fps"], 5)
+        path = cli.result_path("Motion2D", "random", "kinder/Motion2D-p0-v0")
+        self.assertEqual(json.loads(path.read_text())["seeds"], [7])
+
+    def test_closing_viewer_stops_batch_without_overwriting_report(self):
+        path = cli.result_path("Motion2D", "random", "kinder/Motion2D-p0-v0")
+        path.parent.mkdir(parents=True)
+        path.write_text("previous report")
+        with patch.object(cli, "evaluate", side_effect=VisualizationClosed) as run:
+            self.run_cli("--env", "Motion2D", "--render", "--save")
+        self.assertEqual(run.call_count, 1)
+        self.assertEqual(path.read_text(), "previous report")
+
+    def test_invalid_viewer_options_fail_before_evaluation(self):
+        for options in (
+            ("--render", "--workers", "2"), ("--paused",),
+            ("--render", "--fps", "0"), ("--render", "--list"),
+            ("--render", "--new-agent", "mine"),
+        ):
+            with self.subTest(options=options), patch.object(cli, "evaluate") as run, patch(
+                "sys.stderr"
+            ), self.assertRaises(SystemExit) as status:
+                self.run_cli(*options)
+            self.assertEqual(status.exception.code, 2)
+            run.assert_not_called()

@@ -9,6 +9,7 @@ import numpy as np
 from benchmarks.ClutteredRetrieval2D.random_agent import Agent
 from kinder_benchmark.cli import main
 from kinder_benchmark.evaluation import ENV_ID, EpisodeResult, evaluate, load_agent, summarize
+from kinder_benchmark.visualization import VisualizationClosed
 
 
 class SmallEnv(gym.Env):
@@ -33,6 +34,9 @@ class SmallEnv(gym.Env):
 
     def close(self):
         self.closed = True
+
+    def render(self):
+        return np.zeros((20, 40, 3), dtype=np.uint8)
 
 
 class EvaluationTests(unittest.TestCase):
@@ -59,6 +63,35 @@ class EvaluationTests(unittest.TestCase):
         with patch("kinder.register_all_environments"), patch("kinder.make", return_value=env):
             with self.assertRaisesRegex(RuntimeError, "agent failed"):
                 evaluate(unittest.mock.Mock(side_effect=RuntimeError("agent failed")))
+        self.assertTrue(env.closed)
+
+    def test_rendering_preserves_episode_results(self):
+        runs = []
+        for render in (False, True):
+            env = SmallEnv()
+            with patch("kinder.register_all_environments"), patch(
+                "kinder.make", return_value=gym.wrappers.TimeLimit(env, max_episode_steps=3)
+            ), patch("kinder_benchmark.evaluation.Viewer") as viewer:
+                runs.append(evaluate(Agent, episodes=2, max_steps=3, render=render, progress=False))
+            self.assertTrue(env.closed)
+            if render:
+                self.assertEqual(viewer.return_value.wait_for_step.call_count, 5)
+                self.assertEqual(viewer.return_value.draw.call_count, 7)
+                viewer.return_value.close.assert_called_once()
+            else:
+                viewer.assert_not_called()
+        self.assertEqual(runs[0], runs[1])
+
+    def test_quitting_paused_viewer_closes_environment_without_taking_action(self):
+        env = SmallEnv()
+        with patch("kinder.register_all_environments"), patch(
+            "kinder.make", return_value=env
+        ), patch("kinder_benchmark.evaluation.Viewer") as viewer:
+            viewer.return_value.wait_for_step.side_effect = VisualizationClosed
+            with self.assertRaises(VisualizationClosed):
+                evaluate(Agent, render=True, paused=True)
+            viewer.return_value.close.assert_called_once()
+        self.assertEqual(env.steps, 0)
         self.assertTrue(env.closed)
 
     def test_random_agent_is_reproducible(self):
@@ -88,7 +121,10 @@ class EvaluationTests(unittest.TestCase):
             "kinder_benchmark.cli.evaluate", return_value=[result]
         ) as run, patch("builtins.print"):
             main()
-        run.assert_called_once_with(Agent, env_id=ENV_ID, episodes=10, max_steps=1000, seed=0, seeds=None, workers=1)
+        run.assert_called_once_with(
+            Agent, env_id=ENV_ID, episodes=10, max_steps=1000, seed=0,
+            seeds=None, workers=1, render=False, fps=20, paused=False,
+        )
 
     def test_explicit_seed_selection_preserves_order(self):
         env = SmallEnv()

@@ -55,7 +55,38 @@ and `seed`. The evaluator checks each action against the environment's action
 space. Larger agents can use a `<name>_agent/` package exporting `Agent` from
 `__init__.py`, as in [the planner](benchmarks/ClutteredRetrieval2D/planner_agent/).
 
+## Visualize agents
+
+Use `--render` (or `--visualize`) from a desktop terminal to open a live viewer.
+Any benchmark-local agent can be selected with `--agent`.
+
+```bash
+source .venv/bin/activate
+kinder-bench --env kinder/ClutteredStorage2D-b7-v0 --agent random --render --max-steps 100
+kinder-bench --env kinder/Motion2D-p3-v0 --agent random --render --max-steps 100
+kinder-bench --env kinder/Obstruction2D-o2-v0 --agent random --render --max-steps 100
+kinder-bench --env kinder/PushPullHook2D-v0 --agent random --render --max-steps 100
+kinder-bench --env kinder/StickButton2D-b3-v0 --agent random --render --max-steps 100
+```
+
+Space pauses/resumes, N advances one action and pauses, and Esc or closing the
+window stops the run. Add `--paused` to inspect the initial scene or `--fps 10`
+to slow playback (default 20 actions per second; rendering and planning can be
+slower). Images fit the window while preserving their aspect ratio.
+
+The viewer uses the same seeds, action validation, rewards, and episode limits
+as evaluation. By default it runs 10 scenes, advancing automatically at episode
+end and closing after the last scene. Use `--episodes 1`, `--seed`, or `--seeds`
+to select scenes. Families run their variants sequentially. Rendering requires
+`--workers 1`; `--save` and `--output` work after a variant finishes, but quitting
+early does not save a partial report for that variant. A graphical display is
+required for the live window.
+
 ## Run baselines
+
+Every run prints the problem's goal and selected variant details from KinDER's
+metadata before the first action. This also applies to `--render`, parallel
+runs, and each variant in a batch.
 
 The checked-in suite uses seeds 0–9 and a **100-action limit** per episode.
 Use the same budget when comparing a new agent against these reports.

@@ -1,4 +1,4 @@
-"""Evaluate agents on seeded KinDER scenes without rendering."""
+"""Evaluate agents on seeded KinDER scenes, optionally with a live viewer."""
 
 import importlib
 import multiprocessing
@@ -6,8 +6,11 @@ from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from functools import partial
 from statistics import fmean, pstdev
+from textwrap import fill
 
 import kinder
+
+from .visualization import Viewer
 
 
 ENV_ID = "kinder/ClutteredRetrieval2D-o10-v0"
@@ -39,9 +42,23 @@ def load_agent(name: str, family="ClutteredRetrieval2D"):
     return agent_class
 
 
-def _evaluate_one(seed, *, agent_class, max_steps, env_id):
+def print_problem(env):
+    """Explain the task and selected variant using KinDER's own metadata."""
+    description = env.metadata.get("description", "").strip()
+    description = description.split("\n\n", 1)[0]
+    variant = env.metadata.get("variant_specific_description", "")
+    for label, text in (("Problem", description), ("Variant", variant)):
+        text = " ".join(text.split())
+        if text:
+            print(fill(f"{label}: {text}", width=100, subsequent_indent="  "), flush=True)
+    if not description:
+        print("Problem: This environment does not provide a task description.", flush=True)
+
+
+def _evaluate_one(seed, *, agent_class, max_steps, env_id, description_seed=None):
     return evaluate(
-        agent_class, episodes=1, max_steps=max_steps, seed=seed, progress=False, env_id=env_id
+        agent_class, episodes=1, max_steps=max_steps, seed=seed, progress=False,
+        env_id=env_id, describe=seed == description_seed,
     )[0]
 
 
@@ -56,22 +73,31 @@ def _print_progress(result, index, episodes):
 
 def evaluate(
     agent_class, *, episodes=10, max_steps=1000, seed=0, progress=True,
-    workers=1, seeds=None, env_id=ENV_ID,
+    workers=1, seeds=None, env_id=ENV_ID, render=False, fps=20, paused=False, describe=None,
 ):
-    """Evaluate a consecutive range, or an explicit list of scene seeds."""
+    """Evaluate scene seeds; task descriptions follow progress unless overridden."""
     if episodes <= 0 or max_steps <= 0 or workers <= 0 or seed < 0:
         raise ValueError("episodes/max_steps/workers must be positive and seed nonnegative")
+    if fps <= 0:
+        raise ValueError("fps must be positive")
+    if render and workers != 1:
+        raise ValueError("Rendering requires workers=1")
+    if paused and not render:
+        raise ValueError("paused requires render=True")
     episode_seeds = list(range(seed, seed + episodes)) if seeds is None else list(seeds)
     if not episode_seeds or any(s < 0 for s in episode_seeds):
         raise ValueError("Explicit seeds must be a nonempty list of nonnegative integers")
     if len(set(episode_seeds)) != len(episode_seeds):
         raise ValueError("Explicit seeds must not contain duplicates")
     episodes = len(episode_seeds)
+    if describe is None:
+        describe = progress
     if workers > 1:
         # Each process owns its environment and agent. Seeds and result order match
         # sequential evaluation, regardless of scheduling.
         run_episode = partial(
-            _evaluate_one, agent_class=agent_class, max_steps=max_steps, env_id=env_id
+            _evaluate_one, agent_class=agent_class, max_steps=max_steps, env_id=env_id,
+            description_seed=episode_seeds[0] if describe else None,
         )
         results = []
         with ProcessPoolExecutor(
@@ -84,9 +110,15 @@ def evaluate(
                     _print_progress(result, index, episodes)
         return results
     kinder.register_all_environments()
-    env = kinder.make(env_id, max_episode_steps=max_steps)
+    render_options = {"render_mode": "rgb_array"} if render else {}
+    env = kinder.make(env_id, max_episode_steps=max_steps, **render_options)
     results = []
+    viewer = None
     try:
+        if describe:
+            print_problem(env)
+        if render:
+            viewer = Viewer(env_id, fps=fps, paused=paused)
         for index, episode_seed in enumerate(episode_seeds):
             observation, info = env.reset(seed=episode_seed)
             agent = agent_class(
@@ -95,12 +127,20 @@ def evaluate(
                 seed=episode_seed,
             )
             total_reward = 0.0
+            if viewer is not None:
+                viewer.draw(env.render(), seed=episode_seed, step=0, total_reward=0.0)
             for step in range(1, max_steps + 1):
+                if viewer is not None:
+                    viewer.wait_for_step()
                 action = agent.act(observation, info)
                 if not env.action_space.contains(action):
                     raise ValueError(f"Invalid action at seed {episode_seed}, step {step}: {action}")
                 observation, reward, terminated, truncated, info = env.step(action)
                 total_reward += float(reward)
+                if viewer is not None:
+                    viewer.draw(
+                        env.render(), seed=episode_seed, step=step, total_reward=total_reward
+                    )
                 if terminated or truncated:
                     break
             result = EpisodeResult(
@@ -110,7 +150,11 @@ def evaluate(
             if progress:
                 _print_progress(result, index, episodes)
     finally:
-        env.close()
+        try:
+            env.close()
+        finally:
+            if viewer is not None:
+                viewer.close()
     return results
 
 

@@ -10,7 +10,7 @@ import argparse
 import kinder
 import pygame
 
-from kinder_benchmark.evaluation import ENV_ID, load_agent
+from kinder_benchmark.evaluation import ENV_ID, load_agent, print_problem
 from kinder.envs.kinematic2d.clutteredretrieval2d import (
     ClutteredRetrieval2DEnvConfig,
 )
@@ -41,6 +41,8 @@ def main() -> None:
         max_episode_steps=args.steps,
     )
     try:
+        print(f"Environment: {ENV_ID}\nAgent: {args.agent}", flush=True)
+        print_problem(env)
         env.action_space.seed(args.seed)
         observation, info = env.reset(seed=args.seed)
         agent = agent_class(
@@ -62,10 +64,8 @@ def main() -> None:
         episode = 0
         frame = env.render()
 
-        print(f"Environment: {ENV_ID}")
         print("Goal: move the purple block into the brown region; red blocks are clutter.")
         print("Space: pause/resume | N: single step | R: new scene | Esc: quit")
-        print(f"Agent: {args.agent}")
 
         while running:
             single_step = False
