@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-21T21:11:01.580507+00:00",
+  "generated_at_utc": "2026-12-21T21:27:35.103359+00:00",
   "comparison_manifest": {
     "source": "vidoes/planner_comparisons.json",
-    "sha256": "72c52573acec4943867c31960e41b58079c3de757cbb90483887435005e15487"
+    "sha256": "8695a24f8a47687c6b7a343a47bf1431dc9c9595a851bde13744c97cba3360f4"
   },
   "comparisons": [
     {
@@ -495,10 +495,10 @@
         ],
         "duration_seconds": 8.234,
         "codec": "h264",
-        "validation": "ffprobe -count_frames"
+        "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "evaluation_report": "reports/dyn_push_pull_hook_300_after.md",
-      "evaluation_report_sha256": "b7b4206f14ca74caa2713fce687fb77f8ef2fbbc3b1fe08dae6a160c8396aef3",
+      "evaluation_report_sha256": "e6bcf6568312da325e65fbe689b5eb7f4c3b32952c863537e974e1c2d3b4fdc0",
       "evaluation_report_link": "../reports/dyn_push_pull_hook_300_after.md"
     },
     {
@@ -594,10 +594,10 @@
         ],
         "duration_seconds": 8.25,
         "codec": "h264",
-        "validation": "ffprobe -count_frames"
+        "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "evaluation_report": "reports/dyn_push_pull_hook_300_after.md",
-      "evaluation_report_sha256": "b7b4206f14ca74caa2713fce687fb77f8ef2fbbc3b1fe08dae6a160c8396aef3",
+      "evaluation_report_sha256": "e6bcf6568312da325e65fbe689b5eb7f4c3b32952c863537e974e1c2d3b4fdc0",
       "evaluation_report_link": "../reports/dyn_push_pull_hook_300_after.md"
     },
     {
@@ -693,11 +693,407 @@
         ],
         "duration_seconds": 21.917,
         "codec": "h264",
-        "validation": "ffprobe -count_frames"
+        "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "evaluation_report": "reports/dyn_push_pull_hook_300_after.md",
-      "evaluation_report_sha256": "b7b4206f14ca74caa2713fce687fb77f8ef2fbbc3b1fe08dae6a160c8396aef3",
+      "evaluation_report_sha256": "e6bcf6568312da325e65fbe689b5eb7f4c3b32952c863537e974e1c2d3b4fdc0",
       "evaluation_report_link": "../reports/dyn_push_pull_hook_300_after.md"
+    },
+    {
+      "environment": "kinder/DynScoopPour2D-o10-v0",
+      "seed": 1,
+      "before": {
+        "video": "DynScoopPour2D-o10-v0_planner_seed-1.mp4",
+        "report": "DynScoopPour2D-o10-v0_planner_seed-1.json",
+        "original": false,
+        "environment": "kinder/DynScoopPour2D-o10-v0",
+        "seed": 1,
+        "steps": 7000,
+        "outcome": "failure",
+        "failure_kind": "step_limit",
+        "expected_outcome": "failure",
+        "actual_outcome": "step_limit",
+        "terminated": false,
+        "timed_out": false,
+        "max_steps": 7000,
+        "timeout_seconds": 420.0,
+        "recording": {
+          "video": "DynScoopPour2D-o10-v0_planner_seed-1.mp4",
+          "fps": 60,
+          "stop_after_steps": null,
+          "outcome_matches_expected": true,
+          "computation_seconds": 23.51633090962423,
+          "elapsed_seconds": 182.911917541991,
+          "timeout_seconds": 420.0,
+          "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+          "source": {
+            "report": "reports/planner_results_all_variants.md",
+            "outcome": "step_limit",
+            "timeout_seconds": 420.0
+          }
+        },
+        "poster": "DynScoopPour2D-o10-v0_planner_seed-1.poster.jpg",
+        "sha256": "aa4a00f60a6b5b996da4d94472059442d16b749911d133d9bd7257a2c0ab63ff",
+        "size_bytes": 1789885,
+        "mtime_ns": 1797870760771636875,
+        "valid": true,
+        "issues": [],
+        "frames": 7180,
+        "fps": 60.0,
+        "dimensions": [
+          640,
+          388
+        ],
+        "duration_seconds": 119.667,
+        "codec": "h264",
+        "validation": "Cached ffprobe result; SHA-256 unchanged"
+      },
+      "after": {
+        "video": "DynScoopPour2D-o10-v0_planner_seed-1_after-fix.mp4",
+        "report": "DynScoopPour2D-o10-v0_planner_seed-1_after-fix.json",
+        "original": false,
+        "environment": "kinder/DynScoopPour2D-o10-v0",
+        "seed": 1,
+        "steps": 2166,
+        "outcome": "success",
+        "failure_kind": null,
+        "expected_outcome": "success",
+        "actual_outcome": "success",
+        "terminated": true,
+        "timed_out": false,
+        "max_steps": 7000,
+        "timeout_seconds": 600.0,
+        "recording": {
+          "video": "DynScoopPour2D-o10-v0_planner_seed-1_after-fix.mp4",
+          "fps": 60,
+          "stop_after_steps": null,
+          "outcome_matches_expected": true,
+          "computation_seconds": 10.364203263656236,
+          "elapsed_seconds": 83.55921329202829,
+          "timeout_seconds": 600.0,
+          "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+          "source": {
+            "report": "reports/dyn_scoop_pour_300_after.md",
+            "outcome": "success",
+            "timeout_seconds": 600.0
+          }
+        },
+        "poster": "DynScoopPour2D-o10-v0_planner_seed-1_after-fix.poster.jpg",
+        "sha256": "c8bfe93b9d80f408b8d9642ba7c250cefb30bf4ed93d9c864c33be032f39bff6",
+        "size_bytes": 770716,
+        "mtime_ns": 1797887010361915140,
+        "valid": true,
+        "issues": [],
+        "frames": 2346,
+        "fps": 60.0,
+        "dimensions": [
+          640,
+          388
+        ],
+        "duration_seconds": 39.1,
+        "codec": "h264",
+        "validation": "ffprobe -count_frames"
+      },
+      "evaluation_report": "reports/dyn_scoop_pour_300_after.md",
+      "evaluation_report_sha256": "a0116a601e19bd410e59ce44d585322105ec038105234c9e7905ed3d6e5e0987",
+      "evaluation_report_link": "../reports/dyn_scoop_pour_300_after.md"
+    },
+    {
+      "environment": "kinder/DynScoopPour2D-o20-v0",
+      "seed": 1,
+      "before": {
+        "video": "DynScoopPour2D-o20-v0_planner_seed-1.mp4",
+        "report": "DynScoopPour2D-o20-v0_planner_seed-1.json",
+        "original": false,
+        "environment": "kinder/DynScoopPour2D-o20-v0",
+        "seed": 1,
+        "steps": 7000,
+        "outcome": "failure",
+        "failure_kind": "step_limit",
+        "expected_outcome": "failure",
+        "actual_outcome": "step_limit",
+        "terminated": false,
+        "timed_out": false,
+        "max_steps": 7000,
+        "timeout_seconds": 420.0,
+        "recording": {
+          "video": "DynScoopPour2D-o20-v0_planner_seed-1.mp4",
+          "fps": 60,
+          "stop_after_steps": null,
+          "outcome_matches_expected": true,
+          "computation_seconds": 29.00571091164602,
+          "elapsed_seconds": 247.71274037798867,
+          "timeout_seconds": 420.0,
+          "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+          "source": {
+            "report": "reports/planner_results_all_variants.md",
+            "outcome": "step_limit",
+            "timeout_seconds": 420.0
+          }
+        },
+        "poster": "DynScoopPour2D-o20-v0_planner_seed-1.poster.jpg",
+        "sha256": "760d941ae89970093674fed5619e4fb077956b1a61be27a9b152f9b56e06e185",
+        "size_bytes": 1822910,
+        "mtime_ns": 1797870827869601039,
+        "valid": true,
+        "issues": [],
+        "frames": 7180,
+        "fps": 60.0,
+        "dimensions": [
+          640,
+          388
+        ],
+        "duration_seconds": 119.667,
+        "codec": "h264",
+        "validation": "Cached ffprobe result; SHA-256 unchanged"
+      },
+      "after": {
+        "video": "DynScoopPour2D-o20-v0_planner_seed-1_after-fix.mp4",
+        "report": "DynScoopPour2D-o20-v0_planner_seed-1_after-fix.json",
+        "original": false,
+        "environment": "kinder/DynScoopPour2D-o20-v0",
+        "seed": 1,
+        "steps": 2866,
+        "outcome": "success",
+        "failure_kind": null,
+        "expected_outcome": "success",
+        "actual_outcome": "success",
+        "terminated": true,
+        "timed_out": false,
+        "max_steps": 7000,
+        "timeout_seconds": 600.0,
+        "recording": {
+          "video": "DynScoopPour2D-o20-v0_planner_seed-1_after-fix.mp4",
+          "fps": 60,
+          "stop_after_steps": null,
+          "outcome_matches_expected": true,
+          "computation_seconds": 17.69739797047805,
+          "elapsed_seconds": 156.05195471999468,
+          "timeout_seconds": 600.0,
+          "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+          "source": {
+            "report": "reports/dyn_scoop_pour_300_after.md",
+            "outcome": "success",
+            "timeout_seconds": 600.0
+          }
+        },
+        "poster": "DynScoopPour2D-o20-v0_planner_seed-1_after-fix.poster.jpg",
+        "sha256": "d4e18a91fece4ae90bfacbb6d311cdd898ab87dda6e09a6b3ec1ca57085c5816",
+        "size_bytes": 1208439,
+        "mtime_ns": 1797887082906200920,
+        "valid": true,
+        "issues": [],
+        "frames": 3046,
+        "fps": 60.0,
+        "dimensions": [
+          640,
+          388
+        ],
+        "duration_seconds": 50.767,
+        "codec": "h264",
+        "validation": "ffprobe -count_frames"
+      },
+      "evaluation_report": "reports/dyn_scoop_pour_300_after.md",
+      "evaluation_report_sha256": "a0116a601e19bd410e59ce44d585322105ec038105234c9e7905ed3d6e5e0987",
+      "evaluation_report_link": "../reports/dyn_scoop_pour_300_after.md"
+    },
+    {
+      "environment": "kinder/DynScoopPour2D-o30-v0",
+      "seed": 1,
+      "before": {
+        "video": "DynScoopPour2D-o30-v0_planner_seed-1.mp4",
+        "report": "DynScoopPour2D-o30-v0_planner_seed-1.json",
+        "original": false,
+        "environment": "kinder/DynScoopPour2D-o30-v0",
+        "seed": 1,
+        "steps": 7000,
+        "outcome": "failure",
+        "failure_kind": "step_limit",
+        "expected_outcome": "failure",
+        "actual_outcome": "step_limit",
+        "terminated": false,
+        "timed_out": false,
+        "max_steps": 7000,
+        "timeout_seconds": 420.0,
+        "recording": {
+          "video": "DynScoopPour2D-o30-v0_planner_seed-1.mp4",
+          "fps": 60,
+          "stop_after_steps": null,
+          "outcome_matches_expected": true,
+          "computation_seconds": 35.55165770219173,
+          "elapsed_seconds": 312.9107029730221,
+          "timeout_seconds": 420.0,
+          "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+          "source": {
+            "report": "reports/planner_results_all_variants.md",
+            "outcome": "step_limit",
+            "timeout_seconds": 420.0
+          }
+        },
+        "poster": "DynScoopPour2D-o30-v0_planner_seed-1.poster.jpg",
+        "sha256": "b2273d51333f4ea784350873c4e38070acbc1d8e906208d58bbdf84ff8f42757",
+        "size_bytes": 1851644,
+        "mtime_ns": 1797870898682675652,
+        "valid": true,
+        "issues": [],
+        "frames": 7180,
+        "fps": 60.0,
+        "dimensions": [
+          640,
+          388
+        ],
+        "duration_seconds": 119.667,
+        "codec": "h264",
+        "validation": "Cached ffprobe result; SHA-256 unchanged"
+      },
+      "after": {
+        "video": "DynScoopPour2D-o30-v0_planner_seed-1_after-fix.mp4",
+        "report": "DynScoopPour2D-o30-v0_planner_seed-1_after-fix.json",
+        "original": false,
+        "environment": "kinder/DynScoopPour2D-o30-v0",
+        "seed": 1,
+        "steps": 2889,
+        "outcome": "success",
+        "failure_kind": null,
+        "expected_outcome": "success",
+        "actual_outcome": "success",
+        "terminated": true,
+        "timed_out": false,
+        "max_steps": 7000,
+        "timeout_seconds": 600.0,
+        "recording": {
+          "video": "DynScoopPour2D-o30-v0_planner_seed-1_after-fix.mp4",
+          "fps": 60,
+          "stop_after_steps": null,
+          "outcome_matches_expected": true,
+          "computation_seconds": 20.38970293663442,
+          "elapsed_seconds": 186.23376003099838,
+          "timeout_seconds": 600.0,
+          "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+          "source": {
+            "report": "reports/dyn_scoop_pour_300_after.md",
+            "outcome": "success",
+            "timeout_seconds": 600.0
+          }
+        },
+        "poster": "DynScoopPour2D-o30-v0_planner_seed-1_after-fix.poster.jpg",
+        "sha256": "b48253aab1afddcce8562e1fa467dd79eafb39b30b3798c634de6970d20198b6",
+        "size_bytes": 1356088,
+        "mtime_ns": 1797887113080151918,
+        "valid": true,
+        "issues": [],
+        "frames": 3069,
+        "fps": 60.0,
+        "dimensions": [
+          640,
+          388
+        ],
+        "duration_seconds": 51.15,
+        "codec": "h264",
+        "validation": "ffprobe -count_frames"
+      },
+      "evaluation_report": "reports/dyn_scoop_pour_300_after.md",
+      "evaluation_report_sha256": "a0116a601e19bd410e59ce44d585322105ec038105234c9e7905ed3d6e5e0987",
+      "evaluation_report_link": "../reports/dyn_scoop_pour_300_after.md"
+    },
+    {
+      "environment": "kinder/DynScoopPour2D-o50-v0",
+      "seed": 1,
+      "before": {
+        "video": "DynScoopPour2D-o50-v0_planner_seed-1.mp4",
+        "report": "DynScoopPour2D-o50-v0_planner_seed-1.json",
+        "original": false,
+        "environment": "kinder/DynScoopPour2D-o50-v0",
+        "seed": 1,
+        "steps": 7000,
+        "outcome": "failure",
+        "failure_kind": "step_limit",
+        "expected_outcome": "failure",
+        "actual_outcome": "step_limit",
+        "terminated": false,
+        "timed_out": false,
+        "max_steps": 7000,
+        "timeout_seconds": 420.0,
+        "recording": {
+          "video": "DynScoopPour2D-o50-v0_planner_seed-1.mp4",
+          "fps": 60,
+          "stop_after_steps": null,
+          "outcome_matches_expected": true,
+          "computation_seconds": 46.334052036341745,
+          "elapsed_seconds": 423.94171262998134,
+          "timeout_seconds": 420.0,
+          "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+          "source": {
+            "report": "reports/planner_results_all_variants.md",
+            "outcome": "step_limit",
+            "timeout_seconds": 420.0
+          }
+        },
+        "poster": "DynScoopPour2D-o50-v0_planner_seed-1.poster.jpg",
+        "sha256": "b8f3b2b61baa40623aa0eb78959bcddc88226a227ca0982174551654f84215ad",
+        "size_bytes": 1920241,
+        "mtime_ns": 1797871023381332528,
+        "valid": true,
+        "issues": [],
+        "frames": 7180,
+        "fps": 60.0,
+        "dimensions": [
+          640,
+          388
+        ],
+        "duration_seconds": 119.667,
+        "codec": "h264",
+        "validation": "Cached ffprobe result; SHA-256 unchanged"
+      },
+      "after": {
+        "video": "DynScoopPour2D-o50-v0_planner_seed-1_after-fix.mp4",
+        "report": "DynScoopPour2D-o50-v0_planner_seed-1_after-fix.json",
+        "original": false,
+        "environment": "kinder/DynScoopPour2D-o50-v0",
+        "seed": 1,
+        "steps": 3550,
+        "outcome": "success",
+        "failure_kind": null,
+        "expected_outcome": "success",
+        "actual_outcome": "success",
+        "terminated": true,
+        "timed_out": false,
+        "max_steps": 7000,
+        "timeout_seconds": 600.0,
+        "recording": {
+          "video": "DynScoopPour2D-o50-v0_planner_seed-1_after-fix.mp4",
+          "fps": 60,
+          "stop_after_steps": null,
+          "outcome_matches_expected": true,
+          "computation_seconds": 34.9413726030034,
+          "elapsed_seconds": 337.9938159729936,
+          "timeout_seconds": 600.0,
+          "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+          "source": {
+            "report": "reports/dyn_scoop_pour_300_after.md",
+            "outcome": "success",
+            "timeout_seconds": 600.0
+          }
+        },
+        "poster": "DynScoopPour2D-o50-v0_planner_seed-1_after-fix.poster.jpg",
+        "sha256": "f98148afc378327c3d109665f1f44c9fc1a03a492484790889e2ec9249935a0a",
+        "size_bytes": 2065269,
+        "mtime_ns": 1797887264842936972,
+        "valid": true,
+        "issues": [],
+        "frames": 3730,
+        "fps": 60.0,
+        "dimensions": [
+          640,
+          388
+        ],
+        "duration_seconds": 62.167,
+        "codec": "h264",
+        "validation": "ffprobe -count_frames"
+      },
+      "evaluation_report": "reports/dyn_scoop_pour_300_after.md",
+      "evaluation_report_sha256": "a0116a601e19bd410e59ce44d585322105ec038105234c9e7905ed3d6e5e0987",
+      "evaluation_report_link": "../reports/dyn_scoop_pour_300_after.md"
     }
   ],
   "seed_report_300": {
@@ -812,8 +1208,8 @@
     "failure_slots": 24,
     "failure_videos": 21,
     "original_videos_reused": 30,
-    "new_videos_selected": 118,
-    "same_seed_comparisons": 7,
+    "new_videos_selected": 122,
+    "same_seed_comparisons": 11,
     "comparison_variants": [
       "kinder/DynObstruction2D-o0-v0",
       "kinder/DynObstruction2D-o1-v0",
@@ -821,7 +1217,11 @@
       "kinder/DynObstruction2D-o3-v0",
       "kinder/DynPushPullHook2D-o0-v0",
       "kinder/DynPushPullHook2D-o1-v0",
-      "kinder/DynPushPullHook2D-o5-v0"
+      "kinder/DynPushPullHook2D-o5-v0",
+      "kinder/DynScoopPour2D-o10-v0",
+      "kinder/DynScoopPour2D-o20-v0",
+      "kinder/DynScoopPour2D-o30-v0",
+      "kinder/DynScoopPour2D-o50-v0"
     ],
     "source_replay_discrepancies": 4,
     "missing_success_variants": [
@@ -4237,10 +4637,10 @@
           ],
           "duration_seconds": 8.234,
           "codec": "h264",
-          "validation": "ffprobe -count_frames"
+          "validation": "Cached ffprobe result; SHA-256 unchanged"
         },
         "evaluation_report": "reports/dyn_push_pull_hook_300_after.md",
-        "evaluation_report_sha256": "b7b4206f14ca74caa2713fce687fb77f8ef2fbbc3b1fe08dae6a160c8396aef3",
+        "evaluation_report_sha256": "e6bcf6568312da325e65fbe689b5eb7f4c3b32952c863537e974e1c2d3b4fdc0",
         "evaluation_report_link": "../reports/dyn_push_pull_hook_300_after.md"
       },
       "replay_discrepancies": [],
@@ -4488,10 +4888,10 @@
           ],
           "duration_seconds": 8.25,
           "codec": "h264",
-          "validation": "ffprobe -count_frames"
+          "validation": "Cached ffprobe result; SHA-256 unchanged"
         },
         "evaluation_report": "reports/dyn_push_pull_hook_300_after.md",
-        "evaluation_report_sha256": "b7b4206f14ca74caa2713fce687fb77f8ef2fbbc3b1fe08dae6a160c8396aef3",
+        "evaluation_report_sha256": "e6bcf6568312da325e65fbe689b5eb7f4c3b32952c863537e974e1c2d3b4fdc0",
         "evaluation_report_link": "../reports/dyn_push_pull_hook_300_after.md"
       },
       "replay_discrepancies": [],
@@ -4768,10 +5168,10 @@
           ],
           "duration_seconds": 21.917,
           "codec": "h264",
-          "validation": "ffprobe -count_frames"
+          "validation": "Cached ffprobe result; SHA-256 unchanged"
         },
         "evaluation_report": "reports/dyn_push_pull_hook_300_after.md",
-        "evaluation_report_sha256": "b7b4206f14ca74caa2713fce687fb77f8ef2fbbc3b1fe08dae6a160c8396aef3",
+        "evaluation_report_sha256": "e6bcf6568312da325e65fbe689b5eb7f4c3b32952c863537e974e1c2d3b4fdc0",
         "evaluation_report_link": "../reports/dyn_push_pull_hook_300_after.md"
       },
       "replay_discrepancies": [],
@@ -5205,18 +5605,122 @@
         "codec": "h264",
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
-      "comparison": null,
+      "comparison": {
+        "environment": "kinder/DynScoopPour2D-o10-v0",
+        "seed": 1,
+        "before": {
+          "video": "DynScoopPour2D-o10-v0_planner_seed-1.mp4",
+          "report": "DynScoopPour2D-o10-v0_planner_seed-1.json",
+          "original": false,
+          "environment": "kinder/DynScoopPour2D-o10-v0",
+          "seed": 1,
+          "steps": 7000,
+          "outcome": "failure",
+          "failure_kind": "step_limit",
+          "expected_outcome": "failure",
+          "actual_outcome": "step_limit",
+          "terminated": false,
+          "timed_out": false,
+          "max_steps": 7000,
+          "timeout_seconds": 420.0,
+          "recording": {
+            "video": "DynScoopPour2D-o10-v0_planner_seed-1.mp4",
+            "fps": 60,
+            "stop_after_steps": null,
+            "outcome_matches_expected": true,
+            "computation_seconds": 23.51633090962423,
+            "elapsed_seconds": 182.911917541991,
+            "timeout_seconds": 420.0,
+            "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+            "source": {
+              "report": "reports/planner_results_all_variants.md",
+              "outcome": "step_limit",
+              "timeout_seconds": 420.0
+            }
+          },
+          "poster": "DynScoopPour2D-o10-v0_planner_seed-1.poster.jpg",
+          "sha256": "aa4a00f60a6b5b996da4d94472059442d16b749911d133d9bd7257a2c0ab63ff",
+          "size_bytes": 1789885,
+          "mtime_ns": 1797870760771636875,
+          "valid": true,
+          "issues": [],
+          "frames": 7180,
+          "fps": 60.0,
+          "dimensions": [
+            640,
+            388
+          ],
+          "duration_seconds": 119.667,
+          "codec": "h264",
+          "validation": "Cached ffprobe result; SHA-256 unchanged"
+        },
+        "after": {
+          "video": "DynScoopPour2D-o10-v0_planner_seed-1_after-fix.mp4",
+          "report": "DynScoopPour2D-o10-v0_planner_seed-1_after-fix.json",
+          "original": false,
+          "environment": "kinder/DynScoopPour2D-o10-v0",
+          "seed": 1,
+          "steps": 2166,
+          "outcome": "success",
+          "failure_kind": null,
+          "expected_outcome": "success",
+          "actual_outcome": "success",
+          "terminated": true,
+          "timed_out": false,
+          "max_steps": 7000,
+          "timeout_seconds": 600.0,
+          "recording": {
+            "video": "DynScoopPour2D-o10-v0_planner_seed-1_after-fix.mp4",
+            "fps": 60,
+            "stop_after_steps": null,
+            "outcome_matches_expected": true,
+            "computation_seconds": 10.364203263656236,
+            "elapsed_seconds": 83.55921329202829,
+            "timeout_seconds": 600.0,
+            "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+            "source": {
+              "report": "reports/dyn_scoop_pour_300_after.md",
+              "outcome": "success",
+              "timeout_seconds": 600.0
+            }
+          },
+          "poster": "DynScoopPour2D-o10-v0_planner_seed-1_after-fix.poster.jpg",
+          "sha256": "c8bfe93b9d80f408b8d9642ba7c250cefb30bf4ed93d9c864c33be032f39bff6",
+          "size_bytes": 770716,
+          "mtime_ns": 1797887010361915140,
+          "valid": true,
+          "issues": [],
+          "frames": 2346,
+          "fps": 60.0,
+          "dimensions": [
+            640,
+            388
+          ],
+          "duration_seconds": 39.1,
+          "codec": "h264",
+          "validation": "ffprobe -count_frames"
+        },
+        "evaluation_report": "reports/dyn_scoop_pour_300_after.md",
+        "evaluation_report_sha256": "a0116a601e19bd410e59ce44d585322105ec038105234c9e7905ed3d6e5e0987",
+        "evaluation_report_link": "../reports/dyn_scoop_pour_300_after.md"
+      },
       "replay_discrepancies": [],
       "current_success_seeds": [
-        0
+        0,
+        1
       ],
       "current_failed_seeds": [
         1
       ],
       "search_attempts": [],
       "planner_notes": {
-        "strategy": "Grasp the scoop, collect a batch of particles, carry it while retaining the particles, and tilt it over the destination to pour.",
+        "strategy": "Grasp the L-shaped hook, scoop batches of the 10 particles, lift with the open lip tilted upward, carry slowly over the divider, and pour. Repeat until at least 5 particles settle on the right.",
         "source": "benchmarks/DynScoopPour2D/README.md",
+        "previous_failure": "The tool could stay pinned beside the right wall during preparation, or the extended arm could jam during the turn into a grasp. A fixed floor sweep also missed particles left near the boundaries and could repeat empty scoop cycles.",
+        "fix": "Recover a stalled wall contact with an angled supported grasp, move the hook into open space, and regrasp it normally. Turn with clearance above the room before approaching. Use a slower floor sweep, choose the pickup position from the remaining particles, and lift vertically beside the divider.",
+        "validation": "298/300 seeds solved; 146/146 historical failures recovered; 2 new failures; 0 errors and 0 timeouts. Remaining failing seeds: 79, 194.",
+        "report": "reports/dyn_scoop_pour_300_after.md",
+        "report_link": "../reports/dyn_scoop_pour_300_after.md",
         "source_link": "../benchmarks/DynScoopPour2D/README.md"
       }
     },
@@ -5483,18 +5987,122 @@
         "codec": "h264",
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
-      "comparison": null,
+      "comparison": {
+        "environment": "kinder/DynScoopPour2D-o20-v0",
+        "seed": 1,
+        "before": {
+          "video": "DynScoopPour2D-o20-v0_planner_seed-1.mp4",
+          "report": "DynScoopPour2D-o20-v0_planner_seed-1.json",
+          "original": false,
+          "environment": "kinder/DynScoopPour2D-o20-v0",
+          "seed": 1,
+          "steps": 7000,
+          "outcome": "failure",
+          "failure_kind": "step_limit",
+          "expected_outcome": "failure",
+          "actual_outcome": "step_limit",
+          "terminated": false,
+          "timed_out": false,
+          "max_steps": 7000,
+          "timeout_seconds": 420.0,
+          "recording": {
+            "video": "DynScoopPour2D-o20-v0_planner_seed-1.mp4",
+            "fps": 60,
+            "stop_after_steps": null,
+            "outcome_matches_expected": true,
+            "computation_seconds": 29.00571091164602,
+            "elapsed_seconds": 247.71274037798867,
+            "timeout_seconds": 420.0,
+            "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+            "source": {
+              "report": "reports/planner_results_all_variants.md",
+              "outcome": "step_limit",
+              "timeout_seconds": 420.0
+            }
+          },
+          "poster": "DynScoopPour2D-o20-v0_planner_seed-1.poster.jpg",
+          "sha256": "760d941ae89970093674fed5619e4fb077956b1a61be27a9b152f9b56e06e185",
+          "size_bytes": 1822910,
+          "mtime_ns": 1797870827869601039,
+          "valid": true,
+          "issues": [],
+          "frames": 7180,
+          "fps": 60.0,
+          "dimensions": [
+            640,
+            388
+          ],
+          "duration_seconds": 119.667,
+          "codec": "h264",
+          "validation": "Cached ffprobe result; SHA-256 unchanged"
+        },
+        "after": {
+          "video": "DynScoopPour2D-o20-v0_planner_seed-1_after-fix.mp4",
+          "report": "DynScoopPour2D-o20-v0_planner_seed-1_after-fix.json",
+          "original": false,
+          "environment": "kinder/DynScoopPour2D-o20-v0",
+          "seed": 1,
+          "steps": 2866,
+          "outcome": "success",
+          "failure_kind": null,
+          "expected_outcome": "success",
+          "actual_outcome": "success",
+          "terminated": true,
+          "timed_out": false,
+          "max_steps": 7000,
+          "timeout_seconds": 600.0,
+          "recording": {
+            "video": "DynScoopPour2D-o20-v0_planner_seed-1_after-fix.mp4",
+            "fps": 60,
+            "stop_after_steps": null,
+            "outcome_matches_expected": true,
+            "computation_seconds": 17.69739797047805,
+            "elapsed_seconds": 156.05195471999468,
+            "timeout_seconds": 600.0,
+            "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+            "source": {
+              "report": "reports/dyn_scoop_pour_300_after.md",
+              "outcome": "success",
+              "timeout_seconds": 600.0
+            }
+          },
+          "poster": "DynScoopPour2D-o20-v0_planner_seed-1_after-fix.poster.jpg",
+          "sha256": "d4e18a91fece4ae90bfacbb6d311cdd898ab87dda6e09a6b3ec1ca57085c5816",
+          "size_bytes": 1208439,
+          "mtime_ns": 1797887082906200920,
+          "valid": true,
+          "issues": [],
+          "frames": 3046,
+          "fps": 60.0,
+          "dimensions": [
+            640,
+            388
+          ],
+          "duration_seconds": 50.767,
+          "codec": "h264",
+          "validation": "ffprobe -count_frames"
+        },
+        "evaluation_report": "reports/dyn_scoop_pour_300_after.md",
+        "evaluation_report_sha256": "a0116a601e19bd410e59ce44d585322105ec038105234c9e7905ed3d6e5e0987",
+        "evaluation_report_link": "../reports/dyn_scoop_pour_300_after.md"
+      },
       "replay_discrepancies": [],
       "current_success_seeds": [
-        0
+        0,
+        1
       ],
       "current_failed_seeds": [
         1
       ],
       "search_attempts": [],
       "planner_notes": {
-        "strategy": "Grasp the scoop, collect a batch of particles, carry it while retaining the particles, and tilt it over the destination to pour.",
+        "strategy": "Grasp the L-shaped hook, scoop batches of the 20 particles, lift with the open lip tilted upward, carry slowly over the divider, and pour. Repeat until at least 10 particles settle on the right.",
         "source": "benchmarks/DynScoopPour2D/README.md",
+        "previous_failure": "The tool could stay pinned beside the right wall during preparation, or the extended arm could jam during the turn into a grasp. A fixed floor sweep also missed particles left near the boundaries and could repeat empty scoop cycles.",
+        "fix": "Recover a stalled wall contact with an angled supported grasp, move the hook into open space, and regrasp it normally. Turn with clearance above the room before approaching. Use a slower floor sweep, choose the pickup position from the remaining particles, and lift vertically beside the divider.",
+        "validation": "300/300 seeds solved; 145/145 historical failures recovered; 0 new failures; 0 errors and 0 timeouts. Remaining failing seeds: none.",
+        "report": "reports/dyn_scoop_pour_300_after.md",
+        "report_link": "../reports/dyn_scoop_pour_300_after.md",
         "source_link": "../benchmarks/DynScoopPour2D/README.md"
       }
     },
@@ -5740,16 +6348,121 @@
         "codec": "h264",
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
-      "comparison": null,
+      "comparison": {
+        "environment": "kinder/DynScoopPour2D-o30-v0",
+        "seed": 1,
+        "before": {
+          "video": "DynScoopPour2D-o30-v0_planner_seed-1.mp4",
+          "report": "DynScoopPour2D-o30-v0_planner_seed-1.json",
+          "original": false,
+          "environment": "kinder/DynScoopPour2D-o30-v0",
+          "seed": 1,
+          "steps": 7000,
+          "outcome": "failure",
+          "failure_kind": "step_limit",
+          "expected_outcome": "failure",
+          "actual_outcome": "step_limit",
+          "terminated": false,
+          "timed_out": false,
+          "max_steps": 7000,
+          "timeout_seconds": 420.0,
+          "recording": {
+            "video": "DynScoopPour2D-o30-v0_planner_seed-1.mp4",
+            "fps": 60,
+            "stop_after_steps": null,
+            "outcome_matches_expected": true,
+            "computation_seconds": 35.55165770219173,
+            "elapsed_seconds": 312.9107029730221,
+            "timeout_seconds": 420.0,
+            "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+            "source": {
+              "report": "reports/planner_results_all_variants.md",
+              "outcome": "step_limit",
+              "timeout_seconds": 420.0
+            }
+          },
+          "poster": "DynScoopPour2D-o30-v0_planner_seed-1.poster.jpg",
+          "sha256": "b2273d51333f4ea784350873c4e38070acbc1d8e906208d58bbdf84ff8f42757",
+          "size_bytes": 1851644,
+          "mtime_ns": 1797870898682675652,
+          "valid": true,
+          "issues": [],
+          "frames": 7180,
+          "fps": 60.0,
+          "dimensions": [
+            640,
+            388
+          ],
+          "duration_seconds": 119.667,
+          "codec": "h264",
+          "validation": "Cached ffprobe result; SHA-256 unchanged"
+        },
+        "after": {
+          "video": "DynScoopPour2D-o30-v0_planner_seed-1_after-fix.mp4",
+          "report": "DynScoopPour2D-o30-v0_planner_seed-1_after-fix.json",
+          "original": false,
+          "environment": "kinder/DynScoopPour2D-o30-v0",
+          "seed": 1,
+          "steps": 2889,
+          "outcome": "success",
+          "failure_kind": null,
+          "expected_outcome": "success",
+          "actual_outcome": "success",
+          "terminated": true,
+          "timed_out": false,
+          "max_steps": 7000,
+          "timeout_seconds": 600.0,
+          "recording": {
+            "video": "DynScoopPour2D-o30-v0_planner_seed-1_after-fix.mp4",
+            "fps": 60,
+            "stop_after_steps": null,
+            "outcome_matches_expected": true,
+            "computation_seconds": 20.38970293663442,
+            "elapsed_seconds": 186.23376003099838,
+            "timeout_seconds": 600.0,
+            "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+            "source": {
+              "report": "reports/dyn_scoop_pour_300_after.md",
+              "outcome": "success",
+              "timeout_seconds": 600.0
+            }
+          },
+          "poster": "DynScoopPour2D-o30-v0_planner_seed-1_after-fix.poster.jpg",
+          "sha256": "b48253aab1afddcce8562e1fa467dd79eafb39b30b3798c634de6970d20198b6",
+          "size_bytes": 1356088,
+          "mtime_ns": 1797887113080151918,
+          "valid": true,
+          "issues": [],
+          "frames": 3069,
+          "fps": 60.0,
+          "dimensions": [
+            640,
+            388
+          ],
+          "duration_seconds": 51.15,
+          "codec": "h264",
+          "validation": "ffprobe -count_frames"
+        },
+        "evaluation_report": "reports/dyn_scoop_pour_300_after.md",
+        "evaluation_report_sha256": "a0116a601e19bd410e59ce44d585322105ec038105234c9e7905ed3d6e5e0987",
+        "evaluation_report_link": "../reports/dyn_scoop_pour_300_after.md"
+      },
       "replay_discrepancies": [],
-      "current_success_seeds": [],
+      "current_success_seeds": [
+        1
+      ],
       "current_failed_seeds": [
         1
       ],
       "search_attempts": [],
       "planner_notes": {
-        "strategy": "Grasp the scoop, collect a batch of particles, carry it while retaining the particles, and tilt it over the destination to pour.",
+        "strategy": "Grasp the L-shaped hook, scoop batches of the 30 particles, lift with the open lip tilted upward, carry slowly over the divider, and pour. Repeat until at least 15 particles settle on the right.",
         "source": "benchmarks/DynScoopPour2D/README.md",
+        "previous_failure": "The tool could stay pinned beside the right wall during preparation, or the extended arm could jam during the turn into a grasp. A fixed floor sweep also missed particles left near the boundaries and could repeat empty scoop cycles.",
+        "fix": "Recover a stalled wall contact with an angled supported grasp, move the hook into open space, and regrasp it normally. Turn with clearance above the room before approaching. Use a slower floor sweep, choose the pickup position from the remaining particles, and lift vertically beside the divider.",
+        "validation": "300/300 seeds solved; 138/138 historical failures recovered; 0 new failures; 0 errors and 0 timeouts. Remaining failing seeds: none.",
+        "report": "reports/dyn_scoop_pour_300_after.md",
+        "report_link": "../reports/dyn_scoop_pour_300_after.md",
         "source_link": "../benchmarks/DynScoopPour2D/README.md"
       }
     },
@@ -6008,18 +6721,122 @@
         "codec": "h264",
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
-      "comparison": null,
+      "comparison": {
+        "environment": "kinder/DynScoopPour2D-o50-v0",
+        "seed": 1,
+        "before": {
+          "video": "DynScoopPour2D-o50-v0_planner_seed-1.mp4",
+          "report": "DynScoopPour2D-o50-v0_planner_seed-1.json",
+          "original": false,
+          "environment": "kinder/DynScoopPour2D-o50-v0",
+          "seed": 1,
+          "steps": 7000,
+          "outcome": "failure",
+          "failure_kind": "step_limit",
+          "expected_outcome": "failure",
+          "actual_outcome": "step_limit",
+          "terminated": false,
+          "timed_out": false,
+          "max_steps": 7000,
+          "timeout_seconds": 420.0,
+          "recording": {
+            "video": "DynScoopPour2D-o50-v0_planner_seed-1.mp4",
+            "fps": 60,
+            "stop_after_steps": null,
+            "outcome_matches_expected": true,
+            "computation_seconds": 46.334052036341745,
+            "elapsed_seconds": 423.94171262998134,
+            "timeout_seconds": 420.0,
+            "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+            "source": {
+              "report": "reports/planner_results_all_variants.md",
+              "outcome": "step_limit",
+              "timeout_seconds": 420.0
+            }
+          },
+          "poster": "DynScoopPour2D-o50-v0_planner_seed-1.poster.jpg",
+          "sha256": "b8f3b2b61baa40623aa0eb78959bcddc88226a227ca0982174551654f84215ad",
+          "size_bytes": 1920241,
+          "mtime_ns": 1797871023381332528,
+          "valid": true,
+          "issues": [],
+          "frames": 7180,
+          "fps": 60.0,
+          "dimensions": [
+            640,
+            388
+          ],
+          "duration_seconds": 119.667,
+          "codec": "h264",
+          "validation": "Cached ffprobe result; SHA-256 unchanged"
+        },
+        "after": {
+          "video": "DynScoopPour2D-o50-v0_planner_seed-1_after-fix.mp4",
+          "report": "DynScoopPour2D-o50-v0_planner_seed-1_after-fix.json",
+          "original": false,
+          "environment": "kinder/DynScoopPour2D-o50-v0",
+          "seed": 1,
+          "steps": 3550,
+          "outcome": "success",
+          "failure_kind": null,
+          "expected_outcome": "success",
+          "actual_outcome": "success",
+          "terminated": true,
+          "timed_out": false,
+          "max_steps": 7000,
+          "timeout_seconds": 600.0,
+          "recording": {
+            "video": "DynScoopPour2D-o50-v0_planner_seed-1_after-fix.mp4",
+            "fps": 60,
+            "stop_after_steps": null,
+            "outcome_matches_expected": true,
+            "computation_seconds": 34.9413726030034,
+            "elapsed_seconds": 337.9938159729936,
+            "timeout_seconds": 600.0,
+            "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+            "source": {
+              "report": "reports/dyn_scoop_pour_300_after.md",
+              "outcome": "success",
+              "timeout_seconds": 600.0
+            }
+          },
+          "poster": "DynScoopPour2D-o50-v0_planner_seed-1_after-fix.poster.jpg",
+          "sha256": "f98148afc378327c3d109665f1f44c9fc1a03a492484790889e2ec9249935a0a",
+          "size_bytes": 2065269,
+          "mtime_ns": 1797887264842936972,
+          "valid": true,
+          "issues": [],
+          "frames": 3730,
+          "fps": 60.0,
+          "dimensions": [
+            640,
+            388
+          ],
+          "duration_seconds": 62.167,
+          "codec": "h264",
+          "validation": "ffprobe -count_frames"
+        },
+        "evaluation_report": "reports/dyn_scoop_pour_300_after.md",
+        "evaluation_report_sha256": "a0116a601e19bd410e59ce44d585322105ec038105234c9e7905ed3d6e5e0987",
+        "evaluation_report_link": "../reports/dyn_scoop_pour_300_after.md"
+      },
       "replay_discrepancies": [],
       "current_success_seeds": [
-        0
+        0,
+        1
       ],
       "current_failed_seeds": [
         1
       ],
       "search_attempts": [],
       "planner_notes": {
-        "strategy": "Grasp the scoop, collect a batch of particles, carry it while retaining the particles, and tilt it over the destination to pour.",
+        "strategy": "Grasp the L-shaped hook, scoop batches of the 50 particles, lift with the open lip tilted upward, carry slowly over the divider, and pour. Repeat until at least 25 particles settle on the right.",
         "source": "benchmarks/DynScoopPour2D/README.md",
+        "previous_failure": "The tool could stay pinned beside the right wall during preparation, or the extended arm could jam during the turn into a grasp. A fixed floor sweep also missed particles left near the boundaries and could repeat empty scoop cycles.",
+        "fix": "Recover a stalled wall contact with an angled supported grasp, move the hook into open space, and regrasp it normally. Turn with clearance above the room before approaching. Use a slower floor sweep, choose the pickup position from the remaining particles, and lift vertically beside the divider.",
+        "validation": "300/300 seeds solved; 137/137 historical failures recovered; 0 new failures; 0 errors and 0 timeouts. Remaining failing seeds: none.",
+        "report": "reports/dyn_scoop_pour_300_after.md",
+        "report_link": "../reports/dyn_scoop_pour_300_after.md",
         "source_link": "../benchmarks/DynScoopPour2D/README.md"
       }
     },
@@ -18121,7 +18938,7 @@
       ],
       "duration_seconds": 8.234,
       "codec": "h264",
-      "validation": "ffprobe -count_frames"
+      "validation": "Cached ffprobe result; SHA-256 unchanged"
     },
     {
       "video": "DynPushPullHook2D-o1-v0_planner_seed-0.mp4",
@@ -18245,7 +19062,7 @@
       ],
       "duration_seconds": 8.25,
       "codec": "h264",
-      "validation": "ffprobe -count_frames"
+      "validation": "Cached ffprobe result; SHA-256 unchanged"
     },
     {
       "video": "DynPushPullHook2D-o5-v0_planner_seed-0.mp4",
@@ -18383,7 +19200,7 @@
       ],
       "duration_seconds": 21.917,
       "codec": "h264",
-      "validation": "ffprobe -count_frames"
+      "validation": "Cached ffprobe result; SHA-256 unchanged"
     },
     {
       "video": "DynPushT2D-t1-v0_planner_seed-0.mp4",
@@ -18556,6 +19373,52 @@
       "validation": "Cached ffprobe result; SHA-256 unchanged"
     },
     {
+      "video": "DynScoopPour2D-o10-v0_planner_seed-1_after-fix.mp4",
+      "report": "DynScoopPour2D-o10-v0_planner_seed-1_after-fix.json",
+      "original": false,
+      "environment": "kinder/DynScoopPour2D-o10-v0",
+      "seed": 1,
+      "steps": 2166,
+      "outcome": "success",
+      "failure_kind": null,
+      "expected_outcome": "success",
+      "actual_outcome": "success",
+      "terminated": true,
+      "timed_out": false,
+      "max_steps": 7000,
+      "timeout_seconds": 600.0,
+      "recording": {
+        "video": "DynScoopPour2D-o10-v0_planner_seed-1_after-fix.mp4",
+        "fps": 60,
+        "stop_after_steps": null,
+        "outcome_matches_expected": true,
+        "computation_seconds": 10.364203263656236,
+        "elapsed_seconds": 83.55921329202829,
+        "timeout_seconds": 600.0,
+        "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+        "source": {
+          "report": "reports/dyn_scoop_pour_300_after.md",
+          "outcome": "success",
+          "timeout_seconds": 600.0
+        }
+      },
+      "poster": "DynScoopPour2D-o10-v0_planner_seed-1_after-fix.poster.jpg",
+      "sha256": "c8bfe93b9d80f408b8d9642ba7c250cefb30bf4ed93d9c864c33be032f39bff6",
+      "size_bytes": 770716,
+      "mtime_ns": 1797887010361915140,
+      "valid": true,
+      "issues": [],
+      "frames": 2346,
+      "fps": 60.0,
+      "dimensions": [
+        640,
+        388
+      ],
+      "duration_seconds": 39.1,
+      "codec": "h264",
+      "validation": "ffprobe -count_frames"
+    },
+    {
       "video": "DynScoopPour2D-o20-v0_planner_seed-0.mp4",
       "report": "DynScoopPour2D-o20-v0_planner_seed-0.json",
       "original": false,
@@ -18648,6 +19511,52 @@
       "validation": "Cached ffprobe result; SHA-256 unchanged"
     },
     {
+      "video": "DynScoopPour2D-o20-v0_planner_seed-1_after-fix.mp4",
+      "report": "DynScoopPour2D-o20-v0_planner_seed-1_after-fix.json",
+      "original": false,
+      "environment": "kinder/DynScoopPour2D-o20-v0",
+      "seed": 1,
+      "steps": 2866,
+      "outcome": "success",
+      "failure_kind": null,
+      "expected_outcome": "success",
+      "actual_outcome": "success",
+      "terminated": true,
+      "timed_out": false,
+      "max_steps": 7000,
+      "timeout_seconds": 600.0,
+      "recording": {
+        "video": "DynScoopPour2D-o20-v0_planner_seed-1_after-fix.mp4",
+        "fps": 60,
+        "stop_after_steps": null,
+        "outcome_matches_expected": true,
+        "computation_seconds": 17.69739797047805,
+        "elapsed_seconds": 156.05195471999468,
+        "timeout_seconds": 600.0,
+        "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+        "source": {
+          "report": "reports/dyn_scoop_pour_300_after.md",
+          "outcome": "success",
+          "timeout_seconds": 600.0
+        }
+      },
+      "poster": "DynScoopPour2D-o20-v0_planner_seed-1_after-fix.poster.jpg",
+      "sha256": "d4e18a91fece4ae90bfacbb6d311cdd898ab87dda6e09a6b3ec1ca57085c5816",
+      "size_bytes": 1208439,
+      "mtime_ns": 1797887082906200920,
+      "valid": true,
+      "issues": [],
+      "frames": 3046,
+      "fps": 60.0,
+      "dimensions": [
+        640,
+        388
+      ],
+      "duration_seconds": 50.767,
+      "codec": "h264",
+      "validation": "ffprobe -count_frames"
+    },
+    {
       "video": "DynScoopPour2D-o30-v0_planner_seed-0.mp4",
       "report": "DynScoopPour2D-o30-v0_planner_seed-0.json",
       "original": true,
@@ -18724,6 +19633,52 @@
       "duration_seconds": 119.667,
       "codec": "h264",
       "validation": "Cached ffprobe result; SHA-256 unchanged"
+    },
+    {
+      "video": "DynScoopPour2D-o30-v0_planner_seed-1_after-fix.mp4",
+      "report": "DynScoopPour2D-o30-v0_planner_seed-1_after-fix.json",
+      "original": false,
+      "environment": "kinder/DynScoopPour2D-o30-v0",
+      "seed": 1,
+      "steps": 2889,
+      "outcome": "success",
+      "failure_kind": null,
+      "expected_outcome": "success",
+      "actual_outcome": "success",
+      "terminated": true,
+      "timed_out": false,
+      "max_steps": 7000,
+      "timeout_seconds": 600.0,
+      "recording": {
+        "video": "DynScoopPour2D-o30-v0_planner_seed-1_after-fix.mp4",
+        "fps": 60,
+        "stop_after_steps": null,
+        "outcome_matches_expected": true,
+        "computation_seconds": 20.38970293663442,
+        "elapsed_seconds": 186.23376003099838,
+        "timeout_seconds": 600.0,
+        "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+        "source": {
+          "report": "reports/dyn_scoop_pour_300_after.md",
+          "outcome": "success",
+          "timeout_seconds": 600.0
+        }
+      },
+      "poster": "DynScoopPour2D-o30-v0_planner_seed-1_after-fix.poster.jpg",
+      "sha256": "b48253aab1afddcce8562e1fa467dd79eafb39b30b3798c634de6970d20198b6",
+      "size_bytes": 1356088,
+      "mtime_ns": 1797887113080151918,
+      "valid": true,
+      "issues": [],
+      "frames": 3069,
+      "fps": 60.0,
+      "dimensions": [
+        640,
+        388
+      ],
+      "duration_seconds": 51.15,
+      "codec": "h264",
+      "validation": "ffprobe -count_frames"
     },
     {
       "video": "DynScoopPour2D-o50-v0_planner_seed-0.mp4",
@@ -18816,6 +19771,52 @@
       "duration_seconds": 119.667,
       "codec": "h264",
       "validation": "Cached ffprobe result; SHA-256 unchanged"
+    },
+    {
+      "video": "DynScoopPour2D-o50-v0_planner_seed-1_after-fix.mp4",
+      "report": "DynScoopPour2D-o50-v0_planner_seed-1_after-fix.json",
+      "original": false,
+      "environment": "kinder/DynScoopPour2D-o50-v0",
+      "seed": 1,
+      "steps": 3550,
+      "outcome": "success",
+      "failure_kind": null,
+      "expected_outcome": "success",
+      "actual_outcome": "success",
+      "terminated": true,
+      "timed_out": false,
+      "max_steps": 7000,
+      "timeout_seconds": 600.0,
+      "recording": {
+        "video": "DynScoopPour2D-o50-v0_planner_seed-1_after-fix.mp4",
+        "fps": 60,
+        "stop_after_steps": null,
+        "outcome_matches_expected": true,
+        "computation_seconds": 34.9413726030034,
+        "elapsed_seconds": 337.9938159729936,
+        "timeout_seconds": 600.0,
+        "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+        "source": {
+          "report": "reports/dyn_scoop_pour_300_after.md",
+          "outcome": "success",
+          "timeout_seconds": 600.0
+        }
+      },
+      "poster": "DynScoopPour2D-o50-v0_planner_seed-1_after-fix.poster.jpg",
+      "sha256": "f98148afc378327c3d109665f1f44c9fc1a03a492484790889e2ec9249935a0a",
+      "size_bytes": 2065269,
+      "mtime_ns": 1797887264842936972,
+      "valid": true,
+      "issues": [],
+      "frames": 3730,
+      "fps": 60.0,
+      "dimensions": [
+        640,
+        388
+      ],
+      "duration_seconds": 62.167,
+      "codec": "h264",
+      "validation": "ffprobe -count_frames"
     },
     {
       "video": "Dynamo3D-o1-v0_planner_seed-0.mp4",

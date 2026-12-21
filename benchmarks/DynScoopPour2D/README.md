@@ -1,80 +1,82 @@
 # DynScoopPour2D hook controller
 
-The `planner` agent uses the L-shaped hook to scoop batches of loose objects,
-carry them over the dividing wall, and pour them on the right. This is a
-feedback controller for the standard `kinder/DynScoopPour2D-o30-v0` layout.
+The `planner` agent uses the L-shaped hook to gather particles, carry them over
+the dividing wall, and pour them on the right. It supports all four registered
+variants: `o10`, `o20`, `o30`, and `o50`.
 
 ```bash
 source .venv/bin/activate
-kinder-bench --env kinder/DynScoopPour2D-o30-v0 --agent planner --render --episodes 1 --seed 0 --max-steps 2500 --fps 60
-kinder-bench --env kinder/DynScoopPour2D-o30-v0 --agent planner --seeds 0 1 10 14 --max-steps 2500 --workers 2
+kinder-bench --env kinder/DynScoopPour2D-o30-v0 --agent planner --render --episodes 1 --seed 1 --max-steps 7000 --fps 60
+env -u DISPLAY OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 kinder-bench --env DynScoopPour2D --agent planner --episodes 300 --workers 20 --max-steps 7000 --timeout 600
 ```
-
-The action budget is much larger than the original 100-action random baseline.
-A scoop cycle includes approach, grasp, gather, lift, slow transport, and pour;
-multiple cycles may be needed. Space pauses/resumes the viewer and N steps once.
 
 ## Task and method
 
-The benchmark contains 15 circles and 15 squares. Success requires at least
-15 particles to have x > 1.75, y < 0.75, and squared linear speed < 0.0001.
-Merely throwing particles across the wall does not satisfy this condition.
+Each variant contains equal numbers of circles and squares. Success requires
+at least half of the particles to have x > 1.75, y < 0.75, and squared linear
+speed < 0.0001. The targets are respectively 5, 10, 15, and 25 settled particles.
 
 The controller approaches the hook's upper endpoint and closes the fingers.
-For hooks too close to the right wall, it first uses physical friction between
-the robot base and the horizontal hook bar to drag the tool left. It checks the
-observed attachment flag before entering its scoop cycle, and returns to the
-grasp routine if attachment is lost.
+When the hook starts too close to the right wall, physical contact between the
+robot base and the horizontal hook bar drags the tool left. After a stroke,
+the policy checks the hook’s observed movement. If it moved left by less than
+0.02 units, a hook still next to the wall receives an angled grasp supported by
+the wall. The robot places it in open space and releases/regrasps it in the normal
+carrying pose. The wall approach references the fixed wall and floor and starts
+closing during the final approach, preventing contact from repeatedly moving its
+own target. Other stalled contacts use a different offset and height; useful
+contacts are retained. This avoids repeating a failed contact or forcing the
+tool through the floor. The robot then
+moves to an overhead waypoint with x ≤ 2.6 before completing the grasp approach.
+This leaves room for the extended arm and gripper to turn downward. Previously,
+the robot tried this turn at the hook's x coordinate and jammed against the wall.
+The actual robot also completes any accumulated turn into the canonical angle
+range before descending to grasp; a waypoint timeout cannot skip that turn.
 
-A shallow forward tilt makes the hook a ramp during gathering. Tilting the
-open edge upward during lift and transport retains particles. Rightward carry
-is deliberately slower than the maximum action rate; an ordinary maximum-speed
-translation spills much of the load. The hook then tilts over the right side to
-pour. Target robot positions are recalculated from the observed hook-to-robot
-transform every action. Once at least 15 particles are below y = 0.75 on the
-right, the controller holds still so gravity and damping can settle them.
+The observed attachment flag controls entry into the scoop cycle. Losing the
+hook returns the policy to its grasp routine. A shallow forward tilt makes the
+hook a ramp during gathering. Raising the open lip retains particles while the
+hook lifts and travels slowly over the divider. It then turns to pour on the
+right. The floor sweep also extends far enough for its lip to reach x = 0.02, collecting
+particles that the previous sweep left against the left boundary. Floor sweeps
+move slowly to avoid large impulses through dense piles. Before each pass, the
+planner locates the leftmost remaining particle and adjusts where it lifts the
+scoop. This avoids empty trips when particles remain near the divider. Close to
+that wall, it lifts vertically before tilting for transport. Larger variants
+can require several scoop cycles. Target robot positions
+are recalculated from the observed hook-to-robot transform on every action.
+Once enough particles are on the right below y = 0.75, the robot holds still
+while gravity and damping settle them.
 
-The policy only uses observations and action-space bounds. It does not access
-the evaluated environment, modify physical state, or store scene-specific paths.
-The waypoints use the standard room, wall, and tool dimensions. They are not a
-general motion planner, and friction-sensitive initial tool poses can still
-cause a timeout. Each waypoint has a finite retry budget, and the evaluator
-bounds the total episode length. Successful episodes need not move all 30 objects.
+The policy uses observations and action-space bounds. It does not access the
+evaluated environment, change physical state, or use the seed to choose actions.
+The waypoints use the standard room and tool dimensions. Waypoints use bounded retries, and the evaluator also bounds any required
+full rotation and the whole episode.
 
 ## Validation
 
-The measured final-policy report is
-[results/planner/DynScoopPour2D-o30-v0.json](results/planner/DynScoopPour2D-o30-v0.json).
-It uses seeds 0, 1, 10, 14 and a 2,500-action limit. Original random reports are
-preserved; their 100-action budget is not directly comparable.
-
-The final controller succeeded on **2 of 4 scenes (50%)**. Seeds 0 and 10
-finished in 1,204 and 1,175 actions. Seeds 1 and 14 reached the 2,500-action
-limit; both start with the hook close to the right wall. The preparation
-maneuver is not yet reliable enough for those initial placements. The mean
-episode length is 1,844.75 actions, including the two timeouts. This is a small
-validation sample, not a general success-rate estimate.
-
-KinDER 0.2.5 computes this environment's terminal flag from the previous
-observation before refreshing the current physics observation. A terminal flag
-can therefore accompany fewer than 15 currently settled particles. The saved
-report separately records physical counts after 100 additional policy actions
-following each successful episode, including the minimum count over the last
-20 continuation frames. These extra verification actions are excluded from
-the ordinary episode reward and length.
-
-After continuation, seed 0 has 17 settled particles and seed 10 has 16, all
-inside the room. These counts also hold throughout the last 20 continuation
-frames. Both unsuccessful scenes have zero transferred particles at timeout.
-
-Tests check lost-attachment recovery, failed-grasp retries, the settling hold,
-and a complete physical scoop/pour episode:
-actions stay within bounds, observations are unchanged, the hook is actually
-grasped, and at least 15 particles finish settled on the right inside the room
-after 100 continuation actions. The test requires both benchmark termination
-and independently verified physical completion.
+The current full-suite evaluation is documented in
+[the 300-seed report](../../reports/dyn_scoop_pour_300_after.md), with
+[per-episode results](../../reports/dyn_scoop_pour_300_after.json) and planner
+provenance. It runs seeds 0–299 in every variant with 7,000 actions and a
+600-second scene deadline. The retained planner solves 298/300 o10 scenes and
+300/300 in each other variant. All 566 historical failures recovered, but o10
+seeds 79 and 194 are new failures at the 7,000-action limit. Those regressions
+are recorded in the report. The
+[original 300-seed report](../../reports/planner_results_300.md) is preserved.
+The older four-seed, 2,500-action o30 report under `results/planner/` is historical.
 
 ```bash
-python -m unittest benchmarks.DynScoopPour2D.test_planner -v
-python -m benchmarks.DynScoopPour2D.validate_planner
+env -u DISPLAY OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m unittest benchmarks.DynScoopPour2D.test_planner -v
 ```
+
+Tests cover lost-attachment recovery, grasp retries, the settling hold, a full
+physical scoop/pour episode, dense-pile sweeps, adaptive pickup near the divider, adaptive recovery from stalled contact, and wall-adjacent tool recovery for the same
+formerly failing seed in all four variants. They check action bounds, unchanged
+observations, real hook attachment, and actual environment termination.
+
+KinDER computes its terminal flag from the previous observation before
+refreshing the current physics observation. The physical regressions therefore
+continue for 100 actions after termination and independently check that enough
+particles have settled on the right inside the room. Those extra verification
+actions are excluded from ordinary benchmark rewards and episode lengths.

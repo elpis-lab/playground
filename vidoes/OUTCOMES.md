@@ -21,7 +21,7 @@ These are current rerun outcomes. The earlier three-seed evaluation remains 31 f
 
 ## After fix — same-seed comparisons
 
-**7 validated comparison(s).** Each pair preserves the historical failure and shows a new environment success for the exact same variant and seed. The ordinary success column remains separate. Historical failed-seed lists are unchanged.
+**11 validated comparison(s).** Each pair preserves the historical failure and shows a new environment success for the exact same variant and seed. The ordinary success column remains separate. Historical failed-seed lists are unchanged.
 
 | Variant | Seed | Historical failure — preserved | After fix — same seed | Updated evaluation |
 | --- | ---: | --- | --- | --- |
@@ -32,6 +32,10 @@ These are current rerun outcomes. The earlier three-seed evaluation remains 31 f
 | [DynPushPullHook2D-o0-v0](outcomes.html#dynpushpullhook2d-o0-v0) | 54 | [Old failure · 7,000 actions](DynPushPullHook2D-o0-v0_planner_seed-54.mp4) | [New success · 314 actions](DynPushPullHook2D-o0-v0_planner_seed-54_after-fix.mp4) | [Evaluation after the fix](../reports/dyn_push_pull_hook_300_after.md) |
 | [DynPushPullHook2D-o1-v0](outcomes.html#dynpushpullhook2d-o1-v0) | 19 | [Old failure · 7,000 actions](DynPushPullHook2D-o1-v0_planner_seed-19.mp4) | [New success · 315 actions](DynPushPullHook2D-o1-v0_planner_seed-19_after-fix.mp4) | [Evaluation after the fix](../reports/dyn_push_pull_hook_300_after.md) |
 | [DynPushPullHook2D-o5-v0](outcomes.html#dynpushpullhook2d-o5-v0) | 13 | [Old failure · 7,000 actions](DynPushPullHook2D-o5-v0_planner_seed-13.mp4) | [New success · 1,135 actions](DynPushPullHook2D-o5-v0_planner_seed-13_after-fix.mp4) | [Evaluation after the fix](../reports/dyn_push_pull_hook_300_after.md) |
+| [DynScoopPour2D-o10-v0](outcomes.html#dynscooppour2d-o10-v0) | 1 | [Old failure · 7,000 actions](DynScoopPour2D-o10-v0_planner_seed-1.mp4) | [New success · 2,166 actions](DynScoopPour2D-o10-v0_planner_seed-1_after-fix.mp4) | [Evaluation after the fix](../reports/dyn_scoop_pour_300_after.md) |
+| [DynScoopPour2D-o20-v0](outcomes.html#dynscooppour2d-o20-v0) | 1 | [Old failure · 7,000 actions](DynScoopPour2D-o20-v0_planner_seed-1.mp4) | [New success · 2,866 actions](DynScoopPour2D-o20-v0_planner_seed-1_after-fix.mp4) | [Evaluation after the fix](../reports/dyn_scoop_pour_300_after.md) |
+| [DynScoopPour2D-o30-v0](outcomes.html#dynscooppour2d-o30-v0) | 1 | [Old failure · 7,000 actions](DynScoopPour2D-o30-v0_planner_seed-1.mp4) | [New success · 2,889 actions](DynScoopPour2D-o30-v0_planner_seed-1_after-fix.mp4) | [Evaluation after the fix](../reports/dyn_scoop_pour_300_after.md) |
+| [DynScoopPour2D-o50-v0](outcomes.html#dynscooppour2d-o50-v0) | 1 | [Old failure · 7,000 actions](DynScoopPour2D-o50-v0_planner_seed-1.mp4) | [New success · 3,550 actions](DynScoopPour2D-o50-v0_planner_seed-1_after-fix.mp4) | [Evaluation after the fix](../reports/dyn_scoop_pour_300_after.md) |
 
 ## Coverage gaps
 

@@ -1,0 +1,30 @@
+{
+  "kinder/DynScoopPour2D-o10-v0": {
+    "strategy": "Grasp the L-shaped hook, scoop batches of the 10 particles, lift with the open lip tilted upward, carry slowly over the divider, and pour. Repeat until at least 5 particles settle on the right.",
+    "previous_failure": "The tool could stay pinned beside the right wall during preparation, or the extended arm could jam during the turn into a grasp. A fixed floor sweep also missed particles left near the boundaries and could repeat empty scoop cycles.",
+    "fix": "Recover a stalled wall contact with an angled supported grasp, move the hook into open space, and regrasp it normally. Turn with clearance above the room before approaching. Use a slower floor sweep, choose the pickup position from the remaining particles, and lift vertically beside the divider.",
+    "validation": "298/300 seeds solved; 146/146 historical failures recovered; 2 new failures; 0 errors and 0 timeouts. Remaining failing seeds: 79, 194.",
+    "report": "reports/dyn_scoop_pour_300_after.md"
+  },
+  "kinder/DynScoopPour2D-o20-v0": {
+    "strategy": "Grasp the L-shaped hook, scoop batches of the 20 particles, lift with the open lip tilted upward, carry slowly over the divider, and pour. Repeat until at least 10 particles settle on the right.",
+    "previous_failure": "The tool could stay pinned beside the right wall during preparation, or the extended arm could jam during the turn into a grasp. A fixed floor sweep also missed particles left near the boundaries and could repeat empty scoop cycles.",
+    "fix": "Recover a stalled wall contact with an angled supported grasp, move the hook into open space, and regrasp it normally. Turn with clearance above the room before approaching. Use a slower floor sweep, choose the pickup position from the remaining particles, and lift vertically beside the divider.",
+    "validation": "300/300 seeds solved; 145/145 historical failures recovered; 0 new failures; 0 errors and 0 timeouts. Remaining failing seeds: none.",
+    "report": "reports/dyn_scoop_pour_300_after.md"
+  },
+  "kinder/DynScoopPour2D-o30-v0": {
+    "strategy": "Grasp the L-shaped hook, scoop batches of the 30 particles, lift with the open lip tilted upward, carry slowly over the divider, and pour. Repeat until at least 15 particles settle on the right.",
+    "previous_failure": "The tool could stay pinned beside the right wall during preparation, or the extended arm could jam during the turn into a grasp. A fixed floor sweep also missed particles left near the boundaries and could repeat empty scoop cycles.",
+    "fix": "Recover a stalled wall contact with an angled supported grasp, move the hook into open space, and regrasp it normally. Turn with clearance above the room before approaching. Use a slower floor sweep, choose the pickup position from the remaining particles, and lift vertically beside the divider.",
+    "validation": "300/300 seeds solved; 138/138 historical failures recovered; 0 new failures; 0 errors and 0 timeouts. Remaining failing seeds: none.",
+    "report": "reports/dyn_scoop_pour_300_after.md"
+  },
+  "kinder/DynScoopPour2D-o50-v0": {
+    "strategy": "Grasp the L-shaped hook, scoop batches of the 50 particles, lift with the open lip tilted upward, carry slowly over the divider, and pour. Repeat until at least 25 particles settle on the right.",
+    "previous_failure": "The tool could stay pinned beside the right wall during preparation, or the extended arm could jam during the turn into a grasp. A fixed floor sweep also missed particles left near the boundaries and could repeat empty scoop cycles.",
+    "fix": "Recover a stalled wall contact with an angled supported grasp, move the hook into open space, and regrasp it normally. Turn with clearance above the room before approaching. Use a slower floor sweep, choose the pickup position from the remaining particles, and lift vertically beside the divider.",
+    "validation": "300/300 seeds solved; 137/137 historical failures recovered; 0 new failures; 0 errors and 0 timeouts. Remaining failing seeds: none.",
+    "report": "reports/dyn_scoop_pour_300_after.md"
+  }
+}

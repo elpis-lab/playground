@@ -1,0 +1,56 @@
+{
+  "environment": "kinder/DynScoopPour2D-o10-v0",
+  "kindergarden": "0.2.5",
+  "agent": "planner",
+  "first_seed": 1,
+  "seeds": [
+    1
+  ],
+  "max_steps": 7000,
+  "workers": 1,
+  "summary": {
+    "episodes": 1,
+    "average_reward": -2166.0,
+    "reward_std": 0.0,
+    "success_rate": 1.0,
+    "average_steps": 2166.0
+  },
+  "episodes": [
+    {
+      "seed": 1,
+      "reward": -2166.0,
+      "steps": 2166,
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false
+    }
+  ],
+  "expected_outcome": "success",
+  "actual_outcome": "success",
+  "recording": {
+    "video": "DynScoopPour2D-o10-v0_planner_seed-1_after-fix.mp4",
+    "fps": 60,
+    "stop_after_steps": null,
+    "outcome_matches_expected": true,
+    "computation_seconds": 10.364203263656236,
+    "elapsed_seconds": 83.55921329202829,
+    "timeout_seconds": 600.0,
+    "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+    "source": {
+      "report": "reports/dyn_scoop_pour_300_after.md",
+      "outcome": "success",
+      "timeout_seconds": 600.0
+    }
+  },
+  "timeout_seconds": 600.0,
+  "planner_provenance": {
+    "source": "benchmarks/DynScoopPour2D/planner_agent.py",
+    "sha256": "b2c0c9c2ee09eac266bd5ebbac81aea64b9e8123172107c2d715ac7fc6db07f2",
+    "evaluation_report": "reports/dyn_scoop_pour_300_after.md"
+  },
+  "comparison": {
+    "before_video": "DynScoopPour2D-o10-v0_planner_seed-1.mp4",
+    "before_video_sha256": "aa4a00f60a6b5b996da4d94472059442d16b749911d133d9bd7257a2c0ab63ff",
+    "evaluation_report": "reports/dyn_scoop_pour_300_after.md"
+  }
+}

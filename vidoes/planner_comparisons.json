@@ -42,6 +42,30 @@
       "before_video": "DynPushPullHook2D-o5-v0_planner_seed-13.mp4",
       "after_video": "DynPushPullHook2D-o5-v0_planner_seed-13_after-fix.mp4",
       "evaluation_report": "reports/dyn_push_pull_hook_300_after.md"
+    },
+    {
+      "environment": "kinder/DynScoopPour2D-o10-v0",
+      "before_video": "DynScoopPour2D-o10-v0_planner_seed-1.mp4",
+      "after_video": "DynScoopPour2D-o10-v0_planner_seed-1_after-fix.mp4",
+      "evaluation_report": "reports/dyn_scoop_pour_300_after.md"
+    },
+    {
+      "environment": "kinder/DynScoopPour2D-o20-v0",
+      "before_video": "DynScoopPour2D-o20-v0_planner_seed-1.mp4",
+      "after_video": "DynScoopPour2D-o20-v0_planner_seed-1_after-fix.mp4",
+      "evaluation_report": "reports/dyn_scoop_pour_300_after.md"
+    },
+    {
+      "environment": "kinder/DynScoopPour2D-o30-v0",
+      "before_video": "DynScoopPour2D-o30-v0_planner_seed-1.mp4",
+      "after_video": "DynScoopPour2D-o30-v0_planner_seed-1_after-fix.mp4",
+      "evaluation_report": "reports/dyn_scoop_pour_300_after.md"
+    },
+    {
+      "environment": "kinder/DynScoopPour2D-o50-v0",
+      "before_video": "DynScoopPour2D-o50-v0_planner_seed-1.mp4",
+      "after_video": "DynScoopPour2D-o50-v0_planner_seed-1_after-fix.mp4",
+      "evaluation_report": "reports/dyn_scoop_pour_300_after.md"
     }
   ]
 }

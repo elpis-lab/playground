@@ -72,3 +72,105 @@ class ScoopPlannerTests(unittest.TestCase):
         self.assertGreaterEqual(len(settled), 15)
         self.assertTrue(all(-.1 < state.get(obj,'x') < 3.6 and -.1 < state.get(obj,'y') < 3.1
                             for obj in settled))
+
+    def test_wall_adjacent_tool_is_recovered_in_every_variant(self):
+        # This scene previously jammed the extended arm against the right wall
+        # after the friction drag, before it could grasp the hook. The same
+        # geometry occurs in all four particle-count variants.
+        for count in (10, 20, 30, 50):
+            with self.subTest(particles=count):
+                self._check_seeded_physical_transfer(count, 1)
+
+    def test_sweep_collects_particles_at_the_left_boundary(self):
+        # The old sweep stopped with its lip at x=0.1. This scene transferred
+        # only three of ten particles and repeated empty scoops for 7,000
+        # actions; the longer sweep reaches the left-wall pile.
+        self._check_seeded_physical_transfer(10, 62)
+
+    def test_sweep_avoids_ejecting_a_dense_particle_pile(self):
+        self._check_seeded_physical_transfer(20, 51)
+
+    def test_pickup_follows_particles_left_near_the_divider(self):
+        self._check_seeded_physical_transfer(10, 293)
+
+    def test_preparation_changes_contact_after_no_observed_progress(self):
+        self.agent._prepare(np.array([3.35, 0., -np.pi / 2]))
+        first_contact = self.agent.preparation[1].copy()
+        self.agent._prepare(np.array([3.35, 0., -np.pi / 2]))
+        self.assertFalse(np.array_equal(first_contact, self.agent.preparation[1]))
+        alternative = self.agent.prep_contact_index
+        self.agent._prepare(np.array([3.27, 0., -np.pi / 2]))
+        self.assertEqual(alternative, self.agent.prep_contact_index)
+
+    def test_stalled_wall_contact_recovers_and_completes_transfer(self):
+        self._check_seeded_physical_transfer(30, 70)
+
+    def test_wall_supported_grasp_repositions_then_regrasps_the_hook(self):
+        self._check_seeded_physical_transfer(50, 196, require_regrasp=True)
+
+    def test_open_wall_grasp_does_not_push_the_tool_out_of_the_room(self):
+        self._check_seeded_physical_transfer(20, 75)
+
+    def test_actual_angle_is_corrected_before_a_timed_out_approach_advances(self):
+        state = self.env.observation_space.devectorize(self.obs)
+        robot = state.get_object_from_name('robot')
+        for name, value in [('x', 2.6), ('y', 2.3), ('theta', -5 * np.pi / 2),
+                            ('arm_joint', .4), ('finger_gap', .25)]:
+            state.set(robot, name, value)
+        self.agent.ticks = self.agent.WAYPOINT_TIMEOUT
+        with patch.object(self.agent.observation_space, 'devectorize', return_value=state):
+            action = self.agent.act(self.obs, {})
+        self.assertGreater(action[2], 0.)
+        self.assertEqual(self.agent.phase, 0)
+        self.assertTrue(self.env.action_space.contains(action))
+
+    def _check_seeded_physical_transfer(self, count, seed, *, require_regrasp=False):
+        env = kinder.make(f'kinder/DynScoopPour2D-o{count}-v0',
+                          max_episode_steps=7000)
+        try:
+            observation, info = env.reset(seed=seed)
+            agent = Agent(observation_space=env.observation_space,
+                          action_space=env.action_space, seed=seed)
+            grasped = False
+            previous_held = False
+            grasp_count = 0
+            repositioned = False
+            for _ in range(7000):
+                original = observation.copy()
+                action = agent.act(observation, info)
+                self.assertTrue(env.action_space.contains(action))
+                np.testing.assert_array_equal(original, observation)
+                observation, _, terminated, truncated, info = env.step(action)
+                state = env.observation_space.devectorize(observation)
+                hook = state.get_object_from_name('hook')
+                held = state.get(hook, 'held') > .5
+                grasped |= held
+                grasp_count += int(held and not previous_held)
+                previous_held = held
+                repositioned |= agent.regrasp_stage is not None
+                self.assertGreater(state.get(hook, 'y'), -.1)
+                if terminated or truncated:
+                    break
+            self.assertTrue(grasped)
+            self.assertTrue(terminated)
+            self.assertFalse(truncated)
+            if require_regrasp:
+                self.assertTrue(repositioned)
+                self.assertGreaterEqual(grasp_count, 2)
+            # Check the actual settled state after the environment's
+            # one-observation delay in computing its terminal flag.
+            for _ in range(100):
+                action = agent.act(observation, info)
+                self.assertTrue(env.action_space.contains(action))
+                observation, _, _, _, info = env.step(action)
+            state = env.observation_space.devectorize(observation)
+            settled = [obj for obj in state if obj.name.startswith('small_')
+                       and state.get(obj, 'x') > 1.75
+                       and state.get(obj, 'y') < .75
+                       and state.get(obj, 'vx')**2 + state.get(obj, 'vy')**2 < 1e-4]
+            self.assertGreaterEqual(len(settled), count // 2)
+            self.assertTrue(all(-.1 < state.get(obj, 'x') < 3.6
+                                and -.1 < state.get(obj, 'y') < 3.1
+                                for obj in settled))
+        finally:
+            env.close()
