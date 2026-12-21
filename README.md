@@ -45,6 +45,39 @@ When using OpenBLAS on Ubuntu with `liblapack.a` in `/usr/lib/x86_64-linux-gnu`,
 export `LAPACK_DIR=/usr/lib/x86_64-linux-gnu`. Run the first episode with one
 worker so the initial build and downloads finish before parallel use.
 
+## Benchmark all planners
+
+From the repository root, run every implemented planner on the same seeds
+and write [planner_results.md](planner_results.md).
+
+```bash
+source .venv/bin/activate
+kinder-bench --all-planners --num-seeds 10 --workers 4
+```
+
+The command discovers `planner_agent.py` files and `planner_agent/` packages
+under `benchmarks/`. It skips random-only folders. Each current planner runs
+on its documented variant. For a new planner, set `benchmark_env_id` on its
+`Agent` class to target one variant. Without that attribute, the suite runs
+every registered variant in that family.
+
+The defaults are 10 seeds starting at 0, one worker and a limit of 1,000
+actions per episode. Workers split the seeds within each benchmark.
+`--episodes` is an alias for `--num-seeds`. Use `--seeds 3 7 42` for an
+explicit list, or change the starting seed, action limit and report path.
+
+```bash
+kinder-bench --all-planners --seed 100 --num-seeds 50 --workers 8 \
+    --max-steps 100 --output reports/planners-100-149.md
+```
+
+The report updates after each family and replaces the file at the selected
+path. It shows completed runs, successes, success rates and average steps
+including timeouts. Click a benchmark name to see the task, observation
+fields, action definitions and any unsolved seeds. A missing backend or a
+planner error appears in the report and sets a nonzero exit status after the
+remaining benchmarks finish. The suite leaves the per-variant JSON files alone.
+
 ## Create an agent
 
 ```bash

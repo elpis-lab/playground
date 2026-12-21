@@ -21,6 +21,8 @@ class World(BaseWorld):
 
 
 class Agent:
+    benchmark_env_id = "kinder/Obstruction2D-o2-v0"
+
     def __init__(self, *, observation_space, action_space, seed):
         self.observation_space = observation_space
         self.action_space = action_space

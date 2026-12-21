@@ -15,6 +15,8 @@ ROBOT_FEATURES = ("x", "y", "theta", "arm_joint", "finger_gap")
 class Agent:
     """Use the closed fingers as a pusher, tracking the moving block."""
 
+    benchmark_env_id = "kinder/DynObstruction2D-o2-v0"
+
     def __init__(self, *, observation_space, action_space, seed: int):
         self.observation_space = observation_space
         self.action_space = action_space

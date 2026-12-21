@@ -71,6 +71,36 @@ def _print_progress(result, index, episodes):
     )
 
 
+def run_episode(env, agent_class, seed, max_steps, viewer=None):
+    """Run one seed with a fresh agent in an open KinDER environment."""
+    observation, info = env.reset(seed=seed)
+    agent = agent_class(
+        observation_space=env.observation_space,
+        action_space=env.action_space,
+        seed=seed,
+    )
+    total_reward = 0.0
+    if viewer is not None:
+        viewer.draw(env.render(), seed=seed, step=0, total_reward=0.0)
+    for step in range(1, max_steps + 1):
+        if viewer is not None:
+            viewer.wait_for_step()
+        action = agent.act(observation, info)
+        if not env.action_space.contains(action):
+            raise ValueError(f"Invalid action at seed {seed}, step {step}: {action}")
+        observation, reward, terminated, truncated, info = env.step(action)
+        total_reward += float(reward)
+        if viewer is not None:
+            viewer.draw(
+                env.render(), seed=seed, step=step, total_reward=total_reward
+            )
+        if terminated or truncated:
+            break
+    return EpisodeResult(
+        seed, total_reward, step, bool(terminated), bool(truncated)
+    )
+
+
 def evaluate(
     agent_class, *, episodes=10, max_steps=1000, seed=0, progress=True,
     workers=1, seeds=None, env_id=ENV_ID, render=False, fps=20, paused=False, describe=None,
@@ -95,7 +125,7 @@ def evaluate(
     if workers > 1:
         # Each process owns its environment and agent. Seeds and result order match
         # sequential evaluation, regardless of scheduling.
-        run_episode = partial(
+        evaluate_seed = partial(
             _evaluate_one, agent_class=agent_class, max_steps=max_steps, env_id=env_id,
             description_seed=episode_seeds[0] if describe else None,
         )
@@ -104,7 +134,7 @@ def evaluate(
             max_workers=min(workers, episodes),
             mp_context=multiprocessing.get_context("spawn"),
         ) as pool:
-            for index, result in enumerate(pool.map(run_episode, episode_seeds)):
+            for index, result in enumerate(pool.map(evaluate_seed, episode_seeds)):
                 results.append(result)
                 if progress:
                     _print_progress(result, index, episodes)
@@ -120,32 +150,7 @@ def evaluate(
         if render:
             viewer = Viewer(env_id, fps=fps, paused=paused)
         for index, episode_seed in enumerate(episode_seeds):
-            observation, info = env.reset(seed=episode_seed)
-            agent = agent_class(
-                observation_space=env.observation_space,
-                action_space=env.action_space,
-                seed=episode_seed,
-            )
-            total_reward = 0.0
-            if viewer is not None:
-                viewer.draw(env.render(), seed=episode_seed, step=0, total_reward=0.0)
-            for step in range(1, max_steps + 1):
-                if viewer is not None:
-                    viewer.wait_for_step()
-                action = agent.act(observation, info)
-                if not env.action_space.contains(action):
-                    raise ValueError(f"Invalid action at seed {episode_seed}, step {step}: {action}")
-                observation, reward, terminated, truncated, info = env.step(action)
-                total_reward += float(reward)
-                if viewer is not None:
-                    viewer.draw(
-                        env.render(), seed=episode_seed, step=step, total_reward=total_reward
-                    )
-                if terminated or truncated:
-                    break
-            result = EpisodeResult(
-                episode_seed, total_reward, step, bool(terminated), bool(truncated)
-            )
+            result = run_episode(env, agent_class, episode_seed, max_steps, viewer)
             results.append(result)
             if progress:
                 _print_progress(result, index, episodes)

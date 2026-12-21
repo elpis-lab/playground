@@ -61,6 +61,8 @@ def plan(state):
 class Agent:
     """Track the next waypoint using observed joint positions and base pose."""
 
+    benchmark_env_id = "kinder/Packing3D-p2-v0"
+
     def __init__(self, *, observation_space, action_space, seed):
         self.observation_space = observation_space
         self.action_space = action_space

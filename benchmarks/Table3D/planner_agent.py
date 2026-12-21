@@ -42,6 +42,8 @@ def plan(state):
 class Agent:
     """Follow the pick waypoints with bounded base and arm movements."""
 
+    benchmark_env_id = "kinder/Table3D-o2-v0"
+
     def __init__(self, *, observation_space, action_space, seed):
         self.observation_space = observation_space
         self.action_space = action_space

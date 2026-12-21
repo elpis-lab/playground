@@ -57,6 +57,8 @@ PLACE = Posture(0.39368310, -0.75, 0.56741989, 0.00134606)
 class Agent:
     """Servo to each pickup, shelf approach, release, and withdrawal in turn."""
 
+    benchmark_env_id = "kinder/KinematicShelf3D-o3-v0"
+
     def __init__(self, *, observation_space, action_space, seed):
         self.observation_space = observation_space
         self.action_space = action_space

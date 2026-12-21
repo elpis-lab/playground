@@ -18,6 +18,8 @@ def _direction(angle):
 class Agent:
     """Line up with the handle, grasp it, and bring the block to the divider."""
 
+    benchmark_env_id = "kinder/DynPushPullHook2D-o1-v0"
+
     def __init__(self, *, observation_space, action_space, seed: int):
         self.observation_space = observation_space
         self.action_space = action_space

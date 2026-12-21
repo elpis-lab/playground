@@ -93,6 +93,8 @@ def plan(state):
 class Agent:
     """Track waypoints with bounded base and joint increments."""
 
+    benchmark_env_id = "kinder/Transport3D-o2-v0"
+
     def __init__(self, *, observation_space, action_space, seed):
         self.observation_space = observation_space
         self.action_space = action_space
