@@ -1,6 +1,6 @@
 """Visualize KinDER ClutteredRetrieval2D with a selected agent.
 
-Run: python cluttered_retrieval_demo.py
+Run: python -m benchmarks.ClutteredRetrieval2D.demo
 Controls: Space = pause/resume, N = single step, R = new scene, Esc = quit.
 The goal is to move the purple target block into the brown target region.
 """

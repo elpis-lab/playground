@@ -12,7 +12,7 @@ The [suite baselines](results/random/) cover all three variants at 100 steps.
 ## Planning agent
 
 ```bash
-evaluation_cluttered_retrieval --agent planner --workers 4 --output benchmarks/ClutteredRetrieval2D/results/planner.json
+kinder-bench --agent planner --workers 4 --output benchmarks/ClutteredRetrieval2D/results/planner.json
 python -m benchmarks.ClutteredRetrieval2D.demo --agent planner --seed 0
 ```
 
@@ -66,7 +66,7 @@ benchmark kept its exact scores.
 Run a separate set of scenes with:
 
 ```bash
-evaluation_cluttered_retrieval --agent planner --seed 10 --workers 4 --output benchmarks/ClutteredRetrieval2D/results/planner_unseen.json
+kinder-bench --agent planner --seed 10 --workers 4 --output benchmarks/ClutteredRetrieval2D/results/planner_unseen.json
 ```
 
 Run the evaluation and geometry regression tests with:

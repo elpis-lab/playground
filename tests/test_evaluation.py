@@ -7,9 +7,8 @@ import gymnasium as gym
 import numpy as np
 
 from benchmarks.ClutteredRetrieval2D.random_agent import Agent
-from evaluation_cluttered_retrieval import (
-    ENV_ID, EpisodeResult, evaluate, load_agent, main, summarize,
-)
+from kinder_benchmark.cli import main
+from kinder_benchmark.evaluation import ENV_ID, EpisodeResult, evaluate, load_agent, summarize
 
 
 class SmallEnv(gym.Env):
@@ -85,7 +84,7 @@ class EvaluationTests(unittest.TestCase):
 
     def test_command_defaults_to_ten_scenes(self):
         result = EpisodeResult(seed=0, reward=-1000.0, steps=1000, terminated=False, truncated=True)
-        with patch("sys.argv", ["evaluation_cluttered_retrieval", "--agent", "random"]), patch(
+        with patch("sys.argv", ["kinder-bench", "--agent", "random"]), patch(
             "kinder_benchmark.cli.evaluate", return_value=[result]
         ) as run, patch("builtins.print"):
             main()

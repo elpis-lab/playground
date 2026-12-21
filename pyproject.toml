@@ -14,10 +14,6 @@ all = ["kindergarden[prpl-kinematics]>=0.2.5"]
 
 [project.scripts]
 kinder-bench = "kinder_benchmark.cli:main"
-evaluation_cluttered_retrieval = "evaluation_cluttered_retrieval:main"
-
-[tool.setuptools]
-py-modules = ["evaluation_cluttered_retrieval"]
 
 [tool.setuptools.packages.find]
 include = ["kinder_benchmark", "benchmarks", "benchmarks.*"]

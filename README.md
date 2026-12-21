@@ -85,10 +85,10 @@ A time limit alone counts as truncation.
 Use `--seed 100 --episodes 10` for seeds 100–109 or `--seeds 96 232 249` for
 specific scenes. `--workers 4` parallelizes episodes within each variant.
 The default remains 10 episodes of up to 1,000 actions on
-`kinder/ClutteredRetrieval2D-o10-v0`. The original commands still work.
+`kinder/ClutteredRetrieval2D-o10-v0`.
 
 ```bash
-evaluation_cluttered_retrieval --agent planner --seeds 96 232 249
-python cluttered_retrieval_demo.py --paused --seed 42
+kinder-bench --agent planner --seeds 96 232 249
+python -m benchmarks.ClutteredRetrieval2D.demo --paused --seed 42
 python -m unittest discover -v
 ```
