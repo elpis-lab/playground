@@ -5,6 +5,7 @@ from math import cos, pi, sin, sqrt
 import numpy as np
 
 from benchmarks.DynObstruction2D.clear_surface import ClearSurfaceController
+from benchmarks.DynObstruction2D.obstructed_surface import ObstructedSurfaceController
 
 
 WORLD_WIDTH = 1 + sqrt(5)
@@ -30,6 +31,8 @@ class Agent:
         self.checked_scene = False
         self.clear_controller = None
         self.after_wall_transfer = False
+        self.obstructed_controller = None
+        self.recovery_after = 1500
 
     def _plan(self, x, width, goal):
         self.direction = np.sign(goal - x)
@@ -56,7 +59,86 @@ class Agent:
         robot = np.array([state.get(objects["robot"], f) for f in ROBOT_FEATURES])
         if not self.checked_scene:
             self.checked_scene = True
-            self.clear_controller = ClearSurfaceController.create(state, objects, self.action_space)
+            if any(name.startswith("obstruction") for name in objects):
+                obstacles = [obj for name, obj in objects.items()
+                             if name.startswith("obstruction")]
+                # One blocker can be retried quickly; larger piles need time
+                # for the original push and settling recovery to finish.
+                self.recovery_after = 300 if len(obstacles) == 1 else 1500
+                width = state.get(block, "width")
+                direction = 1 if goal >= x else -1
+                rear = (x if direction > 0 else WORLD_WIDTH - x) - width / 2
+                blockers = [
+                    obj for obj in obstacles
+                    if abs(state.get(obj, "x") - goal)
+                    < (width + state.get(obj, "width")) / 2 + .04
+                ]
+                pinned = any(
+                    state.get(obj, "width") < .25
+                    and (state.get(obj, "x") < .24
+                         or state.get(obj, "x") > WORLD_WIDTH - .24)
+                    for obj in blockers
+                )
+                pinned_wide = any(
+                    state.get(obj, "width") >= .25
+                    and state.get(obj, "height") > state.get(block, "height") + .08
+                    and (state.get(obj, "x") < .24
+                         or state.get(obj, "x") > WORLD_WIDTH - .24)
+                    for obj in blockers
+                )
+                pinned = pinned or any(
+                    state.get(obj, "width") >= .25
+                    and state.get(obj, "height") <= state.get(block, "height") + .08
+                    and (state.get(obj, "x") < .24
+                         or state.get(obj, "x") > WORLD_WIDTH - .24)
+                    for obj in blockers
+                )
+                # A .06-thick finger needs room between adjacent blocks.
+                # Retain the push when an eager grasp would hit a neighbor.
+                all_blocks = [block, *obstacles]
+                crowded = any(
+                    abs(state.get(a, "x") - state.get(b, "x"))
+                    - (state.get(a, "width") + state.get(b, "width")) / 2 < .06
+                    and (abs(goal - x) < .9
+                         or (min(goal, x) <= state.get(a, "x") <= max(goal, x)
+                             and min(goal, x) <= state.get(b, "x") <= max(goal, x)))
+                    for i, a in enumerate(all_blocks) for b in all_blocks[i + 1:]
+                )
+                available_corridor = (
+                    min(goal, x) - width / 2 > .55
+                    or max(goal, x) + width / 2 < WORLD_WIDTH - .55
+                )
+                forward_clearance = min([
+                    abs(state.get(obj, "x") - x)
+                    - (width + state.get(obj, "width")) / 2
+                    for obj in obstacles if direction * (state.get(obj, "x") - x) > 0
+                ] or [WORLD_WIDTH])
+                eager_clear = (
+                    width < .25 or (rear < .36 and forward_clearance > .2)
+                    or any(state.get(obj, "width") < .25 for obj in blockers)
+                )
+                # A low, broad target is stable under a push; a crowded
+                # grasp approach offers little benefit unless a taller
+                # wall-pinned obstruction explicitly requires clearing.
+                stable_push = state.get(block, "height") < .7 * width and any(
+                    abs(state.get(a, "x") - state.get(b, "x"))
+                    - (state.get(a, "width") + state.get(b, "width")) / 2 < .06
+                    for i, a in enumerate(all_blocks) for b in all_blocks[i + 1:]
+                )
+                eager_clear = (eager_clear and not crowded and not stable_push
+                               and (width < .25 or available_corridor))
+                # Finish a nearly complete placement with a small push;
+                # clearing the surrounding scene is unnecessary here.
+                near_finish = (abs(goal - x)
+                               < (state.get(objects["target_surface"], "width") - width) / 2 + .05)
+                if not pinned and not near_finish and (eager_clear or pinned_wide):
+                    self.obstructed_controller = ObstructedSurfaceController(self)
+            else:
+                self.clear_controller = ClearSurfaceController.create(state, objects, self.action_space)
+        if self.obstructed_controller is not None:
+            action = self.obstructed_controller.act(state, objects, robot, info)
+            self.phase = self.obstructed_controller.phase
+            return action
         if self.clear_controller is not None:
             action = self.clear_controller.act(state, objects, robot)
             self.phase = self.clear_controller.phase
@@ -71,6 +153,10 @@ class Agent:
             # pi. Avoid an unnecessary full turn while returning to the side.
             robot[2] = (robot[2] + pi) % (2 * pi) - pi
         self.steps += 1
+        if (self.steps == self.recovery_after and not getattr(self, "subtask", False)
+                and any(name.startswith("obstruction") for name in objects)):
+            self.obstructed_controller = ObstructedSurfaceController(self)
+            return self.obstructed_controller.act(state, objects, robot, info)
         if self.previous_x is not None and abs(x - self.previous_x) < .002:
             self.stationary_steps += 1
         else:
@@ -116,7 +202,8 @@ class Agent:
             # Reduce travel as the block nears the goal to limit overshoot.
             remaining = self.direction * (goal - x)
             # Back off at the goal so a tilted block can settle flat.
-            travel = -0.02 if remaining < 0.001 else min(0.05, remaining)
+            speed = .05
+            travel = -0.02 if remaining < 0.001 else min(speed, remaining)
             tx = rx + self.direction * travel
             target = [tx, self.push_height, self.heading, self.arm, GAP]
 

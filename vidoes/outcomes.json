@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-21T18:39:40.942378+00:00",
+  "generated_at_utc": "2026-12-21T20:55:42.096444+00:00",
   "comparison_manifest": {
     "source": "vidoes/planner_comparisons.json",
-    "sha256": "b706ad9a1be7900aff1cd53e36794d916ca0fd4e656b5e06e51b3b8efb2ea54e"
+    "sha256": "e6080b6e7a6029e75e013305be19e6c3651f521802cf205b01476123077d7a03"
   },
   "comparisons": [
     {
@@ -104,6 +104,303 @@
       "evaluation_report": "reports/dyn_obstruction_o0_300_after.md",
       "evaluation_report_sha256": "02707d0237ffa71ffe353adf206bd3a65c5694efbbe4e7a2955d791e1e62d05b",
       "evaluation_report_link": "../reports/dyn_obstruction_o0_300_after.md"
+    },
+    {
+      "environment": "kinder/DynObstruction2D-o1-v0",
+      "seed": 7,
+      "before": {
+        "video": "DynObstruction2D-o1-v0_planner_seed-7.mp4",
+        "report": "DynObstruction2D-o1-v0_planner_seed-7.json",
+        "original": false,
+        "environment": "kinder/DynObstruction2D-o1-v0",
+        "seed": 7,
+        "steps": 7000,
+        "outcome": "failure",
+        "failure_kind": "step_limit",
+        "expected_outcome": "failure",
+        "actual_outcome": "step_limit",
+        "terminated": false,
+        "timed_out": false,
+        "max_steps": 7000,
+        "timeout_seconds": 600.0,
+        "recording": {
+          "video": "DynObstruction2D-o1-v0_planner_seed-7.mp4",
+          "fps": 60,
+          "stop_after_steps": null,
+          "outcome_matches_expected": true,
+          "computation_seconds": 18.44614370027557,
+          "elapsed_seconds": 140.10502698202617,
+          "timeout_seconds": 600.0,
+          "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+          "source": {
+            "report": "reports/planner_results_300.md",
+            "outcome": "step_limit",
+            "timeout_seconds": 600.0
+          }
+        },
+        "poster": "DynObstruction2D-o1-v0_planner_seed-7.poster.jpg",
+        "sha256": "a98ffe205879b83ff24f96f426e14fefe0f2fcd48c460dc91bebaa75f0dbd388",
+        "size_bytes": 5252406,
+        "mtime_ns": 1797876108778625429,
+        "valid": true,
+        "issues": [],
+        "frames": 7180,
+        "fps": 60.0,
+        "dimensions": [
+          810,
+          588
+        ],
+        "duration_seconds": 119.667,
+        "codec": "h264",
+        "validation": "Cached ffprobe result; SHA-256 unchanged"
+      },
+      "after": {
+        "video": "DynObstruction2D-o1-v0_planner_seed-7_after-fix.mp4",
+        "report": "DynObstruction2D-o1-v0_planner_seed-7_after-fix.json",
+        "original": false,
+        "environment": "kinder/DynObstruction2D-o1-v0",
+        "seed": 7,
+        "steps": 237,
+        "outcome": "success",
+        "failure_kind": null,
+        "expected_outcome": "success",
+        "actual_outcome": "success",
+        "terminated": true,
+        "timed_out": false,
+        "max_steps": 7000,
+        "timeout_seconds": 600.0,
+        "recording": {
+          "video": "DynObstruction2D-o1-v0_planner_seed-7_after-fix.mp4",
+          "fps": 60,
+          "stop_after_steps": null,
+          "outcome_matches_expected": true,
+          "computation_seconds": 0.6934083593077958,
+          "elapsed_seconds": 5.4712832670193166,
+          "timeout_seconds": 600.0,
+          "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+          "source": {
+            "report": "reports/dyn_obstruction_remaining_300_after.md",
+            "outcome": "success",
+            "timeout_seconds": 600.0
+          }
+        },
+        "poster": "DynObstruction2D-o1-v0_planner_seed-7_after-fix.poster.jpg",
+        "sha256": "da70d88dd5f9df9aa74c3790147244d16d30978332020d313c77083583a35df1",
+        "size_bytes": 162838,
+        "mtime_ns": 1797886517996435943,
+        "valid": true,
+        "issues": [],
+        "frames": 417,
+        "fps": 60.0,
+        "dimensions": [
+          810,
+          588
+        ],
+        "duration_seconds": 6.95,
+        "codec": "h264",
+        "validation": "ffprobe -count_frames"
+      },
+      "evaluation_report": "reports/dyn_obstruction_remaining_300_after.md",
+      "evaluation_report_sha256": "65f0926146ad600b98713f28fc6980ce486deeb97f570af925b0442455cff04e",
+      "evaluation_report_link": "../reports/dyn_obstruction_remaining_300_after.md"
+    },
+    {
+      "environment": "kinder/DynObstruction2D-o2-v0",
+      "seed": 10,
+      "before": {
+        "video": "DynObstruction2D-o2-v0_planner_seed-10.mp4",
+        "report": "DynObstruction2D-o2-v0_planner_seed-10.json",
+        "original": false,
+        "environment": "kinder/DynObstruction2D-o2-v0",
+        "seed": 10,
+        "steps": 7000,
+        "outcome": "failure",
+        "failure_kind": "step_limit",
+        "expected_outcome": "failure",
+        "actual_outcome": "step_limit",
+        "terminated": false,
+        "timed_out": false,
+        "max_steps": 7000,
+        "timeout_seconds": 600.0,
+        "recording": {
+          "video": "DynObstruction2D-o2-v0_planner_seed-10.mp4",
+          "fps": 60,
+          "stop_after_steps": null,
+          "outcome_matches_expected": true,
+          "computation_seconds": 18.45949676411692,
+          "elapsed_seconds": 146.14166919596028,
+          "timeout_seconds": 600.0,
+          "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+          "source": {
+            "report": "reports/planner_results_300.md",
+            "outcome": "step_limit",
+            "timeout_seconds": 600.0
+          }
+        },
+        "poster": "DynObstruction2D-o2-v0_planner_seed-10.poster.jpg",
+        "sha256": "8d46af346d25041f902252bb3df9919b41d2d665f9694ce36773f40ae21ac108",
+        "size_bytes": 4834963,
+        "mtime_ns": 1797876115069822728,
+        "valid": true,
+        "issues": [],
+        "frames": 7180,
+        "fps": 60.0,
+        "dimensions": [
+          810,
+          588
+        ],
+        "duration_seconds": 119.667,
+        "codec": "h264",
+        "validation": "Cached ffprobe result; SHA-256 unchanged"
+      },
+      "after": {
+        "video": "DynObstruction2D-o2-v0_planner_seed-10_after-fix.mp4",
+        "report": "DynObstruction2D-o2-v0_planner_seed-10_after-fix.json",
+        "original": false,
+        "environment": "kinder/DynObstruction2D-o2-v0",
+        "seed": 10,
+        "steps": 172,
+        "outcome": "success",
+        "failure_kind": null,
+        "expected_outcome": "success",
+        "actual_outcome": "success",
+        "terminated": true,
+        "timed_out": false,
+        "max_steps": 7000,
+        "timeout_seconds": 600.0,
+        "recording": {
+          "video": "DynObstruction2D-o2-v0_planner_seed-10_after-fix.mp4",
+          "fps": 60,
+          "stop_after_steps": null,
+          "outcome_matches_expected": true,
+          "computation_seconds": 0.5445642807753757,
+          "elapsed_seconds": 4.688128048030194,
+          "timeout_seconds": 600.0,
+          "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+          "source": {
+            "report": "reports/dyn_obstruction_remaining_300_after.md",
+            "outcome": "success",
+            "timeout_seconds": 600.0
+          }
+        },
+        "poster": "DynObstruction2D-o2-v0_planner_seed-10_after-fix.poster.jpg",
+        "sha256": "5d013d9212b3e2a5110bd711c722038434d335dc559cddf401b8ae1e3881d03c",
+        "size_bytes": 150950,
+        "mtime_ns": 1797886517210411301,
+        "valid": true,
+        "issues": [],
+        "frames": 352,
+        "fps": 60.0,
+        "dimensions": [
+          810,
+          588
+        ],
+        "duration_seconds": 5.867,
+        "codec": "h264",
+        "validation": "ffprobe -count_frames"
+      },
+      "evaluation_report": "reports/dyn_obstruction_remaining_300_after.md",
+      "evaluation_report_sha256": "65f0926146ad600b98713f28fc6980ce486deeb97f570af925b0442455cff04e",
+      "evaluation_report_link": "../reports/dyn_obstruction_remaining_300_after.md"
+    },
+    {
+      "environment": "kinder/DynObstruction2D-o3-v0",
+      "seed": 7,
+      "before": {
+        "video": "DynObstruction2D-o3-v0_planner_seed-7.mp4",
+        "report": "DynObstruction2D-o3-v0_planner_seed-7.json",
+        "original": false,
+        "environment": "kinder/DynObstruction2D-o3-v0",
+        "seed": 7,
+        "steps": 7000,
+        "outcome": "failure",
+        "failure_kind": "step_limit",
+        "expected_outcome": "failure",
+        "actual_outcome": "step_limit",
+        "terminated": false,
+        "timed_out": false,
+        "max_steps": 7000,
+        "timeout_seconds": 600.0,
+        "recording": {
+          "video": "DynObstruction2D-o3-v0_planner_seed-7.mp4",
+          "fps": 60,
+          "stop_after_steps": null,
+          "outcome_matches_expected": true,
+          "computation_seconds": 21.737914308323525,
+          "elapsed_seconds": 150.0312995450222,
+          "timeout_seconds": 600.0,
+          "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+          "source": {
+            "report": "reports/planner_results_300.md",
+            "outcome": "step_limit",
+            "timeout_seconds": 600.0
+          }
+        },
+        "poster": "DynObstruction2D-o3-v0_planner_seed-7.poster.jpg",
+        "sha256": "599ea1324b1cec02c8964560107c0706b8fa46adc4f2d607d58c8a5c4b0e5f81",
+        "size_bytes": 4201737,
+        "mtime_ns": 1797876122428053468,
+        "valid": true,
+        "issues": [],
+        "frames": 7180,
+        "fps": 60.0,
+        "dimensions": [
+          810,
+          588
+        ],
+        "duration_seconds": 119.667,
+        "codec": "h264",
+        "validation": "Cached ffprobe result; SHA-256 unchanged"
+      },
+      "after": {
+        "video": "DynObstruction2D-o3-v0_planner_seed-7_after-fix.mp4",
+        "report": "DynObstruction2D-o3-v0_planner_seed-7_after-fix.json",
+        "original": false,
+        "environment": "kinder/DynObstruction2D-o3-v0",
+        "seed": 7,
+        "steps": 340,
+        "outcome": "success",
+        "failure_kind": null,
+        "expected_outcome": "success",
+        "actual_outcome": "success",
+        "terminated": true,
+        "timed_out": false,
+        "max_steps": 7000,
+        "timeout_seconds": 600.0,
+        "recording": {
+          "video": "DynObstruction2D-o3-v0_planner_seed-7_after-fix.mp4",
+          "fps": 60,
+          "stop_after_steps": null,
+          "outcome_matches_expected": true,
+          "computation_seconds": 2.7193075297400355,
+          "elapsed_seconds": 9.806490766000934,
+          "timeout_seconds": 600.0,
+          "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+          "source": {
+            "report": "reports/dyn_obstruction_remaining_300_after.md",
+            "outcome": "success",
+            "timeout_seconds": 600.0
+          }
+        },
+        "poster": "DynObstruction2D-o3-v0_planner_seed-7_after-fix.poster.jpg",
+        "sha256": "64bf9aade88b3481677c99b1d9c2bbb1caaffd553ec493487465d6103f31a5c5",
+        "size_bytes": 271387,
+        "mtime_ns": 1797886522378573330,
+        "valid": true,
+        "issues": [],
+        "frames": 520,
+        "fps": 60.0,
+        "dimensions": [
+          810,
+          588
+        ],
+        "duration_seconds": 8.667,
+        "codec": "h264",
+        "validation": "ffprobe -count_frames"
+      },
+      "evaluation_report": "reports/dyn_obstruction_remaining_300_after.md",
+      "evaluation_report_sha256": "65f0926146ad600b98713f28fc6980ce486deeb97f570af925b0442455cff04e",
+      "evaluation_report_link": "../reports/dyn_obstruction_remaining_300_after.md"
     }
   ],
   "seed_report_300": {
@@ -218,10 +515,13 @@
     "failure_slots": 24,
     "failure_videos": 21,
     "original_videos_reused": 30,
-    "new_videos_selected": 112,
-    "same_seed_comparisons": 1,
+    "new_videos_selected": 115,
+    "same_seed_comparisons": 4,
     "comparison_variants": [
-      "kinder/DynObstruction2D-o0-v0"
+      "kinder/DynObstruction2D-o0-v0",
+      "kinder/DynObstruction2D-o1-v0",
+      "kinder/DynObstruction2D-o2-v0",
+      "kinder/DynObstruction2D-o3-v0"
     ],
     "source_replay_discrepancies": 4,
     "missing_success_variants": [
@@ -2741,18 +3041,122 @@
         "codec": "h264",
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
-      "comparison": null,
+      "comparison": {
+        "environment": "kinder/DynObstruction2D-o1-v0",
+        "seed": 7,
+        "before": {
+          "video": "DynObstruction2D-o1-v0_planner_seed-7.mp4",
+          "report": "DynObstruction2D-o1-v0_planner_seed-7.json",
+          "original": false,
+          "environment": "kinder/DynObstruction2D-o1-v0",
+          "seed": 7,
+          "steps": 7000,
+          "outcome": "failure",
+          "failure_kind": "step_limit",
+          "expected_outcome": "failure",
+          "actual_outcome": "step_limit",
+          "terminated": false,
+          "timed_out": false,
+          "max_steps": 7000,
+          "timeout_seconds": 600.0,
+          "recording": {
+            "video": "DynObstruction2D-o1-v0_planner_seed-7.mp4",
+            "fps": 60,
+            "stop_after_steps": null,
+            "outcome_matches_expected": true,
+            "computation_seconds": 18.44614370027557,
+            "elapsed_seconds": 140.10502698202617,
+            "timeout_seconds": 600.0,
+            "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+            "source": {
+              "report": "reports/planner_results_300.md",
+              "outcome": "step_limit",
+              "timeout_seconds": 600.0
+            }
+          },
+          "poster": "DynObstruction2D-o1-v0_planner_seed-7.poster.jpg",
+          "sha256": "a98ffe205879b83ff24f96f426e14fefe0f2fcd48c460dc91bebaa75f0dbd388",
+          "size_bytes": 5252406,
+          "mtime_ns": 1797876108778625429,
+          "valid": true,
+          "issues": [],
+          "frames": 7180,
+          "fps": 60.0,
+          "dimensions": [
+            810,
+            588
+          ],
+          "duration_seconds": 119.667,
+          "codec": "h264",
+          "validation": "Cached ffprobe result; SHA-256 unchanged"
+        },
+        "after": {
+          "video": "DynObstruction2D-o1-v0_planner_seed-7_after-fix.mp4",
+          "report": "DynObstruction2D-o1-v0_planner_seed-7_after-fix.json",
+          "original": false,
+          "environment": "kinder/DynObstruction2D-o1-v0",
+          "seed": 7,
+          "steps": 237,
+          "outcome": "success",
+          "failure_kind": null,
+          "expected_outcome": "success",
+          "actual_outcome": "success",
+          "terminated": true,
+          "timed_out": false,
+          "max_steps": 7000,
+          "timeout_seconds": 600.0,
+          "recording": {
+            "video": "DynObstruction2D-o1-v0_planner_seed-7_after-fix.mp4",
+            "fps": 60,
+            "stop_after_steps": null,
+            "outcome_matches_expected": true,
+            "computation_seconds": 0.6934083593077958,
+            "elapsed_seconds": 5.4712832670193166,
+            "timeout_seconds": 600.0,
+            "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+            "source": {
+              "report": "reports/dyn_obstruction_remaining_300_after.md",
+              "outcome": "success",
+              "timeout_seconds": 600.0
+            }
+          },
+          "poster": "DynObstruction2D-o1-v0_planner_seed-7_after-fix.poster.jpg",
+          "sha256": "da70d88dd5f9df9aa74c3790147244d16d30978332020d313c77083583a35df1",
+          "size_bytes": 162838,
+          "mtime_ns": 1797886517996435943,
+          "valid": true,
+          "issues": [],
+          "frames": 417,
+          "fps": 60.0,
+          "dimensions": [
+            810,
+            588
+          ],
+          "duration_seconds": 6.95,
+          "codec": "h264",
+          "validation": "ffprobe -count_frames"
+        },
+        "evaluation_report": "reports/dyn_obstruction_remaining_300_after.md",
+        "evaluation_report_sha256": "65f0926146ad600b98713f28fc6980ce486deeb97f570af925b0442455cff04e",
+        "evaluation_report_link": "../reports/dyn_obstruction_remaining_300_after.md"
+      },
       "replay_discrepancies": [],
       "current_success_seeds": [
-        0
+        0,
+        7
       ],
       "current_failed_seeds": [
         7
       ],
       "search_attempts": [],
       "planner_notes": {
-        "strategy": "Approach the target block from above and push it toward the marked surface, replanning after stalls. On the empty table, carry narrow blocks upright and move wide wall-side blocks outward before pushing.",
+        "strategy": "Clear an occupied goal and, when needed, park the narrow target safely before moving nearby obstructions. Carry narrow blocks upright; make room beside wall-adjacent wide blocks with shallow base contacts, then push toward the goal. Retain ordinary pushes for stable or crowded layouts.",
         "source": "benchmarks/DynObstruction2D/README.md",
+        "previous_failure": "Pushing every scene directly could tip narrow targets, jam a block against an occupied goal, or knock nearby blocks over during the wrist approach.",
+        "fix": "Added obstacle relocation and temporary target parking, upright carrying, geometry-based choice of transfer, and progress-aware retries for tall wide targets. Packed wide blocks and wall-pinned blockers remain limitations.",
+        "validation": "299/300 seeds solved; 27/28 historical failures recovered; no new failures, errors, or timeouts. Remaining failing seeds: 98.",
+        "report": "reports/dyn_obstruction_remaining_300_after.md",
+        "report_link": "../reports/dyn_obstruction_remaining_300_after.md",
         "source_link": "../benchmarks/DynObstruction2D/README.md"
       }
     },
@@ -2899,16 +3303,121 @@
         "codec": "h264",
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
-      "comparison": null,
+      "comparison": {
+        "environment": "kinder/DynObstruction2D-o2-v0",
+        "seed": 10,
+        "before": {
+          "video": "DynObstruction2D-o2-v0_planner_seed-10.mp4",
+          "report": "DynObstruction2D-o2-v0_planner_seed-10.json",
+          "original": false,
+          "environment": "kinder/DynObstruction2D-o2-v0",
+          "seed": 10,
+          "steps": 7000,
+          "outcome": "failure",
+          "failure_kind": "step_limit",
+          "expected_outcome": "failure",
+          "actual_outcome": "step_limit",
+          "terminated": false,
+          "timed_out": false,
+          "max_steps": 7000,
+          "timeout_seconds": 600.0,
+          "recording": {
+            "video": "DynObstruction2D-o2-v0_planner_seed-10.mp4",
+            "fps": 60,
+            "stop_after_steps": null,
+            "outcome_matches_expected": true,
+            "computation_seconds": 18.45949676411692,
+            "elapsed_seconds": 146.14166919596028,
+            "timeout_seconds": 600.0,
+            "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+            "source": {
+              "report": "reports/planner_results_300.md",
+              "outcome": "step_limit",
+              "timeout_seconds": 600.0
+            }
+          },
+          "poster": "DynObstruction2D-o2-v0_planner_seed-10.poster.jpg",
+          "sha256": "8d46af346d25041f902252bb3df9919b41d2d665f9694ce36773f40ae21ac108",
+          "size_bytes": 4834963,
+          "mtime_ns": 1797876115069822728,
+          "valid": true,
+          "issues": [],
+          "frames": 7180,
+          "fps": 60.0,
+          "dimensions": [
+            810,
+            588
+          ],
+          "duration_seconds": 119.667,
+          "codec": "h264",
+          "validation": "Cached ffprobe result; SHA-256 unchanged"
+        },
+        "after": {
+          "video": "DynObstruction2D-o2-v0_planner_seed-10_after-fix.mp4",
+          "report": "DynObstruction2D-o2-v0_planner_seed-10_after-fix.json",
+          "original": false,
+          "environment": "kinder/DynObstruction2D-o2-v0",
+          "seed": 10,
+          "steps": 172,
+          "outcome": "success",
+          "failure_kind": null,
+          "expected_outcome": "success",
+          "actual_outcome": "success",
+          "terminated": true,
+          "timed_out": false,
+          "max_steps": 7000,
+          "timeout_seconds": 600.0,
+          "recording": {
+            "video": "DynObstruction2D-o2-v0_planner_seed-10_after-fix.mp4",
+            "fps": 60,
+            "stop_after_steps": null,
+            "outcome_matches_expected": true,
+            "computation_seconds": 0.5445642807753757,
+            "elapsed_seconds": 4.688128048030194,
+            "timeout_seconds": 600.0,
+            "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+            "source": {
+              "report": "reports/dyn_obstruction_remaining_300_after.md",
+              "outcome": "success",
+              "timeout_seconds": 600.0
+            }
+          },
+          "poster": "DynObstruction2D-o2-v0_planner_seed-10_after-fix.poster.jpg",
+          "sha256": "5d013d9212b3e2a5110bd711c722038434d335dc559cddf401b8ae1e3881d03c",
+          "size_bytes": 150950,
+          "mtime_ns": 1797886517210411301,
+          "valid": true,
+          "issues": [],
+          "frames": 352,
+          "fps": 60.0,
+          "dimensions": [
+            810,
+            588
+          ],
+          "duration_seconds": 5.867,
+          "codec": "h264",
+          "validation": "ffprobe -count_frames"
+        },
+        "evaluation_report": "reports/dyn_obstruction_remaining_300_after.md",
+        "evaluation_report_sha256": "65f0926146ad600b98713f28fc6980ce486deeb97f570af925b0442455cff04e",
+        "evaluation_report_link": "../reports/dyn_obstruction_remaining_300_after.md"
+      },
       "replay_discrepancies": [],
-      "current_success_seeds": [],
+      "current_success_seeds": [
+        10
+      ],
       "current_failed_seeds": [
         10
       ],
       "search_attempts": [],
       "planner_notes": {
-        "strategy": "Approach the target block from above and push it toward the marked surface, replanning after stalls. On the empty table, carry narrow blocks upright and move wide wall-side blocks outward before pushing.",
+        "strategy": "Clear an occupied goal and, when needed, park the narrow target safely before moving nearby obstructions. Carry narrow blocks upright; make room beside wall-adjacent wide blocks with shallow base contacts, then push toward the goal. Retain ordinary pushes for stable or crowded layouts.",
         "source": "benchmarks/DynObstruction2D/README.md",
+        "previous_failure": "Pushing every scene directly could tip narrow targets, jam a block against an occupied goal, or knock nearby blocks over during the wrist approach.",
+        "fix": "Added obstacle relocation and temporary target parking, upright carrying, geometry-based choice of transfer, and progress-aware retries for tall wide targets. Packed wide blocks and wall-pinned blockers remain limitations.",
+        "validation": "291/300 seeds solved; 31/40 historical failures recovered; no new failures, errors, or timeouts. Remaining failing seeds: 114, 126, 145, 171, 228, 235, 237, 271, 288.",
+        "report": "reports/dyn_obstruction_remaining_300_after.md",
+        "report_link": "../reports/dyn_obstruction_remaining_300_after.md",
         "source_link": "../benchmarks/DynObstruction2D/README.md"
       }
     },
@@ -3086,18 +3595,122 @@
         "codec": "h264",
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
-      "comparison": null,
+      "comparison": {
+        "environment": "kinder/DynObstruction2D-o3-v0",
+        "seed": 7,
+        "before": {
+          "video": "DynObstruction2D-o3-v0_planner_seed-7.mp4",
+          "report": "DynObstruction2D-o3-v0_planner_seed-7.json",
+          "original": false,
+          "environment": "kinder/DynObstruction2D-o3-v0",
+          "seed": 7,
+          "steps": 7000,
+          "outcome": "failure",
+          "failure_kind": "step_limit",
+          "expected_outcome": "failure",
+          "actual_outcome": "step_limit",
+          "terminated": false,
+          "timed_out": false,
+          "max_steps": 7000,
+          "timeout_seconds": 600.0,
+          "recording": {
+            "video": "DynObstruction2D-o3-v0_planner_seed-7.mp4",
+            "fps": 60,
+            "stop_after_steps": null,
+            "outcome_matches_expected": true,
+            "computation_seconds": 21.737914308323525,
+            "elapsed_seconds": 150.0312995450222,
+            "timeout_seconds": 600.0,
+            "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+            "source": {
+              "report": "reports/planner_results_300.md",
+              "outcome": "step_limit",
+              "timeout_seconds": 600.0
+            }
+          },
+          "poster": "DynObstruction2D-o3-v0_planner_seed-7.poster.jpg",
+          "sha256": "599ea1324b1cec02c8964560107c0706b8fa46adc4f2d607d58c8a5c4b0e5f81",
+          "size_bytes": 4201737,
+          "mtime_ns": 1797876122428053468,
+          "valid": true,
+          "issues": [],
+          "frames": 7180,
+          "fps": 60.0,
+          "dimensions": [
+            810,
+            588
+          ],
+          "duration_seconds": 119.667,
+          "codec": "h264",
+          "validation": "Cached ffprobe result; SHA-256 unchanged"
+        },
+        "after": {
+          "video": "DynObstruction2D-o3-v0_planner_seed-7_after-fix.mp4",
+          "report": "DynObstruction2D-o3-v0_planner_seed-7_after-fix.json",
+          "original": false,
+          "environment": "kinder/DynObstruction2D-o3-v0",
+          "seed": 7,
+          "steps": 340,
+          "outcome": "success",
+          "failure_kind": null,
+          "expected_outcome": "success",
+          "actual_outcome": "success",
+          "terminated": true,
+          "timed_out": false,
+          "max_steps": 7000,
+          "timeout_seconds": 600.0,
+          "recording": {
+            "video": "DynObstruction2D-o3-v0_planner_seed-7_after-fix.mp4",
+            "fps": 60,
+            "stop_after_steps": null,
+            "outcome_matches_expected": true,
+            "computation_seconds": 2.7193075297400355,
+            "elapsed_seconds": 9.806490766000934,
+            "timeout_seconds": 600.0,
+            "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+            "source": {
+              "report": "reports/dyn_obstruction_remaining_300_after.md",
+              "outcome": "success",
+              "timeout_seconds": 600.0
+            }
+          },
+          "poster": "DynObstruction2D-o3-v0_planner_seed-7_after-fix.poster.jpg",
+          "sha256": "64bf9aade88b3481677c99b1d9c2bbb1caaffd553ec493487465d6103f31a5c5",
+          "size_bytes": 271387,
+          "mtime_ns": 1797886522378573330,
+          "valid": true,
+          "issues": [],
+          "frames": 520,
+          "fps": 60.0,
+          "dimensions": [
+            810,
+            588
+          ],
+          "duration_seconds": 8.667,
+          "codec": "h264",
+          "validation": "ffprobe -count_frames"
+        },
+        "evaluation_report": "reports/dyn_obstruction_remaining_300_after.md",
+        "evaluation_report_sha256": "65f0926146ad600b98713f28fc6980ce486deeb97f570af925b0442455cff04e",
+        "evaluation_report_link": "../reports/dyn_obstruction_remaining_300_after.md"
+      },
       "replay_discrepancies": [],
       "current_success_seeds": [
-        0
+        0,
+        7
       ],
       "current_failed_seeds": [
         7
       ],
       "search_attempts": [],
       "planner_notes": {
-        "strategy": "Approach the target block from above and push it toward the marked surface, replanning after stalls. On the empty table, carry narrow blocks upright and move wide wall-side blocks outward before pushing.",
+        "strategy": "Clear an occupied goal and, when needed, park the narrow target safely before moving nearby obstructions. Carry narrow blocks upright; make room beside wall-adjacent wide blocks with shallow base contacts, then push toward the goal. Retain ordinary pushes for stable or crowded layouts.",
         "source": "benchmarks/DynObstruction2D/README.md",
+        "previous_failure": "Pushing every scene directly could tip narrow targets, jam a block against an occupied goal, or knock nearby blocks over during the wrist approach.",
+        "fix": "Added obstacle relocation and temporary target parking, upright carrying, geometry-based choice of transfer, and progress-aware retries for tall wide targets. Packed wide blocks and wall-pinned blockers remain limitations.",
+        "validation": "278/300 seeds solved; 35/57 historical failures recovered; no new failures, errors, or timeouts. Remaining failing seeds: 10, 26, 36, 45, 50, 57, 71, 73, 80, 88, 89, 96, 117, 192, 214, 234, 242, 247, 253, 254, 268, 290.",
+        "report": "reports/dyn_obstruction_remaining_300_after.md",
+        "report_link": "../reports/dyn_obstruction_remaining_300_after.md",
         "source_link": "../benchmarks/DynObstruction2D/README.md"
       }
     },
@@ -16452,6 +17065,52 @@
       "validation": "Cached ffprobe result; SHA-256 unchanged"
     },
     {
+      "video": "DynObstruction2D-o1-v0_planner_seed-7_after-fix.mp4",
+      "report": "DynObstruction2D-o1-v0_planner_seed-7_after-fix.json",
+      "original": false,
+      "environment": "kinder/DynObstruction2D-o1-v0",
+      "seed": 7,
+      "steps": 237,
+      "outcome": "success",
+      "failure_kind": null,
+      "expected_outcome": "success",
+      "actual_outcome": "success",
+      "terminated": true,
+      "timed_out": false,
+      "max_steps": 7000,
+      "timeout_seconds": 600.0,
+      "recording": {
+        "video": "DynObstruction2D-o1-v0_planner_seed-7_after-fix.mp4",
+        "fps": 60,
+        "stop_after_steps": null,
+        "outcome_matches_expected": true,
+        "computation_seconds": 0.6934083593077958,
+        "elapsed_seconds": 5.4712832670193166,
+        "timeout_seconds": 600.0,
+        "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+        "source": {
+          "report": "reports/dyn_obstruction_remaining_300_after.md",
+          "outcome": "success",
+          "timeout_seconds": 600.0
+        }
+      },
+      "poster": "DynObstruction2D-o1-v0_planner_seed-7_after-fix.poster.jpg",
+      "sha256": "da70d88dd5f9df9aa74c3790147244d16d30978332020d313c77083583a35df1",
+      "size_bytes": 162838,
+      "mtime_ns": 1797886517996435943,
+      "valid": true,
+      "issues": [],
+      "frames": 417,
+      "fps": 60.0,
+      "dimensions": [
+        810,
+        588
+      ],
+      "duration_seconds": 6.95,
+      "codec": "h264",
+      "validation": "ffprobe -count_frames"
+    },
+    {
       "video": "DynObstruction2D-o2-v0_planner_seed-0.mp4",
       "report": "DynObstruction2D-o2-v0_planner_seed-0.json",
       "original": true,
@@ -16528,6 +17187,52 @@
       "duration_seconds": 119.667,
       "codec": "h264",
       "validation": "Cached ffprobe result; SHA-256 unchanged"
+    },
+    {
+      "video": "DynObstruction2D-o2-v0_planner_seed-10_after-fix.mp4",
+      "report": "DynObstruction2D-o2-v0_planner_seed-10_after-fix.json",
+      "original": false,
+      "environment": "kinder/DynObstruction2D-o2-v0",
+      "seed": 10,
+      "steps": 172,
+      "outcome": "success",
+      "failure_kind": null,
+      "expected_outcome": "success",
+      "actual_outcome": "success",
+      "terminated": true,
+      "timed_out": false,
+      "max_steps": 7000,
+      "timeout_seconds": 600.0,
+      "recording": {
+        "video": "DynObstruction2D-o2-v0_planner_seed-10_after-fix.mp4",
+        "fps": 60,
+        "stop_after_steps": null,
+        "outcome_matches_expected": true,
+        "computation_seconds": 0.5445642807753757,
+        "elapsed_seconds": 4.688128048030194,
+        "timeout_seconds": 600.0,
+        "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+        "source": {
+          "report": "reports/dyn_obstruction_remaining_300_after.md",
+          "outcome": "success",
+          "timeout_seconds": 600.0
+        }
+      },
+      "poster": "DynObstruction2D-o2-v0_planner_seed-10_after-fix.poster.jpg",
+      "sha256": "5d013d9212b3e2a5110bd711c722038434d335dc559cddf401b8ae1e3881d03c",
+      "size_bytes": 150950,
+      "mtime_ns": 1797886517210411301,
+      "valid": true,
+      "issues": [],
+      "frames": 352,
+      "fps": 60.0,
+      "dimensions": [
+        810,
+        588
+      ],
+      "duration_seconds": 5.867,
+      "codec": "h264",
+      "validation": "ffprobe -count_frames"
     },
     {
       "video": "DynObstruction2D-o3-v0_planner_seed-0.mp4",
@@ -16620,6 +17325,52 @@
       "duration_seconds": 119.667,
       "codec": "h264",
       "validation": "Cached ffprobe result; SHA-256 unchanged"
+    },
+    {
+      "video": "DynObstruction2D-o3-v0_planner_seed-7_after-fix.mp4",
+      "report": "DynObstruction2D-o3-v0_planner_seed-7_after-fix.json",
+      "original": false,
+      "environment": "kinder/DynObstruction2D-o3-v0",
+      "seed": 7,
+      "steps": 340,
+      "outcome": "success",
+      "failure_kind": null,
+      "expected_outcome": "success",
+      "actual_outcome": "success",
+      "terminated": true,
+      "timed_out": false,
+      "max_steps": 7000,
+      "timeout_seconds": 600.0,
+      "recording": {
+        "video": "DynObstruction2D-o3-v0_planner_seed-7_after-fix.mp4",
+        "fps": 60,
+        "stop_after_steps": null,
+        "outcome_matches_expected": true,
+        "computation_seconds": 2.7193075297400355,
+        "elapsed_seconds": 9.806490766000934,
+        "timeout_seconds": 600.0,
+        "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+        "source": {
+          "report": "reports/dyn_obstruction_remaining_300_after.md",
+          "outcome": "success",
+          "timeout_seconds": 600.0
+        }
+      },
+      "poster": "DynObstruction2D-o3-v0_planner_seed-7_after-fix.poster.jpg",
+      "sha256": "64bf9aade88b3481677c99b1d9c2bbb1caaffd553ec493487465d6103f31a5c5",
+      "size_bytes": 271387,
+      "mtime_ns": 1797886522378573330,
+      "valid": true,
+      "issues": [],
+      "frames": 520,
+      "fps": 60.0,
+      "dimensions": [
+        810,
+        588
+      ],
+      "duration_seconds": 8.667,
+      "codec": "h264",
+      "validation": "ffprobe -count_frames"
     },
     {
       "video": "DynPushPullHook2D-o0-v0_planner_seed-0.mp4",

@@ -1,0 +1,23 @@
+{
+  "kinder/DynObstruction2D-o1-v0": {
+    "strategy": "Clear an occupied goal and, when needed, park the narrow target safely before moving nearby obstructions. Carry narrow blocks upright; make room beside wall-adjacent wide blocks with shallow base contacts, then push toward the goal. Retain ordinary pushes for stable or crowded layouts.",
+    "previous_failure": "Pushing every scene directly could tip narrow targets, jam a block against an occupied goal, or knock nearby blocks over during the wrist approach.",
+    "fix": "Added obstacle relocation and temporary target parking, upright carrying, geometry-based choice of transfer, and progress-aware retries for tall wide targets. Packed wide blocks and wall-pinned blockers remain limitations.",
+    "validation": "299/300 seeds solved; 27/28 historical failures recovered; no new failures, errors, or timeouts. Remaining failing seeds: 98.",
+    "report": "reports/dyn_obstruction_remaining_300_after.md"
+  },
+  "kinder/DynObstruction2D-o2-v0": {
+    "strategy": "Clear an occupied goal and, when needed, park the narrow target safely before moving nearby obstructions. Carry narrow blocks upright; make room beside wall-adjacent wide blocks with shallow base contacts, then push toward the goal. Retain ordinary pushes for stable or crowded layouts.",
+    "previous_failure": "Pushing every scene directly could tip narrow targets, jam a block against an occupied goal, or knock nearby blocks over during the wrist approach.",
+    "fix": "Added obstacle relocation and temporary target parking, upright carrying, geometry-based choice of transfer, and progress-aware retries for tall wide targets. Packed wide blocks and wall-pinned blockers remain limitations.",
+    "validation": "291/300 seeds solved; 31/40 historical failures recovered; no new failures, errors, or timeouts. Remaining failing seeds: 114, 126, 145, 171, 228, 235, 237, 271, 288.",
+    "report": "reports/dyn_obstruction_remaining_300_after.md"
+  },
+  "kinder/DynObstruction2D-o3-v0": {
+    "strategy": "Clear an occupied goal and, when needed, park the narrow target safely before moving nearby obstructions. Carry narrow blocks upright; make room beside wall-adjacent wide blocks with shallow base contacts, then push toward the goal. Retain ordinary pushes for stable or crowded layouts.",
+    "previous_failure": "Pushing every scene directly could tip narrow targets, jam a block against an occupied goal, or knock nearby blocks over during the wrist approach.",
+    "fix": "Added obstacle relocation and temporary target parking, upright carrying, geometry-based choice of transfer, and progress-aware retries for tall wide targets. Packed wide blocks and wall-pinned blockers remain limitations.",
+    "validation": "278/300 seeds solved; 35/57 historical failures recovered; no new failures, errors, or timeouts. Remaining failing seeds: 10, 26, 36, 45, 50, 57, 71, 73, 80, 88, 89, 96, 117, 192, 214, 234, 242, 247, 253, 254, 268, 290.",
+    "report": "reports/dyn_obstruction_remaining_300_after.md"
+  }
+}

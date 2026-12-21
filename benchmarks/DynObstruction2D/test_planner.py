@@ -42,7 +42,9 @@ class PlannerTest(unittest.TestCase):
             load_agent("planner", "DynObstruction2D"),
             env_id="kinder/DynObstruction2D-o2-v0",
             seeds=[0, 1, 5, 9, 512, 901],
-            max_steps=100,
+            # Clearing an occupied goal and carrying upright takes more
+            # actions than the former single push.
+            max_steps=1000,
             progress=False,
         )
         for result in results:
@@ -61,6 +63,32 @@ class PlannerTest(unittest.TestCase):
         )
         for result in results:
             with self.subTest(seed=result.seed):
+                self.assertTrue(result.terminated)
+                self.assertFalse(result.truncated)
+
+    def test_same_seed_obstructed_video_regressions(self):
+        # Exact seeds of the preserved failure videos: a narrow target,
+        # two broad goal blockers, and a blocker pinned near the far wall.
+        for variant, seed in [(1, 7), (2, 10), (3, 7)]:
+            with self.subTest(variant=variant, seed=seed):
+                result, = evaluate(
+                    load_agent("planner", "DynObstruction2D"),
+                    env_id=f"kinder/DynObstruction2D-o{variant}-v0",
+                    seeds=[seed], max_steps=7000, progress=False,
+                )
+                self.assertTrue(result.terminated)
+                self.assertFalse(result.truncated)
+
+    def test_preserves_pushes_when_fingers_cannot_fit_between_blocks(self):
+        # Approaching these crowded goals with open fingers hits a neighbor.
+        # Retain the short ordinary push instead of needlessly clearing them.
+        for variant, seed in [(1, 181), (2, 84), (3, 137), (3, 258)]:
+            with self.subTest(variant=variant, seed=seed):
+                result, = evaluate(
+                    load_agent("planner", "DynObstruction2D"),
+                    env_id=f"kinder/DynObstruction2D-o{variant}-v0",
+                    seeds=[seed], max_steps=1000, progress=False,
+                )
                 self.assertTrue(result.terminated)
                 self.assertFalse(result.truncated)
 

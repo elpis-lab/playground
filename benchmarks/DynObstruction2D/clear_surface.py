@@ -1,4 +1,4 @@
-"""Observation-only transfers for narrow blocks and wall-side starts in o0."""
+"""Observation-only transfers for narrow blocks and wall-side starts."""
 
 from math import cos, pi, sin, sqrt
 
@@ -66,6 +66,8 @@ class ClearSurfaceController:
     def _carry(self, robot, x, y, height, goal, held):
         """Grasp from above, carry level, then release above the goal to settle."""
         rx, ry, angle, arm, gap = robot
+        pickup_x = (np.clip(x, .251, WORLD_WIDTH - .251)
+                    if getattr(self, "adapt_top_contact", False) else x)
         if self.phase == "start":
             self.phase = "carry_lift"
         target = robot.copy()
@@ -83,11 +85,11 @@ class ClearSurfaceController:
             if abs(angle + pi / 2) < 0.005:
                 self.phase = "carry_approach"
         elif self.phase == "carry_approach":
-            target = [x, TRAVEL_Y, -pi / 2, 0.39, 0.32]
-            if abs(rx - x) < 0.005 and abs(arm - 0.39) < 0.005:
+            target = [pickup_x, TRAVEL_Y, -pi / 2, 0.39, 0.32]
+            if abs(rx - pickup_x) < 0.005 and abs(arm - 0.39) < 0.005:
                 self.phase = "carry_lower"
         elif self.phase == "carry_lower":
-            target = [x, y + height / 2 + 0.43, -pi / 2, 0.39, 0.32]
+            target = [pickup_x, y + height / 2 + 0.43, -pi / 2, 0.39, 0.32]
             if abs(ry - target[1]) < 0.003:
                 self.phase = "carry_close"
         elif self.phase == "carry_close":
@@ -97,11 +99,13 @@ class ClearSurfaceController:
                 target[-1] = gap
                 self.holding_gap = gap
         elif self.phase == "carry_raise_block":
-            target = [rx, TRAVEL_Y, -pi / 2, 0.39, self.holding_gap]
-            if abs(ry - TRAVEL_Y) < 0.005:
+            carry_y = getattr(self, "carry_height", TRAVEL_Y)
+            target = [rx, carry_y, -pi / 2, 0.39, self.holding_gap]
+            if abs(ry - carry_y) < 0.005:
                 self.phase = "carry_transport"
         elif self.phase == "carry_transport":
-            target = [rx + goal - x, TRAVEL_Y, -pi / 2, 0.39, self.holding_gap]
+            target = [rx + goal - x, getattr(self, "carry_height", TRAVEL_Y),
+                      -pi / 2, 0.39, self.holding_gap]
             if abs(goal - x) < 0.003:
                 self.phase = "carry_place"
         elif self.phase == "carry_place":
@@ -118,6 +122,10 @@ class ClearSurfaceController:
         rx, ry, angle, arm, gap = robot
         if self.phase == "start":
             self.drag_y = y + height / 2 + RADIUS - 0.001
+            if getattr(self, "adapt_top_contact", False):
+                overhang = max(0., .241 - x - width / 2)
+                self.drag_y = (y + height / 2
+                               + sqrt(max(.001, RADIUS**2 - overhang**2)) - .002)
             self.phase = "wall_raise"
         target = robot.copy()
         if self.phase == "wall_raise":
@@ -137,6 +145,10 @@ class ClearSurfaceController:
             if abs(rx - target[0]) < 0.005:
                 self.phase = "wall_lower"
         elif self.phase == "wall_lower":
+            if getattr(self, "adapt_top_contact", False):
+                overhang = max(0., .241 - x - width / 2)
+                self.drag_y = (y + height / 2
+                               + sqrt(max(.001, RADIUS**2 - overhang**2)) - .004)
             target = [max(0.241, x - 0.03), self.drag_y, pi / 2, 0.48, GAP]
             if abs(ry - self.drag_y) < 0.002:
                 self.phase = "wall_stroke"
@@ -144,11 +156,12 @@ class ClearSurfaceController:
             # Fully extend the upward arm: retracting it leaves its fixed
             # collision rectangle protruding below the circular base.
             target = [rx + min(0.005, abs(goal - x)), self.drag_y, pi / 2, 0.48, GAP]
-            if x - width / 2 > 0.245:
+            if x - width / 2 > getattr(self, "wall_stroke_rear", .245):
                 self.phase = "wall_push_raise"
             elif goal - x < 0.005:
                 self.phase = "wall_release"
-            elif rx - x > 0.05:
+            elif rx > (max(x + .05, .291) if getattr(self, "adapt_top_contact", False)
+                       else x + .05):
                 self.phase = "wall_stroke_raise"
         elif self.phase == "wall_stroke_raise":
             target = [rx, self.drag_y + 0.06, pi / 2, 0.48, GAP]

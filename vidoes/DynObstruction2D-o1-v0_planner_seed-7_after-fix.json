@@ -1,0 +1,56 @@
+{
+  "environment": "kinder/DynObstruction2D-o1-v0",
+  "kindergarden": "0.2.5",
+  "agent": "planner",
+  "first_seed": 7,
+  "seeds": [
+    7
+  ],
+  "max_steps": 7000,
+  "workers": 1,
+  "summary": {
+    "episodes": 1,
+    "average_reward": -237.0,
+    "reward_std": 0.0,
+    "success_rate": 1.0,
+    "average_steps": 237.0
+  },
+  "episodes": [
+    {
+      "seed": 7,
+      "reward": -237.0,
+      "steps": 237,
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false
+    }
+  ],
+  "expected_outcome": "success",
+  "actual_outcome": "success",
+  "recording": {
+    "video": "DynObstruction2D-o1-v0_planner_seed-7_after-fix.mp4",
+    "fps": 60,
+    "stop_after_steps": null,
+    "outcome_matches_expected": true,
+    "computation_seconds": 0.6934083593077958,
+    "elapsed_seconds": 5.4712832670193166,
+    "timeout_seconds": 600.0,
+    "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+    "source": {
+      "report": "reports/dyn_obstruction_remaining_300_after.md",
+      "outcome": "success",
+      "timeout_seconds": 600.0
+    }
+  },
+  "timeout_seconds": 600.0,
+  "planner_provenance": {
+    "source": "benchmarks/DynObstruction2D/planner_agent.py",
+    "sha256": "7327186fd197cb876674eefa2b2228bc647e3ab1789025ae66d6b4385f19bbfe",
+    "evaluation_report": "reports/dyn_obstruction_remaining_300_after.md"
+  },
+  "comparison": {
+    "before_video": "DynObstruction2D-o1-v0_planner_seed-7.mp4",
+    "before_video_sha256": "a98ffe205879b83ff24f96f426e14fefe0f2fcd48c460dc91bebaa75f0dbd388",
+    "evaluation_report": "reports/dyn_obstruction_remaining_300_after.md"
+  }
+}

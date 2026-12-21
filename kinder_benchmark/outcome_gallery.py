@@ -482,7 +482,7 @@ def html_report(data):
                          ('missing-success', row['success'] is None), ('missing-failure', row['failure_required'] and row['failure'] is None)] if flag)
         latest = ', '.join(map(str, row['latest_failure_seeds'])) or 'none'
         source = row.get('report_300', {})
-        evaluation_note = (f"300-seed report: {len(source['failure_seeds'])} failed / {source['completed_runs']} completed runs"
+        evaluation_note = (f"Original 300-seed report: {len(source['failure_seeds'])} failed / {source['completed_runs']} completed runs"
                            if source else f'Earlier evaluation (seeds 0–2), failed seeds: {latest}')
         if source.get('errors'):
             evaluation_note += f" · {source['errors']} runtime errors"

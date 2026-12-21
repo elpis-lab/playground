@@ -21,11 +21,14 @@ These are current rerun outcomes. The earlier three-seed evaluation remains 31 f
 
 ## After fix — same-seed comparisons
 
-**1 validated comparison(s).** Each pair preserves the historical failure and shows a new environment success for the exact same variant and seed. The ordinary success column remains separate. Historical failed-seed lists are unchanged.
+**4 validated comparison(s).** Each pair preserves the historical failure and shows a new environment success for the exact same variant and seed. The ordinary success column remains separate. Historical failed-seed lists are unchanged.
 
 | Variant | Seed | Historical failure — preserved | After fix — same seed | Updated evaluation |
 | --- | ---: | --- | --- | --- |
 | [DynObstruction2D-o0-v0](outcomes.html#dynobstruction2d-o0-v0) | 7 | [Old failure · 7,000 actions](DynObstruction2D-o0-v0_planner_seed-7.mp4) | [New success · 92 actions](DynObstruction2D-o0-v0_planner_seed-7_after-fix.mp4) | [Evaluation after the fix](../reports/dyn_obstruction_o0_300_after.md) |
+| [DynObstruction2D-o1-v0](outcomes.html#dynobstruction2d-o1-v0) | 7 | [Old failure · 7,000 actions](DynObstruction2D-o1-v0_planner_seed-7.mp4) | [New success · 237 actions](DynObstruction2D-o1-v0_planner_seed-7_after-fix.mp4) | [Evaluation after the fix](../reports/dyn_obstruction_remaining_300_after.md) |
+| [DynObstruction2D-o2-v0](outcomes.html#dynobstruction2d-o2-v0) | 10 | [Old failure · 7,000 actions](DynObstruction2D-o2-v0_planner_seed-10.mp4) | [New success · 172 actions](DynObstruction2D-o2-v0_planner_seed-10_after-fix.mp4) | [Evaluation after the fix](../reports/dyn_obstruction_remaining_300_after.md) |
+| [DynObstruction2D-o3-v0](outcomes.html#dynobstruction2d-o3-v0) | 7 | [Old failure · 7,000 actions](DynObstruction2D-o3-v0_planner_seed-7.mp4) | [New success · 340 actions](DynObstruction2D-o3-v0_planner_seed-7_after-fix.mp4) | [Evaluation after the fix](../reports/dyn_obstruction_remaining_300_after.md) |
 
 ## Coverage gaps
 
