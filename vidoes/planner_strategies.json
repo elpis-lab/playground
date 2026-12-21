@@ -161,6 +161,27 @@
       "fix": "Added obstacle relocation and temporary target parking, upright carrying, geometry-based choice of transfer, and progress-aware retries for tall wide targets. Packed wide blocks and wall-pinned blockers remain limitations.",
       "validation": "278/300 seeds solved; 35/57 historical failures recovered; no new failures, errors, or timeouts. Remaining failing seeds: 10, 26, 36, 45, 50, 57, 71, 73, 80, 88, 89, 96, 117, 192, 214, 234, 242, 247, 253, 254, 268, 290.",
       "report": "reports/dyn_obstruction_remaining_300_after.md"
+    },
+    "kinder/DynPushPullHook2D-o0-v0": {
+      "strategy": "Reposition and align the handle, grasp the hook, lift outside the target's bounds, then pull vertically to the divider.",
+      "previous_failure": "13 of 300 scenes failed. In the recorded seed 54, the approach requested an infeasible base height and never completed the grasp.",
+      "fix": "Bounded grasp waypoints, wrapped heading alignment, separate turning and approach motions, and clearance-aware lifting replace the unstable grasp and diagonal sweep.",
+      "validation": "300/300 seeds solved; 13/13 historical failures recovered; 0 new failures; no timeouts.",
+      "report": "reports/dyn_push_pull_hook_300_after.md"
+    },
+    "kinder/DynPushPullHook2D-o1-v0": {
+      "strategy": "Clear the obstruction first when it blocks the hook's route, then approach above the target and pull it down to the divider.",
+      "previous_failure": "29 of 300 scenes failed. In recorded seed 19, the diagonal sweep drove the target past the left wall; acquisition failures also affected this variant.",
+      "fix": "The planner clears a blocking obstruction, accounts for the rotated block width and shaft thickness, holds its approach height while reaching, completes each retreat before lifting, limits combined motion at both hook tips, and leans toward a right-wall block only when the vertical reach stalls.",
+      "validation": "300/300 seeds solved; 29/29 historical failures recovered; 0 new failures; no timeouts.",
+      "report": "reports/dyn_push_pull_hook_300_after.md"
+    },
+    "kinder/DynPushPullHook2D-o5-v0": {
+      "strategy": "Clear relevant obstructions from left to right, lift outside the remaining blocks, and pull the target down through the cleared route.",
+      "previous_failure": "45 of 300 scenes failed. In recorded seed 13, the sweep expelled the target past the left wall. Clutter could also deflect the hook or trap later pulls.",
+      "fix": "The planner clears blocking objects once, leaves objects above or right of the target's route alone, accounts for rotated block bounds and shaft thickness, completes its retreat before each lift, limits combined translation, rotation, and extension at the hook tips, and recovers an infeasible right-wall reach with a clearance-aware lean.",
+      "validation": "296/300 seeds solved; 45/45 historical failures recovered; 4 new failures; no timeouts. Remaining failures: 202, 211, 218, 268. These four formerly successful scenes remain unresolved.",
+      "report": "reports/dyn_push_pull_hook_300_after.md"
     }
   }
 }

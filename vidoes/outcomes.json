@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-21T20:55:42.096444+00:00",
+  "generated_at_utc": "2026-12-21T21:11:01.580507+00:00",
   "comparison_manifest": {
     "source": "vidoes/planner_comparisons.json",
-    "sha256": "e6080b6e7a6029e75e013305be19e6c3651f521802cf205b01476123077d7a03"
+    "sha256": "72c52573acec4943867c31960e41b58079c3de757cbb90483887435005e15487"
   },
   "comparisons": [
     {
@@ -198,7 +198,7 @@
         ],
         "duration_seconds": 6.95,
         "codec": "h264",
-        "validation": "ffprobe -count_frames"
+        "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "evaluation_report": "reports/dyn_obstruction_remaining_300_after.md",
       "evaluation_report_sha256": "65f0926146ad600b98713f28fc6980ce486deeb97f570af925b0442455cff04e",
@@ -297,7 +297,7 @@
         ],
         "duration_seconds": 5.867,
         "codec": "h264",
-        "validation": "ffprobe -count_frames"
+        "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "evaluation_report": "reports/dyn_obstruction_remaining_300_after.md",
       "evaluation_report_sha256": "65f0926146ad600b98713f28fc6980ce486deeb97f570af925b0442455cff04e",
@@ -396,11 +396,308 @@
         ],
         "duration_seconds": 8.667,
         "codec": "h264",
-        "validation": "ffprobe -count_frames"
+        "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "evaluation_report": "reports/dyn_obstruction_remaining_300_after.md",
       "evaluation_report_sha256": "65f0926146ad600b98713f28fc6980ce486deeb97f570af925b0442455cff04e",
       "evaluation_report_link": "../reports/dyn_obstruction_remaining_300_after.md"
+    },
+    {
+      "environment": "kinder/DynPushPullHook2D-o0-v0",
+      "seed": 54,
+      "before": {
+        "video": "DynPushPullHook2D-o0-v0_planner_seed-54.mp4",
+        "report": "DynPushPullHook2D-o0-v0_planner_seed-54.json",
+        "original": false,
+        "environment": "kinder/DynPushPullHook2D-o0-v0",
+        "seed": 54,
+        "steps": 7000,
+        "outcome": "failure",
+        "failure_kind": "step_limit",
+        "expected_outcome": "failure",
+        "actual_outcome": "step_limit",
+        "terminated": false,
+        "timed_out": false,
+        "max_steps": 7000,
+        "timeout_seconds": 600.0,
+        "recording": {
+          "video": "DynPushPullHook2D-o0-v0_planner_seed-54.mp4",
+          "fps": 60,
+          "stop_after_steps": null,
+          "outcome_matches_expected": true,
+          "computation_seconds": 20.354217125859577,
+          "elapsed_seconds": 179.97924944700208,
+          "timeout_seconds": 600.0,
+          "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+          "source": {
+            "report": "reports/planner_results_300.md",
+            "outcome": "step_limit",
+            "timeout_seconds": 600.0
+          }
+        },
+        "poster": "DynPushPullHook2D-o0-v0_planner_seed-54.poster.jpg",
+        "sha256": "8eaed7b13a63cfd0eb27bd36263e8f4dcb46bd02dfccdbd41e908534ab50f55c",
+        "size_bytes": 2364805,
+        "mtime_ns": 1797876420344379289,
+        "valid": true,
+        "issues": [],
+        "frames": 7180,
+        "fps": 60.0,
+        "dimensions": [
+          876,
+          964
+        ],
+        "duration_seconds": 119.667,
+        "codec": "h264",
+        "validation": "Cached ffprobe result; SHA-256 unchanged"
+      },
+      "after": {
+        "video": "DynPushPullHook2D-o0-v0_planner_seed-54_after-fix.mp4",
+        "report": "DynPushPullHook2D-o0-v0_planner_seed-54_after-fix.json",
+        "original": false,
+        "environment": "kinder/DynPushPullHook2D-o0-v0",
+        "seed": 54,
+        "steps": 314,
+        "outcome": "success",
+        "failure_kind": null,
+        "expected_outcome": "success",
+        "actual_outcome": "success",
+        "terminated": true,
+        "timed_out": false,
+        "max_steps": 7000,
+        "timeout_seconds": 600.0,
+        "recording": {
+          "video": "DynPushPullHook2D-o0-v0_planner_seed-54_after-fix.mp4",
+          "fps": 60,
+          "stop_after_steps": null,
+          "outcome_matches_expected": true,
+          "computation_seconds": 0.9558335451292805,
+          "elapsed_seconds": 9.16710044600768,
+          "timeout_seconds": 600.0,
+          "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+          "source": {
+            "report": "reports/dyn_push_pull_hook_300_after.md",
+            "outcome": "success",
+            "timeout_seconds": 600.0
+          }
+        },
+        "poster": "DynPushPullHook2D-o0-v0_planner_seed-54_after-fix.poster.jpg",
+        "sha256": "4cc0748a2958a67f8136cfb61dfb5c68805288cf7b72975bff5c11355b8a62b6",
+        "size_bytes": 402505,
+        "mtime_ns": 1797887390632905101,
+        "valid": true,
+        "issues": [],
+        "frames": 494,
+        "fps": 60.0,
+        "dimensions": [
+          876,
+          964
+        ],
+        "duration_seconds": 8.234,
+        "codec": "h264",
+        "validation": "ffprobe -count_frames"
+      },
+      "evaluation_report": "reports/dyn_push_pull_hook_300_after.md",
+      "evaluation_report_sha256": "b7b4206f14ca74caa2713fce687fb77f8ef2fbbc3b1fe08dae6a160c8396aef3",
+      "evaluation_report_link": "../reports/dyn_push_pull_hook_300_after.md"
+    },
+    {
+      "environment": "kinder/DynPushPullHook2D-o1-v0",
+      "seed": 19,
+      "before": {
+        "video": "DynPushPullHook2D-o1-v0_planner_seed-19.mp4",
+        "report": "DynPushPullHook2D-o1-v0_planner_seed-19.json",
+        "original": false,
+        "environment": "kinder/DynPushPullHook2D-o1-v0",
+        "seed": 19,
+        "steps": 7000,
+        "outcome": "failure",
+        "failure_kind": "step_limit",
+        "expected_outcome": "failure",
+        "actual_outcome": "step_limit",
+        "terminated": false,
+        "timed_out": false,
+        "max_steps": 7000,
+        "timeout_seconds": 600.0,
+        "recording": {
+          "video": "DynPushPullHook2D-o1-v0_planner_seed-19.mp4",
+          "fps": 60,
+          "stop_after_steps": null,
+          "outcome_matches_expected": true,
+          "computation_seconds": 19.071119331056252,
+          "elapsed_seconds": 176.84999324200908,
+          "timeout_seconds": 600.0,
+          "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+          "source": {
+            "report": "reports/planner_results_300.md",
+            "outcome": "step_limit",
+            "timeout_seconds": 600.0
+          }
+        },
+        "poster": "DynPushPullHook2D-o1-v0_planner_seed-19.poster.jpg",
+        "sha256": "278fce6efe5fe7d7a37ca6804a892eea07edef9faa840504a5da6535dedaffea",
+        "size_bytes": 4661119,
+        "mtime_ns": 1797876417217281536,
+        "valid": true,
+        "issues": [],
+        "frames": 7180,
+        "fps": 60.0,
+        "dimensions": [
+          876,
+          964
+        ],
+        "duration_seconds": 119.667,
+        "codec": "h264",
+        "validation": "Cached ffprobe result; SHA-256 unchanged"
+      },
+      "after": {
+        "video": "DynPushPullHook2D-o1-v0_planner_seed-19_after-fix.mp4",
+        "report": "DynPushPullHook2D-o1-v0_planner_seed-19_after-fix.json",
+        "original": false,
+        "environment": "kinder/DynPushPullHook2D-o1-v0",
+        "seed": 19,
+        "steps": 315,
+        "outcome": "success",
+        "failure_kind": null,
+        "expected_outcome": "success",
+        "actual_outcome": "success",
+        "terminated": true,
+        "timed_out": false,
+        "max_steps": 7000,
+        "timeout_seconds": 600.0,
+        "recording": {
+          "video": "DynPushPullHook2D-o1-v0_planner_seed-19_after-fix.mp4",
+          "fps": 60,
+          "stop_after_steps": null,
+          "outcome_matches_expected": true,
+          "computation_seconds": 1.004078913538251,
+          "elapsed_seconds": 9.789973009959795,
+          "timeout_seconds": 600.0,
+          "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+          "source": {
+            "report": "reports/dyn_push_pull_hook_300_after.md",
+            "outcome": "success",
+            "timeout_seconds": 600.0
+          }
+        },
+        "poster": "DynPushPullHook2D-o1-v0_planner_seed-19_after-fix.poster.jpg",
+        "sha256": "045bbadf92cb06919c9ce7bfe50b249ac07e67e4cc784912fcfd889e428c7cb1",
+        "size_bytes": 470029,
+        "mtime_ns": 1797887391265925074,
+        "valid": true,
+        "issues": [],
+        "frames": 495,
+        "fps": 60.0,
+        "dimensions": [
+          876,
+          964
+        ],
+        "duration_seconds": 8.25,
+        "codec": "h264",
+        "validation": "ffprobe -count_frames"
+      },
+      "evaluation_report": "reports/dyn_push_pull_hook_300_after.md",
+      "evaluation_report_sha256": "b7b4206f14ca74caa2713fce687fb77f8ef2fbbc3b1fe08dae6a160c8396aef3",
+      "evaluation_report_link": "../reports/dyn_push_pull_hook_300_after.md"
+    },
+    {
+      "environment": "kinder/DynPushPullHook2D-o5-v0",
+      "seed": 13,
+      "before": {
+        "video": "DynPushPullHook2D-o5-v0_planner_seed-13.mp4",
+        "report": "DynPushPullHook2D-o5-v0_planner_seed-13.json",
+        "original": false,
+        "environment": "kinder/DynPushPullHook2D-o5-v0",
+        "seed": 13,
+        "steps": 7000,
+        "outcome": "failure",
+        "failure_kind": "step_limit",
+        "expected_outcome": "failure",
+        "actual_outcome": "step_limit",
+        "terminated": false,
+        "timed_out": false,
+        "max_steps": 7000,
+        "timeout_seconds": 600.0,
+        "recording": {
+          "video": "DynPushPullHook2D-o5-v0_planner_seed-13.mp4",
+          "fps": 60,
+          "stop_after_steps": null,
+          "outcome_matches_expected": true,
+          "computation_seconds": 20.66627858846914,
+          "elapsed_seconds": 189.44768154196208,
+          "timeout_seconds": 600.0,
+          "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+          "source": {
+            "report": "reports/planner_results_300.md",
+            "outcome": "step_limit",
+            "timeout_seconds": 600.0
+          }
+        },
+        "poster": "DynPushPullHook2D-o5-v0_planner_seed-13.poster.jpg",
+        "sha256": "d9f89ec531316c7d0486e8b1bb6a8150e5d951b1b797cc65730a6b3761b818ff",
+        "size_bytes": 4565048,
+        "mtime_ns": 1797876429808675131,
+        "valid": true,
+        "issues": [],
+        "frames": 7180,
+        "fps": 60.0,
+        "dimensions": [
+          876,
+          964
+        ],
+        "duration_seconds": 119.667,
+        "codec": "h264",
+        "validation": "Cached ffprobe result; SHA-256 unchanged"
+      },
+      "after": {
+        "video": "DynPushPullHook2D-o5-v0_planner_seed-13_after-fix.mp4",
+        "report": "DynPushPullHook2D-o5-v0_planner_seed-13_after-fix.json",
+        "original": false,
+        "environment": "kinder/DynPushPullHook2D-o5-v0",
+        "seed": 13,
+        "steps": 1135,
+        "outcome": "success",
+        "failure_kind": null,
+        "expected_outcome": "success",
+        "actual_outcome": "success",
+        "terminated": true,
+        "timed_out": false,
+        "max_steps": 7000,
+        "timeout_seconds": 600.0,
+        "recording": {
+          "video": "DynPushPullHook2D-o5-v0_planner_seed-13_after-fix.mp4",
+          "fps": 60,
+          "stop_after_steps": null,
+          "outcome_matches_expected": true,
+          "computation_seconds": 3.7889430961804464,
+          "elapsed_seconds": 32.80116867600009,
+          "timeout_seconds": 600.0,
+          "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+          "source": {
+            "report": "reports/dyn_push_pull_hook_300_after.md",
+            "outcome": "success",
+            "timeout_seconds": 600.0
+          }
+        },
+        "poster": "DynPushPullHook2D-o5-v0_planner_seed-13_after-fix.poster.jpg",
+        "sha256": "9ae4a0e7e1bafa8f769c502594ad9cda6d5f49ee014b56ca33c5d540489f291d",
+        "size_bytes": 1374055,
+        "mtime_ns": 1797887414268650872,
+        "valid": true,
+        "issues": [],
+        "frames": 1315,
+        "fps": 60.0,
+        "dimensions": [
+          876,
+          964
+        ],
+        "duration_seconds": 21.917,
+        "codec": "h264",
+        "validation": "ffprobe -count_frames"
+      },
+      "evaluation_report": "reports/dyn_push_pull_hook_300_after.md",
+      "evaluation_report_sha256": "b7b4206f14ca74caa2713fce687fb77f8ef2fbbc3b1fe08dae6a160c8396aef3",
+      "evaluation_report_link": "../reports/dyn_push_pull_hook_300_after.md"
     }
   ],
   "seed_report_300": {
@@ -515,13 +812,16 @@
     "failure_slots": 24,
     "failure_videos": 21,
     "original_videos_reused": 30,
-    "new_videos_selected": 115,
-    "same_seed_comparisons": 4,
+    "new_videos_selected": 118,
+    "same_seed_comparisons": 7,
     "comparison_variants": [
       "kinder/DynObstruction2D-o0-v0",
       "kinder/DynObstruction2D-o1-v0",
       "kinder/DynObstruction2D-o2-v0",
-      "kinder/DynObstruction2D-o3-v0"
+      "kinder/DynObstruction2D-o3-v0",
+      "kinder/DynPushPullHook2D-o0-v0",
+      "kinder/DynPushPullHook2D-o1-v0",
+      "kinder/DynPushPullHook2D-o5-v0"
     ],
     "source_replay_discrepancies": 4,
     "missing_success_variants": [
@@ -3134,7 +3434,7 @@
           ],
           "duration_seconds": 6.95,
           "codec": "h264",
-          "validation": "ffprobe -count_frames"
+          "validation": "Cached ffprobe result; SHA-256 unchanged"
         },
         "evaluation_report": "reports/dyn_obstruction_remaining_300_after.md",
         "evaluation_report_sha256": "65f0926146ad600b98713f28fc6980ce486deeb97f570af925b0442455cff04e",
@@ -3396,7 +3696,7 @@
           ],
           "duration_seconds": 5.867,
           "codec": "h264",
-          "validation": "ffprobe -count_frames"
+          "validation": "Cached ffprobe result; SHA-256 unchanged"
         },
         "evaluation_report": "reports/dyn_obstruction_remaining_300_after.md",
         "evaluation_report_sha256": "65f0926146ad600b98713f28fc6980ce486deeb97f570af925b0442455cff04e",
@@ -3688,7 +3988,7 @@
           ],
           "duration_seconds": 8.667,
           "codec": "h264",
-          "validation": "ffprobe -count_frames"
+          "validation": "Cached ffprobe result; SHA-256 unchanged"
         },
         "evaluation_report": "reports/dyn_obstruction_remaining_300_after.md",
         "evaluation_report_sha256": "65f0926146ad600b98713f28fc6980ce486deeb97f570af925b0442455cff04e",
@@ -3844,18 +4144,122 @@
         "codec": "h264",
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
-      "comparison": null,
+      "comparison": {
+        "environment": "kinder/DynPushPullHook2D-o0-v0",
+        "seed": 54,
+        "before": {
+          "video": "DynPushPullHook2D-o0-v0_planner_seed-54.mp4",
+          "report": "DynPushPullHook2D-o0-v0_planner_seed-54.json",
+          "original": false,
+          "environment": "kinder/DynPushPullHook2D-o0-v0",
+          "seed": 54,
+          "steps": 7000,
+          "outcome": "failure",
+          "failure_kind": "step_limit",
+          "expected_outcome": "failure",
+          "actual_outcome": "step_limit",
+          "terminated": false,
+          "timed_out": false,
+          "max_steps": 7000,
+          "timeout_seconds": 600.0,
+          "recording": {
+            "video": "DynPushPullHook2D-o0-v0_planner_seed-54.mp4",
+            "fps": 60,
+            "stop_after_steps": null,
+            "outcome_matches_expected": true,
+            "computation_seconds": 20.354217125859577,
+            "elapsed_seconds": 179.97924944700208,
+            "timeout_seconds": 600.0,
+            "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+            "source": {
+              "report": "reports/planner_results_300.md",
+              "outcome": "step_limit",
+              "timeout_seconds": 600.0
+            }
+          },
+          "poster": "DynPushPullHook2D-o0-v0_planner_seed-54.poster.jpg",
+          "sha256": "8eaed7b13a63cfd0eb27bd36263e8f4dcb46bd02dfccdbd41e908534ab50f55c",
+          "size_bytes": 2364805,
+          "mtime_ns": 1797876420344379289,
+          "valid": true,
+          "issues": [],
+          "frames": 7180,
+          "fps": 60.0,
+          "dimensions": [
+            876,
+            964
+          ],
+          "duration_seconds": 119.667,
+          "codec": "h264",
+          "validation": "Cached ffprobe result; SHA-256 unchanged"
+        },
+        "after": {
+          "video": "DynPushPullHook2D-o0-v0_planner_seed-54_after-fix.mp4",
+          "report": "DynPushPullHook2D-o0-v0_planner_seed-54_after-fix.json",
+          "original": false,
+          "environment": "kinder/DynPushPullHook2D-o0-v0",
+          "seed": 54,
+          "steps": 314,
+          "outcome": "success",
+          "failure_kind": null,
+          "expected_outcome": "success",
+          "actual_outcome": "success",
+          "terminated": true,
+          "timed_out": false,
+          "max_steps": 7000,
+          "timeout_seconds": 600.0,
+          "recording": {
+            "video": "DynPushPullHook2D-o0-v0_planner_seed-54_after-fix.mp4",
+            "fps": 60,
+            "stop_after_steps": null,
+            "outcome_matches_expected": true,
+            "computation_seconds": 0.9558335451292805,
+            "elapsed_seconds": 9.16710044600768,
+            "timeout_seconds": 600.0,
+            "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+            "source": {
+              "report": "reports/dyn_push_pull_hook_300_after.md",
+              "outcome": "success",
+              "timeout_seconds": 600.0
+            }
+          },
+          "poster": "DynPushPullHook2D-o0-v0_planner_seed-54_after-fix.poster.jpg",
+          "sha256": "4cc0748a2958a67f8136cfb61dfb5c68805288cf7b72975bff5c11355b8a62b6",
+          "size_bytes": 402505,
+          "mtime_ns": 1797887390632905101,
+          "valid": true,
+          "issues": [],
+          "frames": 494,
+          "fps": 60.0,
+          "dimensions": [
+            876,
+            964
+          ],
+          "duration_seconds": 8.234,
+          "codec": "h264",
+          "validation": "ffprobe -count_frames"
+        },
+        "evaluation_report": "reports/dyn_push_pull_hook_300_after.md",
+        "evaluation_report_sha256": "b7b4206f14ca74caa2713fce687fb77f8ef2fbbc3b1fe08dae6a160c8396aef3",
+        "evaluation_report_link": "../reports/dyn_push_pull_hook_300_after.md"
+      },
       "replay_discrepancies": [],
       "current_success_seeds": [
-        0
+        0,
+        54
       ],
       "current_failed_seeds": [
         54
       ],
       "search_attempts": [],
       "planner_notes": {
-        "strategy": "Align with and grasp the hook handle, then use the hook to bring the target block to the divider while observing its movement.",
+        "strategy": "Reposition and align the handle, grasp the hook, lift outside the target's bounds, then pull vertically to the divider.",
         "source": "benchmarks/DynPushPullHook2D/README.md",
+        "previous_failure": "13 of 300 scenes failed. In the recorded seed 54, the approach requested an infeasible base height and never completed the grasp.",
+        "fix": "Bounded grasp waypoints, wrapped heading alignment, separate turning and approach motions, and clearance-aware lifting replace the unstable grasp and diagonal sweep.",
+        "validation": "300/300 seeds solved; 13/13 historical failures recovered; 0 new failures; no timeouts.",
+        "report": "reports/dyn_push_pull_hook_300_after.md",
+        "report_link": "../reports/dyn_push_pull_hook_300_after.md",
         "source_link": "../benchmarks/DynPushPullHook2D/README.md"
       }
     },
@@ -3991,16 +4395,121 @@
         "codec": "h264",
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
-      "comparison": null,
+      "comparison": {
+        "environment": "kinder/DynPushPullHook2D-o1-v0",
+        "seed": 19,
+        "before": {
+          "video": "DynPushPullHook2D-o1-v0_planner_seed-19.mp4",
+          "report": "DynPushPullHook2D-o1-v0_planner_seed-19.json",
+          "original": false,
+          "environment": "kinder/DynPushPullHook2D-o1-v0",
+          "seed": 19,
+          "steps": 7000,
+          "outcome": "failure",
+          "failure_kind": "step_limit",
+          "expected_outcome": "failure",
+          "actual_outcome": "step_limit",
+          "terminated": false,
+          "timed_out": false,
+          "max_steps": 7000,
+          "timeout_seconds": 600.0,
+          "recording": {
+            "video": "DynPushPullHook2D-o1-v0_planner_seed-19.mp4",
+            "fps": 60,
+            "stop_after_steps": null,
+            "outcome_matches_expected": true,
+            "computation_seconds": 19.071119331056252,
+            "elapsed_seconds": 176.84999324200908,
+            "timeout_seconds": 600.0,
+            "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+            "source": {
+              "report": "reports/planner_results_300.md",
+              "outcome": "step_limit",
+              "timeout_seconds": 600.0
+            }
+          },
+          "poster": "DynPushPullHook2D-o1-v0_planner_seed-19.poster.jpg",
+          "sha256": "278fce6efe5fe7d7a37ca6804a892eea07edef9faa840504a5da6535dedaffea",
+          "size_bytes": 4661119,
+          "mtime_ns": 1797876417217281536,
+          "valid": true,
+          "issues": [],
+          "frames": 7180,
+          "fps": 60.0,
+          "dimensions": [
+            876,
+            964
+          ],
+          "duration_seconds": 119.667,
+          "codec": "h264",
+          "validation": "Cached ffprobe result; SHA-256 unchanged"
+        },
+        "after": {
+          "video": "DynPushPullHook2D-o1-v0_planner_seed-19_after-fix.mp4",
+          "report": "DynPushPullHook2D-o1-v0_planner_seed-19_after-fix.json",
+          "original": false,
+          "environment": "kinder/DynPushPullHook2D-o1-v0",
+          "seed": 19,
+          "steps": 315,
+          "outcome": "success",
+          "failure_kind": null,
+          "expected_outcome": "success",
+          "actual_outcome": "success",
+          "terminated": true,
+          "timed_out": false,
+          "max_steps": 7000,
+          "timeout_seconds": 600.0,
+          "recording": {
+            "video": "DynPushPullHook2D-o1-v0_planner_seed-19_after-fix.mp4",
+            "fps": 60,
+            "stop_after_steps": null,
+            "outcome_matches_expected": true,
+            "computation_seconds": 1.004078913538251,
+            "elapsed_seconds": 9.789973009959795,
+            "timeout_seconds": 600.0,
+            "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+            "source": {
+              "report": "reports/dyn_push_pull_hook_300_after.md",
+              "outcome": "success",
+              "timeout_seconds": 600.0
+            }
+          },
+          "poster": "DynPushPullHook2D-o1-v0_planner_seed-19_after-fix.poster.jpg",
+          "sha256": "045bbadf92cb06919c9ce7bfe50b249ac07e67e4cc784912fcfd889e428c7cb1",
+          "size_bytes": 470029,
+          "mtime_ns": 1797887391265925074,
+          "valid": true,
+          "issues": [],
+          "frames": 495,
+          "fps": 60.0,
+          "dimensions": [
+            876,
+            964
+          ],
+          "duration_seconds": 8.25,
+          "codec": "h264",
+          "validation": "ffprobe -count_frames"
+        },
+        "evaluation_report": "reports/dyn_push_pull_hook_300_after.md",
+        "evaluation_report_sha256": "b7b4206f14ca74caa2713fce687fb77f8ef2fbbc3b1fe08dae6a160c8396aef3",
+        "evaluation_report_link": "../reports/dyn_push_pull_hook_300_after.md"
+      },
       "replay_discrepancies": [],
-      "current_success_seeds": [],
+      "current_success_seeds": [
+        19
+      ],
       "current_failed_seeds": [
         19
       ],
       "search_attempts": [],
       "planner_notes": {
-        "strategy": "Align with and grasp the hook handle, then use the hook to bring the target block to the divider while observing its movement.",
+        "strategy": "Clear the obstruction first when it blocks the hook's route, then approach above the target and pull it down to the divider.",
         "source": "benchmarks/DynPushPullHook2D/README.md",
+        "previous_failure": "29 of 300 scenes failed. In recorded seed 19, the diagonal sweep drove the target past the left wall; acquisition failures also affected this variant.",
+        "fix": "The planner clears a blocking obstruction, accounts for the rotated block width and shaft thickness, holds its approach height while reaching, completes each retreat before lifting, limits combined motion at both hook tips, and leans toward a right-wall block only when the vertical reach stalls.",
+        "validation": "300/300 seeds solved; 29/29 historical failures recovered; 0 new failures; no timeouts.",
+        "report": "reports/dyn_push_pull_hook_300_after.md",
+        "report_link": "../reports/dyn_push_pull_hook_300_after.md",
         "source_link": "../benchmarks/DynPushPullHook2D/README.md"
       }
     },
@@ -4166,18 +4675,122 @@
         "codec": "h264",
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
-      "comparison": null,
+      "comparison": {
+        "environment": "kinder/DynPushPullHook2D-o5-v0",
+        "seed": 13,
+        "before": {
+          "video": "DynPushPullHook2D-o5-v0_planner_seed-13.mp4",
+          "report": "DynPushPullHook2D-o5-v0_planner_seed-13.json",
+          "original": false,
+          "environment": "kinder/DynPushPullHook2D-o5-v0",
+          "seed": 13,
+          "steps": 7000,
+          "outcome": "failure",
+          "failure_kind": "step_limit",
+          "expected_outcome": "failure",
+          "actual_outcome": "step_limit",
+          "terminated": false,
+          "timed_out": false,
+          "max_steps": 7000,
+          "timeout_seconds": 600.0,
+          "recording": {
+            "video": "DynPushPullHook2D-o5-v0_planner_seed-13.mp4",
+            "fps": 60,
+            "stop_after_steps": null,
+            "outcome_matches_expected": true,
+            "computation_seconds": 20.66627858846914,
+            "elapsed_seconds": 189.44768154196208,
+            "timeout_seconds": 600.0,
+            "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+            "source": {
+              "report": "reports/planner_results_300.md",
+              "outcome": "step_limit",
+              "timeout_seconds": 600.0
+            }
+          },
+          "poster": "DynPushPullHook2D-o5-v0_planner_seed-13.poster.jpg",
+          "sha256": "d9f89ec531316c7d0486e8b1bb6a8150e5d951b1b797cc65730a6b3761b818ff",
+          "size_bytes": 4565048,
+          "mtime_ns": 1797876429808675131,
+          "valid": true,
+          "issues": [],
+          "frames": 7180,
+          "fps": 60.0,
+          "dimensions": [
+            876,
+            964
+          ],
+          "duration_seconds": 119.667,
+          "codec": "h264",
+          "validation": "Cached ffprobe result; SHA-256 unchanged"
+        },
+        "after": {
+          "video": "DynPushPullHook2D-o5-v0_planner_seed-13_after-fix.mp4",
+          "report": "DynPushPullHook2D-o5-v0_planner_seed-13_after-fix.json",
+          "original": false,
+          "environment": "kinder/DynPushPullHook2D-o5-v0",
+          "seed": 13,
+          "steps": 1135,
+          "outcome": "success",
+          "failure_kind": null,
+          "expected_outcome": "success",
+          "actual_outcome": "success",
+          "terminated": true,
+          "timed_out": false,
+          "max_steps": 7000,
+          "timeout_seconds": 600.0,
+          "recording": {
+            "video": "DynPushPullHook2D-o5-v0_planner_seed-13_after-fix.mp4",
+            "fps": 60,
+            "stop_after_steps": null,
+            "outcome_matches_expected": true,
+            "computation_seconds": 3.7889430961804464,
+            "elapsed_seconds": 32.80116867600009,
+            "timeout_seconds": 600.0,
+            "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+            "source": {
+              "report": "reports/dyn_push_pull_hook_300_after.md",
+              "outcome": "success",
+              "timeout_seconds": 600.0
+            }
+          },
+          "poster": "DynPushPullHook2D-o5-v0_planner_seed-13_after-fix.poster.jpg",
+          "sha256": "9ae4a0e7e1bafa8f769c502594ad9cda6d5f49ee014b56ca33c5d540489f291d",
+          "size_bytes": 1374055,
+          "mtime_ns": 1797887414268650872,
+          "valid": true,
+          "issues": [],
+          "frames": 1315,
+          "fps": 60.0,
+          "dimensions": [
+            876,
+            964
+          ],
+          "duration_seconds": 21.917,
+          "codec": "h264",
+          "validation": "ffprobe -count_frames"
+        },
+        "evaluation_report": "reports/dyn_push_pull_hook_300_after.md",
+        "evaluation_report_sha256": "b7b4206f14ca74caa2713fce687fb77f8ef2fbbc3b1fe08dae6a160c8396aef3",
+        "evaluation_report_link": "../reports/dyn_push_pull_hook_300_after.md"
+      },
       "replay_discrepancies": [],
       "current_success_seeds": [
-        0
+        0,
+        13
       ],
       "current_failed_seeds": [
         13
       ],
       "search_attempts": [],
       "planner_notes": {
-        "strategy": "Align with and grasp the hook handle, then use the hook to bring the target block to the divider while observing its movement.",
+        "strategy": "Clear relevant obstructions from left to right, lift outside the remaining blocks, and pull the target down through the cleared route.",
         "source": "benchmarks/DynPushPullHook2D/README.md",
+        "previous_failure": "45 of 300 scenes failed. In recorded seed 13, the sweep expelled the target past the left wall. Clutter could also deflect the hook or trap later pulls.",
+        "fix": "The planner clears blocking objects once, leaves objects above or right of the target's route alone, accounts for rotated block bounds and shaft thickness, completes its retreat before each lift, limits combined translation, rotation, and extension at the hook tips, and recovers an infeasible right-wall reach with a clearance-aware lean.",
+        "validation": "296/300 seeds solved; 45/45 historical failures recovered; 4 new failures; no timeouts. Remaining failures: 202, 211, 218, 268. These four formerly successful scenes remain unresolved.",
+        "report": "reports/dyn_push_pull_hook_300_after.md",
+        "report_link": "../reports/dyn_push_pull_hook_300_after.md",
         "source_link": "../benchmarks/DynPushPullHook2D/README.md"
       }
     },
@@ -17108,7 +17721,7 @@
       ],
       "duration_seconds": 6.95,
       "codec": "h264",
-      "validation": "ffprobe -count_frames"
+      "validation": "Cached ffprobe result; SHA-256 unchanged"
     },
     {
       "video": "DynObstruction2D-o2-v0_planner_seed-0.mp4",
@@ -17232,7 +17845,7 @@
       ],
       "duration_seconds": 5.867,
       "codec": "h264",
-      "validation": "ffprobe -count_frames"
+      "validation": "Cached ffprobe result; SHA-256 unchanged"
     },
     {
       "video": "DynObstruction2D-o3-v0_planner_seed-0.mp4",
@@ -17370,7 +17983,7 @@
       ],
       "duration_seconds": 8.667,
       "codec": "h264",
-      "validation": "ffprobe -count_frames"
+      "validation": "Cached ffprobe result; SHA-256 unchanged"
     },
     {
       "video": "DynPushPullHook2D-o0-v0_planner_seed-0.mp4",
@@ -17465,6 +18078,52 @@
       "validation": "Cached ffprobe result; SHA-256 unchanged"
     },
     {
+      "video": "DynPushPullHook2D-o0-v0_planner_seed-54_after-fix.mp4",
+      "report": "DynPushPullHook2D-o0-v0_planner_seed-54_after-fix.json",
+      "original": false,
+      "environment": "kinder/DynPushPullHook2D-o0-v0",
+      "seed": 54,
+      "steps": 314,
+      "outcome": "success",
+      "failure_kind": null,
+      "expected_outcome": "success",
+      "actual_outcome": "success",
+      "terminated": true,
+      "timed_out": false,
+      "max_steps": 7000,
+      "timeout_seconds": 600.0,
+      "recording": {
+        "video": "DynPushPullHook2D-o0-v0_planner_seed-54_after-fix.mp4",
+        "fps": 60,
+        "stop_after_steps": null,
+        "outcome_matches_expected": true,
+        "computation_seconds": 0.9558335451292805,
+        "elapsed_seconds": 9.16710044600768,
+        "timeout_seconds": 600.0,
+        "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+        "source": {
+          "report": "reports/dyn_push_pull_hook_300_after.md",
+          "outcome": "success",
+          "timeout_seconds": 600.0
+        }
+      },
+      "poster": "DynPushPullHook2D-o0-v0_planner_seed-54_after-fix.poster.jpg",
+      "sha256": "4cc0748a2958a67f8136cfb61dfb5c68805288cf7b72975bff5c11355b8a62b6",
+      "size_bytes": 402505,
+      "mtime_ns": 1797887390632905101,
+      "valid": true,
+      "issues": [],
+      "frames": 494,
+      "fps": 60.0,
+      "dimensions": [
+        876,
+        964
+      ],
+      "duration_seconds": 8.234,
+      "codec": "h264",
+      "validation": "ffprobe -count_frames"
+    },
+    {
       "video": "DynPushPullHook2D-o1-v0_planner_seed-0.mp4",
       "report": "DynPushPullHook2D-o1-v0_planner_seed-0.json",
       "original": true,
@@ -17541,6 +18200,52 @@
       "duration_seconds": 119.667,
       "codec": "h264",
       "validation": "Cached ffprobe result; SHA-256 unchanged"
+    },
+    {
+      "video": "DynPushPullHook2D-o1-v0_planner_seed-19_after-fix.mp4",
+      "report": "DynPushPullHook2D-o1-v0_planner_seed-19_after-fix.json",
+      "original": false,
+      "environment": "kinder/DynPushPullHook2D-o1-v0",
+      "seed": 19,
+      "steps": 315,
+      "outcome": "success",
+      "failure_kind": null,
+      "expected_outcome": "success",
+      "actual_outcome": "success",
+      "terminated": true,
+      "timed_out": false,
+      "max_steps": 7000,
+      "timeout_seconds": 600.0,
+      "recording": {
+        "video": "DynPushPullHook2D-o1-v0_planner_seed-19_after-fix.mp4",
+        "fps": 60,
+        "stop_after_steps": null,
+        "outcome_matches_expected": true,
+        "computation_seconds": 1.004078913538251,
+        "elapsed_seconds": 9.789973009959795,
+        "timeout_seconds": 600.0,
+        "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+        "source": {
+          "report": "reports/dyn_push_pull_hook_300_after.md",
+          "outcome": "success",
+          "timeout_seconds": 600.0
+        }
+      },
+      "poster": "DynPushPullHook2D-o1-v0_planner_seed-19_after-fix.poster.jpg",
+      "sha256": "045bbadf92cb06919c9ce7bfe50b249ac07e67e4cc784912fcfd889e428c7cb1",
+      "size_bytes": 470029,
+      "mtime_ns": 1797887391265925074,
+      "valid": true,
+      "issues": [],
+      "frames": 495,
+      "fps": 60.0,
+      "dimensions": [
+        876,
+        964
+      ],
+      "duration_seconds": 8.25,
+      "codec": "h264",
+      "validation": "ffprobe -count_frames"
     },
     {
       "video": "DynPushPullHook2D-o5-v0_planner_seed-0.mp4",
@@ -17633,6 +18338,52 @@
       "duration_seconds": 119.667,
       "codec": "h264",
       "validation": "Cached ffprobe result; SHA-256 unchanged"
+    },
+    {
+      "video": "DynPushPullHook2D-o5-v0_planner_seed-13_after-fix.mp4",
+      "report": "DynPushPullHook2D-o5-v0_planner_seed-13_after-fix.json",
+      "original": false,
+      "environment": "kinder/DynPushPullHook2D-o5-v0",
+      "seed": 13,
+      "steps": 1135,
+      "outcome": "success",
+      "failure_kind": null,
+      "expected_outcome": "success",
+      "actual_outcome": "success",
+      "terminated": true,
+      "timed_out": false,
+      "max_steps": 7000,
+      "timeout_seconds": 600.0,
+      "recording": {
+        "video": "DynPushPullHook2D-o5-v0_planner_seed-13_after-fix.mp4",
+        "fps": 60,
+        "stop_after_steps": null,
+        "outcome_matches_expected": true,
+        "computation_seconds": 3.7889430961804464,
+        "elapsed_seconds": 32.80116867600009,
+        "timeout_seconds": 600.0,
+        "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+        "source": {
+          "report": "reports/dyn_push_pull_hook_300_after.md",
+          "outcome": "success",
+          "timeout_seconds": 600.0
+        }
+      },
+      "poster": "DynPushPullHook2D-o5-v0_planner_seed-13_after-fix.poster.jpg",
+      "sha256": "9ae4a0e7e1bafa8f769c502594ad9cda6d5f49ee014b56ca33c5d540489f291d",
+      "size_bytes": 1374055,
+      "mtime_ns": 1797887414268650872,
+      "valid": true,
+      "issues": [],
+      "frames": 1315,
+      "fps": 60.0,
+      "dimensions": [
+        876,
+        964
+      ],
+      "duration_seconds": 21.917,
+      "codec": "h264",
+      "validation": "ffprobe -count_frames"
     },
     {
       "video": "DynPushT2D-t1-v0_planner_seed-0.mp4",

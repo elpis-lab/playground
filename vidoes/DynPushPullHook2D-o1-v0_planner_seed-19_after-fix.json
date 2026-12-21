@@ -1,0 +1,56 @@
+{
+  "environment": "kinder/DynPushPullHook2D-o1-v0",
+  "kindergarden": "0.2.5",
+  "agent": "planner",
+  "first_seed": 19,
+  "seeds": [
+    19
+  ],
+  "max_steps": 7000,
+  "workers": 1,
+  "summary": {
+    "episodes": 1,
+    "average_reward": -315.0,
+    "reward_std": 0.0,
+    "success_rate": 1.0,
+    "average_steps": 315.0
+  },
+  "episodes": [
+    {
+      "seed": 19,
+      "reward": -315.0,
+      "steps": 315,
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false
+    }
+  ],
+  "expected_outcome": "success",
+  "actual_outcome": "success",
+  "recording": {
+    "video": "DynPushPullHook2D-o1-v0_planner_seed-19_after-fix.mp4",
+    "fps": 60,
+    "stop_after_steps": null,
+    "outcome_matches_expected": true,
+    "computation_seconds": 1.004078913538251,
+    "elapsed_seconds": 9.789973009959795,
+    "timeout_seconds": 600.0,
+    "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+    "source": {
+      "report": "reports/dyn_push_pull_hook_300_after.md",
+      "outcome": "success",
+      "timeout_seconds": 600.0
+    }
+  },
+  "timeout_seconds": 600.0,
+  "planner_provenance": {
+    "source": "benchmarks/DynPushPullHook2D/planner_agent.py",
+    "sha256": "0320c0bf917deeb1c9ac4692c27125d00d9845b8a481d9dc4bffac58c99e0355",
+    "evaluation_report": "reports/dyn_push_pull_hook_300_after.md"
+  },
+  "comparison": {
+    "before_video": "DynPushPullHook2D-o1-v0_planner_seed-19.mp4",
+    "before_video_sha256": "278fce6efe5fe7d7a37ca6804a892eea07edef9faa840504a5da6535dedaffea",
+    "evaluation_report": "reports/dyn_push_pull_hook_300_after.md"
+  }
+}
