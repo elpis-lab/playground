@@ -84,6 +84,11 @@ def relative(path, base):
     return Path(os.path.relpath(path, base)).as_posix()
 
 
+def variant_anchor(environment):
+    """Stable fragment identifier for a registered benchmark variant."""
+    return environment.removeprefix('kinder/').lower()
+
+
 def preserve_originals(inventory, root):
     results = []
     for original in inventory.get('original_files', []):
@@ -186,6 +191,80 @@ def scan_video(path, directory, root, original_by_name, previous_by_name, refres
                 'valid': True, 'issues': [], **probe}
     except (KeyError, IndexError, TypeError, ValueError, OSError, subprocess.TimeoutExpired) as exc:
         return {**base, 'valid': False, 'issues': [str(exc)]}
+
+
+def read_comparisons(path, root, videos, registered):
+    """Validate explicitly selected historical-failure / same-seed success pairs.
+
+    The optional manifest is {"schema_version": 1, "comparisons": [...]}, with
+    environment, before_video, after_video, and evaluation_report in each entry.
+    Video names are flat filenames; evaluation_report is relative to the repo.
+    Outcomes and seeds come from validated rollout sidecars, never the manifest.
+    """
+    if not path.is_file():
+        return {}
+    manifest = read_json(path)
+    if (not isinstance(manifest, dict) or manifest.get('schema_version') != 1
+            or not isinstance(manifest.get('comparisons'), list)):
+        raise ValueError('Malformed planner comparison manifest; expected schema_version 1 and comparisons list')
+    by_name = {video['video']: video for video in videos}
+    comparisons = {}
+    for entry in manifest['comparisons']:
+        if not isinstance(entry, dict):
+            raise ValueError('Each planner comparison must be an object')
+        env_id = entry.get('environment')
+        if not isinstance(env_id, str) or env_id not in registered or env_id in comparisons:
+            raise ValueError(f'Comparison environment is unavailable or duplicated: {env_id!r}')
+        selected = []
+        for key in ('before_video', 'after_video'):
+            name = entry.get(key)
+            if not isinstance(name, str) or Path(name).name != name or '/' in name or '\\' in name or not name.endswith('.mp4'):
+                raise ValueError(f'{key} must be a flat MP4 filename')
+            video = by_name.get(name)
+            if not video or not video.get('valid'):
+                raise ValueError(f'Comparison video is missing or invalid: {name}')
+            if video.get('environment') != env_id:
+                raise ValueError(f'Comparison video environment differs from manifest: {name}')
+            if type(video.get('seed')) is not int or video['seed'] < 0:
+                raise ValueError(f'Comparison video has an invalid seed: {name}')
+            selected.append(video)
+        before, after = selected
+        if before['video'] == after['video'] or before['seed'] != after['seed']:
+            raise ValueError(f'Comparison videos must be distinct recordings of the exact same seed: {env_id}')
+        if before.get('outcome') != 'failure' or before.get('terminated') is not False:
+            raise ValueError(f'Historical comparison video must be an actual failure: {before["video"]}')
+        if (after.get('outcome') != 'success' or after.get('terminated') is not True
+                or after.get('timed_out') or after.get('actual_outcome') in ('recording_cutoff', 'source_timeout_cutoff')):
+            raise ValueError(f'After-fix comparison video must reach the environment goal: {after["video"]}')
+        report_name = entry.get('evaluation_report')
+        if not isinstance(report_name, str) or not report_name or '\\' in report_name:
+            raise ValueError('evaluation_report must be a repository-relative file path')
+        report = Path(report_name)
+        if report.is_absolute() or '..' in report.parts:
+            raise ValueError('evaluation_report must stay within the repository')
+        resolved = (root / report).resolve()
+        if not resolved.is_relative_to(root.resolve()) or not resolved.is_file():
+            raise ValueError(f'Updated evaluation report is missing or outside the repository: {report_name}')
+        comparisons[env_id] = {'environment': env_id, 'seed': before['seed'],
+                               'before': before, 'after': after,
+                               'evaluation_report': report.as_posix(),
+                               'evaluation_report_sha256': digest(resolved)}
+    return comparisons
+
+
+def select_outcomes(options, comparison=None, previous_row=None):
+    """Keep ordinary success selection separate from an explicit comparison."""
+    eligible = options
+    if comparison:
+        eligible = [video for video in options if video['video'] != comparison['after']['video']]
+    success = next((video for video in eligible if video['outcome'] == 'success'), None)
+    failure = next((video for video in eligible if video['outcome'] == 'failure'), None)
+    if comparison:
+        previous_success = (previous_row or {}).get('success') or {}
+        success = next((video for video in eligible if video['outcome'] == 'success'
+                        and video['video'] == previous_success.get('video')), success)
+        failure = comparison['before']
+    return success, failure
 
 
 def search_records(root):
@@ -318,6 +397,20 @@ def markdown_report(data):
         lines += ['', 'These are current rerun outcomes. The earlier three-seed evaluation remains 31 failures across 16 variants; it has not been rewritten to match the new recordings.', '']
     else:
         lines += ['No completed new recording differs from its expected success/failure outcome.', '']
+    if data.get('comparisons'):
+        lines += ['## After fix — same-seed comparisons', '',
+                  f"**{len(data['comparisons'])} validated comparison(s).** Each pair preserves the historical failure and shows a new environment success for the exact same variant and seed. The ordinary success column remains separate. Historical failed-seed lists are unchanged.", '',
+                  '| Variant | Seed | Historical failure — preserved | After fix — same seed | Updated evaluation |',
+                  '| --- | ---: | --- | --- | --- |']
+        for comparison in data['comparisons']:
+            before, after = comparison['before'], comparison['after']
+            name = comparison['environment'].removeprefix('kinder/')
+            anchor = quote(variant_anchor(comparison['environment']))
+            lines.append(f"| [{name}](outcomes.html#{anchor}) | {comparison['seed']} | "
+                         f"[Old failure · {before['steps']:,} actions]({quote(before['video'])}) | "
+                         f"[New success · {after['steps']:,} actions]({quote(after['video'])}) | "
+                         f"[Evaluation after the fix]({quote(comparison['evaluation_report_link'])}) |")
+        lines.append('')
     lines += ['## Coverage gaps', '']
     gaps = [r for r in data['variants'] if r['success'] is None or r['failure_required'] and r['failure'] is None]
     if gaps:
@@ -354,22 +447,36 @@ def html_report(data):
     cards = []
     for row in data['variants']:
         slots = []
-        for outcome in ('success', 'failure'):
-            video = row[outcome]
+        comparison = row.get('comparison')
+        choices = [('success', row['success'], 'Success'),
+                   ('failure', row['failure'], 'Historical failure — preserved' if comparison else 'Failure')]
+        if comparison:
+            choices.append(('after_fix', comparison['after'], 'After fix — same seed'))
+        for outcome, video, heading in choices:
             if video is None:
                 body = f'<p class="gap">{escape(slot_note(row, outcome))}</p>'
             else:
                 poster = f' poster="{escape(quote(video["poster"]), quote=True)}"' if video.get('poster') else ''
                 video_url = escape(quote(video['video']), quote=True)
-                body = (f'<p class="status {outcome}">{escape(outcome_label(video))}</p>'
+                status_class = 'success' if outcome == 'after_fix' else outcome
+                origin = ('New recording after the planner fix' if outcome == 'after_fix' else
+                          'Historical recording — preserved' if comparison and outcome == 'failure' else
+                          'Reused original' if video['original'] else 'New recording')
+                body = (f'<p class="status {status_class}">{escape(outcome_label(video))}</p>'
                         f'<video controls preload="none" playsinline{poster} src="{video_url}"></video>'
                         f'<p>Seed {video["seed"]} · {video["steps"]:,} actions · {video["duration_seconds"]:.1f} s playback</p>'
-                        f'<p class="meta">{"Reused original" if video["original"] else "New recording"} · {escape(budget_label(video))}</p>'
+                        f'<p class="meta">{origin} · {escape(budget_label(video))}</p>'
                         f'<p><a href="{video_url}">MP4</a> · <a href="{escape(quote(video["report"]), quote=True)}">Episode JSON</a></p>')
-                body += failed_seed_caption(row)
+                if outcome == 'after_fix':
+                    evaluation = escape(quote(comparison['evaluation_report_link']), quote=True)
+                    body += (f'<p class="comparison-note">The new run reaches the environment goal on '
+                             f'<strong>the same seed {comparison["seed"]}</strong> as the preserved failure beside it. '
+                             f'<a href="{evaluation}">Updated evaluation after the fix</a>.</p>')
+                else:
+                    body += failed_seed_caption(row)
                 if video['original'] and outcome == 'failure' and video.get('max_steps') != row['latest_max_steps']:
                     body += '<p class="notice">Historical failure recording: its action budget differs from the latest evaluation. Kept to avoid generating a duplicate.</p>'
-            slots.append(f'<section class="slot"><h3>{outcome.capitalize()}</h3>{body}</section>')
+            slots.append(f'<section class="slot"><h3>{escape(heading)}</h3>{body}</section>')
         tags = ' '.join(tag for tag, flag in [('success', row['success'] is not None), ('failure', row['failure'] is not None),
                          ('missing-success', row['success'] is None), ('missing-failure', row['failure_required'] and row['failure'] is None)] if flag)
         latest = ', '.join(map(str, row['latest_failure_seeds'])) or 'none'
@@ -381,11 +488,22 @@ def html_report(data):
         attempt_note = ''
         if row['search_attempts']:
             attempt_note = f'<p class="meta">{escape(search_note(row))} Outcomes and provenance are included in outcomes.json.</p>'
-        cards.append(f'<article data-family="{escape(row["family"], quote=True)}" data-tags="{tags}">'
+        slots_class = 'slots has-comparison' if comparison else 'slots'
+        anchor = escape(variant_anchor(row['environment']), quote=True)
+        cards.append(f'<article id="{anchor}" data-family="{escape(row["family"], quote=True)}" data-tags="{tags}">'
                      f'<h2>{escape(row["name"])}</h2><p class="meta">{escape(evaluation_note)}</p>'
-                     + attempt_note + '<div class="slots">' + ''.join(slots) + '</div></article>')
+                     + attempt_note + f'<div class="{slots_class}">' + ''.join(slots) + '</div></article>')
     family_options = ''.join(f'<option>{escape(family)}</option>' for family in sorted({r['family'] for r in data['variants']}))
     stamp = escape(data['generated_at_utc'])
+    comparison_intro = (f'<p><strong>{len(data["comparisons"])} same-seed comparison(s)</strong>: '
+                        'a third column shows success after a planner fix beside its preserved historical failure. '
+                        'Each comparison links to the updated evaluation; source failure lists remain historical.</p>') if data.get('comparisons') else ''
+    slot_intro = ('Each row is one registered benchmark variant. The ordinary success and failure columns are retained; '
+                  'registered comparisons add a success-after-fix column for the same seed. '
+                  'Success requires the environment’s goal flag. Available failure videos are reused.'
+                  if data.get('comparisons') else
+                  'Each row is one registered benchmark variant, with at most one success and one failure video. '
+                  'Success requires the environment’s goal flag. Available failure videos are reused.')
     discrepancy_html = ''
     if data['replay_discrepancies']:
         items = []
@@ -405,11 +523,12 @@ a{{color:var(--blue)}}header p{{max-width:1080px}}.summary{{font-size:1.15rem;fo
 .failed-seeds{{margin-top:16px;padding:12px;border:1px solid var(--line);border-radius:6px;background:#fff}}.failed-seeds summary{{cursor:pointer;font-size:.88rem}}.seed-list{{font:13px/1.7 ui-monospace,monospace;overflow-wrap:anywhere;margin:10px 0}}
 .filters{{display:flex;flex-wrap:wrap;gap:12px;position:sticky;top:0;background:#f2f5f8f5;padding:14px 0;z-index:2;border-bottom:1px solid var(--line)}}
 label{{display:flex;flex-direction:column;gap:4px;font-size:.82rem;font-weight:650}}input,select{{font:inherit;font-size:1rem;padding:9px;border:1px solid #b9c8d5;border-radius:6px;background:white;max-width:100%}}input{{width:350px}}
-article{{margin:24px 0;padding:20px;background:#fff;border:1px solid var(--line);border-radius:12px}}article[hidden]{{display:none}}.slots{{display:grid;grid-template-columns:1fr 1fr;gap:20px}}.slot{{min-width:0;background:#f8fafc;border-radius:8px;padding:16px}}
-video{{display:block;width:100%;max-height:520px;background:#101820;border-radius:6px}}.status{{font-size:.92rem;font-weight:650}}.success{{color:#166c41}}.failure{{color:#9e452c}}.gap,.notice{{color:#79551b;background:#fff4d9;padding:12px;border-radius:6px}}.gap{{min-height:110px}}footer{{margin-top:32px;color:var(--muted);font-size:.85rem}}@media(max-width:760px){{main{{padding:20px 12px}}.slots{{grid-template-columns:1fr}}input{{width:290px}}}}
+article{{margin:24px 0;padding:20px;background:#fff;border:1px solid var(--line);border-radius:12px;scroll-margin-top:110px}}article[hidden]{{display:none}}.slots{{display:grid;grid-template-columns:1fr 1fr;gap:20px}}.slots.has-comparison{{grid-template-columns:repeat(3,minmax(0,1fr))}}.slot{{min-width:0;background:#f8fafc;border-radius:8px;padding:16px}}
+video{{display:block;width:100%;max-height:520px;background:#101820;border-radius:6px}}.status{{font-size:.92rem;font-weight:650}}.success{{color:#166c41}}.failure{{color:#9e452c}}.gap,.notice{{color:#79551b;background:#fff4d9;padding:12px;border-radius:6px}}.gap{{min-height:110px}}footer{{margin-top:32px;color:var(--muted);font-size:.85rem}}@media(max-width:760px){{main{{padding:20px 12px}}.slots,.slots.has-comparison{{grid-template-columns:1fr}}input{{width:290px}}}}
 </style></head><body><main><header><h1>KinDER outcome videos</h1>
 <p class="summary">{summary['success_videos']} / 125 success videos · {summary['failure_videos']} / {summary['failure_slots']} failure videos · {summary['original_videos_reused']} originals reused</p>
-<p>Each row is one registered benchmark variant, with at most one success and one failure video. Success requires the environment’s goal flag. Available failure videos are reused.</p>
+<p>{slot_intro}</p>
+{comparison_intro}
 <p><a href="../reports/planner_results_300.md">300-seed source report</a> · <a href="../reports/latest_failures.md">Earlier failure audit</a> · <a href="OUTCOMES.md">Coverage report</a> · <a href="outcomes.json">Episode and provenance data</a></p>
 <p class="meta">Failed seed lists beneath the videos come from planner_results_300.md: seeds 0–299, 7,000 actions, 600-second scene timeout. Lists and counts reflect the completed runs present in that report. Video captions show the actual replay outcome.</p>
 <p class="meta">Earlier evaluation: seeds 0–2, 7,000 actions, 420-second scene timeout; 344 / 375 scenes solved. Reused videos retain their recorded budgets. New computation timeouts exclude rendering and encoding. Playback omits planning delays.</p>
@@ -425,7 +544,7 @@ for(const element of [search,family,outcome])element.addEventListener('input',fi
 
 
 def generate(directory, audit_path, inventory_path, *, jobs=2, refresh=False, posters=False,
-             seed_report_path=PROJECT / 'reports/planner_results_300.md'):
+             seed_report_path=PROJECT / 'reports/planner_results_300.md', comparison_manifest_path=None):
     root = PROJECT
     directory = directory.resolve()
     audit = read_json(audit_path)
@@ -436,20 +555,26 @@ def generate(directory, audit_path, inventory_path, *, jobs=2, refresh=False, po
     seed_records = read_seed_report(seed_report_path)
     original_by_name = {r['video']: r for r in inventory.get('videos', [])}
     previous_by_name = {r['video']: r for r in previous.get('videos', [])}
+    previous_by_environment = {r['environment']: r for r in previous.get('variants', [])}
     preservation = preserve_originals(inventory, root)
     paths = sorted(directory.glob('*.mp4'))
     def scan(path):
         return scan_video(path, directory, root, original_by_name, previous_by_name, refresh)
     with ThreadPoolExecutor(max_workers=jobs) as executor:
         videos = list(executor.map(scan, paths))
+    comparison_manifest_path = Path(comparison_manifest_path or directory / 'planner_comparisons.json').resolve()
+    comparisons = read_comparisons(comparison_manifest_path, root, videos,
+                                   {row['environment'] for row in audit['variants']})
+    for comparison in comparisons.values():
+        comparison['evaluation_report_link'] = relative(root / comparison['evaluation_report'], directory)
     attempts = search_records(root)
     variants = []
     for audit_row in audit['variants']:
         env_id = audit_row['environment']
         options = [v for v in videos if v.get('valid') and v.get('environment') == env_id]
         options.sort(key=lambda v: (not v['original'], v['seed'], v['steps'], v['video']))
-        success = next((v for v in options if v['outcome'] == 'success'), None)
-        failure = next((v for v in options if v['outcome'] == 'failure'), None)
+        comparison = comparisons.get(env_id)
+        success, failure = select_outcomes(options, comparison, previous_by_environment.get(env_id))
         new_failures = [v['seed'] for v in options if v['outcome'] == 'failure' and not v['original']]
         variant_attempts = [r for r in attempts if r['environment'] == env_id]
         current_success_seeds = {v['seed'] for v in options if v['terminated'] and not v['original']}
@@ -482,14 +607,15 @@ def generate(directory, audit_path, inventory_path, *, jobs=2, refresh=False, po
                                   'video': None, 'report': relative(root / attempt['report'], directory),
                                   'evidence_kind': attempt.get('evidence_kind'),
                                   'latest_stored_seed_outcome': 'failure'})
-        row = {'environment': env_id, 'name': env_id.removeprefix('kinder/'), 'family': audit_row['family'],
+        row = {'environment': env_id, 'name': env_id.removeprefix('kinder/'), 'anchor': variant_anchor(env_id), 'family': audit_row['family'],
                'report_300': ({**seed_records[env_id], 'source': relative(seed_report_path.resolve(), directory)}
                               if env_id in seed_records else {}),
                'latest_success_seeds': audit_row['success_seeds'], 'latest_failure_seeds': audit_row['failure_seeds'],
                'latest_timeout_seeds': audit_row['timeout_seeds'], 'latest_max_steps': audit_row['max_steps'],
                'latest_timeout_seconds': audit_row['timeout_seconds'],
-               'failure_required': bool(audit_row['failure_seeds'] or new_failures),
+               'failure_required': bool(audit_row['failure_seeds'] or new_failures or comparison),
                'success': success, 'failure': failure,
+               'comparison': comparison,
                'replay_discrepancies': discrepancies,
                'current_success_seeds': sorted(current_success_seeds),
                'current_failed_seeds': sorted(current_failed_seeds),
@@ -501,18 +627,28 @@ def generate(directory, audit_path, inventory_path, *, jobs=2, refresh=False, po
             for outcome in ('success', 'failure'):
                 if row[outcome]:
                     make_poster(row[outcome], directory, protected)
-    selected = [v for row in variants for v in (row['success'], row['failure']) if v]
+            if row['comparison']:
+                make_poster(row['comparison']['after'], directory, protected)
+    selected = list({video['video']: video for row in variants
+                     for video in (row['success'], row['failure'],
+                                   row['comparison']['after'] if row['comparison'] else None)
+                     if video}.values())
     summary = {'families': len({r['family'] for r in variants}), 'variants': len(variants),
                'success_videos': sum(r['success'] is not None for r in variants),
                'failure_slots': sum(r['failure_required'] for r in variants),
                'failure_videos': sum(r['failure'] is not None for r in variants),
                'original_videos_reused': sum(v['original'] for v in selected),
                'new_videos_selected': sum(not v['original'] for v in selected),
+               'same_seed_comparisons': len(comparisons),
+               'comparison_variants': list(comparisons),
                'source_replay_discrepancies': sum(len(r['replay_discrepancies']) for r in variants),
                'missing_success_variants': [r['environment'] for r in variants if r['success'] is None],
                'missing_failure_variants': [r['environment'] for r in variants if r['failure_required'] and r['failure'] is None],
                'invalid_or_pending_files': [v['video'] for v in videos if not v['valid']]}
     data = {'schema_version': 1, 'generated_at_utc': datetime.now(timezone.utc).isoformat(),
+            'comparison_manifest': ({'source': relative(comparison_manifest_path, root),
+                                     'sha256': digest(comparison_manifest_path)} if comparison_manifest_path.is_file() else None),
+            'comparisons': [row['comparison'] for row in variants if row['comparison']],
             'seed_report_300': {'source': relative(seed_report_path.resolve(), root),
                                 'sha256': digest(seed_report_path) if seed_report_path.is_file() else None,
                                 'variants_with_results': len(seed_records)},
@@ -536,11 +672,13 @@ def main():
     parser.add_argument('--refresh-validation', action='store_true', help='Decode all completed MP4s again even if unchanged')
     parser.add_argument('--posters', action='store_true', help='Extract first-frame posters for new selected videos only')
     parser.add_argument('--seed-report', type=Path, default=PROJECT / 'reports/planner_results_300.md')
+    parser.add_argument('--comparisons', type=Path, help='Optional manifest; defaults to DIRECTORY/planner_comparisons.json')
     args = parser.parse_args()
     if args.jobs < 1:
         parser.error('--jobs must be positive')
     data = generate(args.directory, args.audit, args.inventory, jobs=args.jobs,
-                    refresh=args.refresh_validation, posters=args.posters, seed_report_path=args.seed_report)
+                    refresh=args.refresh_validation, posters=args.posters, seed_report_path=args.seed_report,
+                    comparison_manifest_path=args.comparisons)
     print(json.dumps({'summary': data['summary'], 'preservation': {k: v for k, v in data['preservation'].items() if k != 'files'}}, indent=2))
     if not data['preservation']['all_preserved']:
         parser.exit(1, 'Original-file preservation mismatch; see outcomes.json.\n')

@@ -1,8 +1,10 @@
-"""Approach the target from above and push it along the table."""
+"""Carry narrow blocks or approach from above and push along the table."""
 
 from math import cos, pi, sin, sqrt
 
 import numpy as np
+
+from benchmarks.DynObstruction2D.clear_surface import ClearSurfaceController
 
 
 WORLD_WIDTH = 1 + sqrt(5)
@@ -13,7 +15,7 @@ ROBOT_FEATURES = ("x", "y", "theta", "arm_joint", "finger_gap")
 
 
 class Agent:
-    """Use the closed fingers as a pusher, tracking the moving block."""
+    """Choose a clear-table transfer or track pushes through obstructions."""
 
     benchmark_env_id = "kinder/DynObstruction2D-o2-v0"
 
@@ -25,6 +27,9 @@ class Agent:
         self.previous_x = None
         self.stationary_steps = 0
         self.recovering = False
+        self.checked_scene = False
+        self.clear_controller = None
+        self.after_wall_transfer = False
 
     def _plan(self, x, width, goal):
         self.direction = np.sign(goal - x)
@@ -49,6 +54,22 @@ class Agent:
         x = state.get(block, "x")
         goal = state.get(objects["target_surface"], "x")
         robot = np.array([state.get(objects["robot"], f) for f in ROBOT_FEATURES])
+        if not self.checked_scene:
+            self.checked_scene = True
+            self.clear_controller = ClearSurfaceController.create(state, objects, self.action_space)
+        if self.clear_controller is not None:
+            action = self.clear_controller.act(state, objects, robot)
+            self.phase = self.clear_controller.phase
+            if action is not None:
+                return action
+            # The wall maneuver has made room for the ordinary side approach.
+            self.clear_controller = None
+            self.phase = "start"
+            self.after_wall_transfer = True
+        if self.after_wall_transfer:
+            # Reflected wall approaches can leave an equivalent angle above
+            # pi. Avoid an unnecessary full turn while returning to the side.
+            robot[2] = (robot[2] + pi) % (2 * pi) - pi
         self.steps += 1
         if self.previous_x is not None and abs(x - self.previous_x) < .002:
             self.stationary_steps += 1

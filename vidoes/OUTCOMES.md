@@ -19,6 +19,14 @@ Original-file preservation: **124/124 SHA-256 hashes unchanged**. Original video
 
 These are current rerun outcomes. The earlier three-seed evaluation remains 31 failures across 16 variants; it has not been rewritten to match the new recordings.
 
+## After fix — same-seed comparisons
+
+**1 validated comparison(s).** Each pair preserves the historical failure and shows a new environment success for the exact same variant and seed. The ordinary success column remains separate. Historical failed-seed lists are unchanged.
+
+| Variant | Seed | Historical failure — preserved | After fix — same seed | Updated evaluation |
+| --- | ---: | --- | --- | --- |
+| [DynObstruction2D-o0-v0](outcomes.html#dynobstruction2d-o0-v0) | 7 | [Old failure · 7,000 actions](DynObstruction2D-o0-v0_planner_seed-7.mp4) | [New success · 92 actions](DynObstruction2D-o0-v0_planner_seed-7_after-fix.mp4) | [Evaluation after the fix](../reports/dyn_obstruction_o0_300_after.md) |
+
 ## Coverage gaps
 
 - **LimbRepositioning3D-bed-right-arm-v0 — success:** No successful run verified in tested seeds 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12. A success video cannot be labelled without a verified success.

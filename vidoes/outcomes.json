@@ -1,6 +1,111 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-21T18:08:38.628406+00:00",
+  "generated_at_utc": "2026-12-21T18:31:29.029917+00:00",
+  "comparison_manifest": {
+    "source": "vidoes/planner_comparisons.json",
+    "sha256": "b706ad9a1be7900aff1cd53e36794d916ca0fd4e656b5e06e51b3b8efb2ea54e"
+  },
+  "comparisons": [
+    {
+      "environment": "kinder/DynObstruction2D-o0-v0",
+      "seed": 7,
+      "before": {
+        "video": "DynObstruction2D-o0-v0_planner_seed-7.mp4",
+        "report": "DynObstruction2D-o0-v0_planner_seed-7.json",
+        "original": false,
+        "environment": "kinder/DynObstruction2D-o0-v0",
+        "seed": 7,
+        "steps": 7000,
+        "outcome": "failure",
+        "failure_kind": "step_limit",
+        "expected_outcome": "failure",
+        "actual_outcome": "step_limit",
+        "terminated": false,
+        "timed_out": false,
+        "max_steps": 7000,
+        "timeout_seconds": 600.0,
+        "recording": {
+          "video": "DynObstruction2D-o0-v0_planner_seed-7.mp4",
+          "fps": 60,
+          "stop_after_steps": null,
+          "outcome_matches_expected": true,
+          "computation_seconds": 17.42424566677073,
+          "elapsed_seconds": 134.5069823169615,
+          "timeout_seconds": 600.0,
+          "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+          "source": {
+            "report": "reports/planner_results_300.md",
+            "outcome": "step_limit",
+            "timeout_seconds": 600.0
+          }
+        },
+        "poster": "DynObstruction2D-o0-v0_planner_seed-7.poster.jpg",
+        "sha256": "ea11d949a4bc2f23969ea6743409f671827edc5fff2a81b79525aad23f8baa1e",
+        "size_bytes": 5064529,
+        "mtime_ns": 1797876102392425134,
+        "valid": true,
+        "issues": [],
+        "frames": 7180,
+        "fps": 60.0,
+        "dimensions": [
+          810,
+          588
+        ],
+        "duration_seconds": 119.667,
+        "codec": "h264",
+        "validation": "Cached ffprobe result; SHA-256 unchanged"
+      },
+      "after": {
+        "video": "DynObstruction2D-o0-v0_planner_seed-7_after-fix.mp4",
+        "report": "DynObstruction2D-o0-v0_planner_seed-7_after-fix.json",
+        "original": false,
+        "environment": "kinder/DynObstruction2D-o0-v0",
+        "seed": 7,
+        "steps": 92,
+        "outcome": "success",
+        "failure_kind": null,
+        "expected_outcome": "success",
+        "actual_outcome": "success",
+        "terminated": true,
+        "timed_out": false,
+        "max_steps": 7000,
+        "timeout_seconds": 600.0,
+        "recording": {
+          "video": "DynObstruction2D-o0-v0_planner_seed-7_after-fix.mp4",
+          "fps": 60,
+          "stop_after_steps": null,
+          "outcome_matches_expected": true,
+          "computation_seconds": 0.20387924055103213,
+          "elapsed_seconds": 2.1909570110146888,
+          "timeout_seconds": 600.0,
+          "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+          "source": {
+            "report": "reports/dyn_obstruction_o0_300_after.json",
+            "outcome": "success",
+            "timeout_seconds": 600.0
+          }
+        },
+        "poster": "DynObstruction2D-o0-v0_planner_seed-7_after-fix.poster.jpg",
+        "sha256": "11536f58f194e63013406f0db04eee2387fec6c36d5fc1af75cb309777e00f71",
+        "size_bytes": 94798,
+        "mtime_ns": 1797877861551843471,
+        "valid": true,
+        "issues": [],
+        "frames": 272,
+        "fps": 60.0,
+        "dimensions": [
+          810,
+          588
+        ],
+        "duration_seconds": 4.534,
+        "codec": "h264",
+        "validation": "ffprobe -count_frames"
+      },
+      "evaluation_report": "reports/dyn_obstruction_o0_300_after.md",
+      "evaluation_report_sha256": "02707d0237ffa71ffe353adf206bd3a65c5694efbbe4e7a2955d791e1e62d05b",
+      "evaluation_report_link": "../reports/dyn_obstruction_o0_300_after.md"
+    }
+  ],
   "seed_report_300": {
     "source": "reports/planner_results_300.md",
     "sha256": "66a4e9a767858b45a7e7004b4bdf2850d5b84323219c6031cc2be362cb90fa89",
@@ -113,7 +218,11 @@
     "failure_slots": 24,
     "failure_videos": 21,
     "original_videos_reused": 30,
-    "new_videos_selected": 111,
+    "new_videos_selected": 112,
+    "same_seed_comparisons": 1,
+    "comparison_variants": [
+      "kinder/DynObstruction2D-o0-v0"
+    ],
     "source_replay_discrepancies": 4,
     "missing_success_variants": [
       "kinder/LimbRepositioning3D-bed-right-arm-v0",
@@ -888,6 +997,7 @@
     {
       "environment": "kinder/BalanceBeam3D-o3-v0",
       "name": "BalanceBeam3D-o3-v0",
+      "anchor": "balancebeam3d-o3-v0",
       "family": "BalanceBeam3D",
       "report_300": {
         "completed_runs": 300,
@@ -943,6 +1053,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
@@ -951,6 +1062,7 @@
     {
       "environment": "kinder/BaseMotion3D-v0",
       "name": "BaseMotion3D-v0",
+      "anchor": "basemotion3d-v0",
       "family": "BaseMotion3D",
       "report_300": {
         "completed_runs": 300,
@@ -1004,6 +1116,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
@@ -1012,6 +1125,7 @@
     {
       "environment": "kinder/ClutteredRetrieval2D-o1-v0",
       "name": "ClutteredRetrieval2D-o1-v0",
+      "anchor": "clutteredretrieval2d-o1-v0",
       "family": "ClutteredRetrieval2D",
       "report_300": {
         "completed_runs": 300,
@@ -1079,6 +1193,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -1089,6 +1204,7 @@
     {
       "environment": "kinder/ClutteredRetrieval2D-o10-v0",
       "name": "ClutteredRetrieval2D-o10-v0",
+      "anchor": "clutteredretrieval2d-o10-v0",
       "family": "ClutteredRetrieval2D",
       "report_300": {
         "completed_runs": 300,
@@ -1142,6 +1258,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
@@ -1150,6 +1267,7 @@
     {
       "environment": "kinder/ClutteredRetrieval2D-o25-v0",
       "name": "ClutteredRetrieval2D-o25-v0",
+      "anchor": "clutteredretrieval2d-o25-v0",
       "family": "ClutteredRetrieval2D",
       "report_300": {
         "completed_runs": 300,
@@ -1232,6 +1350,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -1242,6 +1361,7 @@
     {
       "environment": "kinder/ClutteredStorage2D-b1-v0",
       "name": "ClutteredStorage2D-b1-v0",
+      "anchor": "clutteredstorage2d-b1-v0",
       "family": "ClutteredStorage2D",
       "report_300": {
         "completed_runs": 300,
@@ -1309,6 +1429,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -1319,6 +1440,7 @@
     {
       "environment": "kinder/ClutteredStorage2D-b15-v0",
       "name": "ClutteredStorage2D-b15-v0",
+      "anchor": "clutteredstorage2d-b15-v0",
       "family": "ClutteredStorage2D",
       "report_300": {
         "completed_runs": 300,
@@ -1386,6 +1508,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -1396,6 +1519,7 @@
     {
       "environment": "kinder/ClutteredStorage2D-b3-v0",
       "name": "ClutteredStorage2D-b3-v0",
+      "anchor": "clutteredstorage2d-b3-v0",
       "family": "ClutteredStorage2D",
       "report_300": {
         "completed_runs": 300,
@@ -1463,6 +1587,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -1473,6 +1598,7 @@
     {
       "environment": "kinder/ClutteredStorage2D-b7-v0",
       "name": "ClutteredStorage2D-b7-v0",
+      "anchor": "clutteredstorage2d-b7-v0",
       "family": "ClutteredStorage2D",
       "report_300": {
         "completed_runs": 300,
@@ -1526,6 +1652,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
@@ -1534,6 +1661,7 @@
     {
       "environment": "kinder/ConstrainedCupboard3D-o1-v0",
       "name": "ConstrainedCupboard3D-o1-v0",
+      "anchor": "constrainedcupboard3d-o1-v0",
       "family": "ConstrainedCupboard3D",
       "report_300": {
         "completed_runs": 300,
@@ -1587,6 +1715,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
@@ -1595,6 +1724,7 @@
     {
       "environment": "kinder/ConstrainedCupboard3D-o2-v0",
       "name": "ConstrainedCupboard3D-o2-v0",
+      "anchor": "constrainedcupboard3d-o2-v0",
       "family": "ConstrainedCupboard3D",
       "report_300": {
         "completed_runs": 300,
@@ -1666,6 +1796,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -1676,6 +1807,7 @@
     {
       "environment": "kinder/ConstrainedCupboard3D-o3-v0",
       "name": "ConstrainedCupboard3D-o3-v0",
+      "anchor": "constrainedcupboard3d-o3-v0",
       "family": "ConstrainedCupboard3D",
       "report_300": {
         "completed_runs": 300,
@@ -1759,6 +1891,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -1769,6 +1902,7 @@
     {
       "environment": "kinder/ConstrainedCupboard3D-o4-v0",
       "name": "ConstrainedCupboard3D-o4-v0",
+      "anchor": "constrainedcupboard3d-o4-v0",
       "family": "ConstrainedCupboard3D",
       "report_300": {
         "completed_runs": 300,
@@ -1861,6 +1995,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -1871,6 +2006,7 @@
     {
       "environment": "kinder/ConstrainedCupboard3D-o5-v0",
       "name": "ConstrainedCupboard3D-o5-v0",
+      "anchor": "constrainedcupboard3d-o5-v0",
       "family": "ConstrainedCupboard3D",
       "report_300": {
         "completed_runs": 300,
@@ -1977,6 +2113,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -1987,6 +2124,7 @@
     {
       "environment": "kinder/ConstrainedCupboard3D-o6-v0",
       "name": "ConstrainedCupboard3D-o6-v0",
+      "anchor": "constrainedcupboard3d-o6-v0",
       "family": "ConstrainedCupboard3D",
       "report_300": {
         "completed_runs": 300,
@@ -2107,6 +2245,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -2117,6 +2256,7 @@
     {
       "environment": "kinder/DynObstruction2D-o0-v0",
       "name": "DynObstruction2D-o0-v0",
+      "anchor": "dynobstruction2d-o0-v0",
       "family": "DynObstruction2D",
       "report_300": {
         "completed_runs": 300,
@@ -2262,9 +2402,109 @@
         "codec": "h264",
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
+      "comparison": {
+        "environment": "kinder/DynObstruction2D-o0-v0",
+        "seed": 7,
+        "before": {
+          "video": "DynObstruction2D-o0-v0_planner_seed-7.mp4",
+          "report": "DynObstruction2D-o0-v0_planner_seed-7.json",
+          "original": false,
+          "environment": "kinder/DynObstruction2D-o0-v0",
+          "seed": 7,
+          "steps": 7000,
+          "outcome": "failure",
+          "failure_kind": "step_limit",
+          "expected_outcome": "failure",
+          "actual_outcome": "step_limit",
+          "terminated": false,
+          "timed_out": false,
+          "max_steps": 7000,
+          "timeout_seconds": 600.0,
+          "recording": {
+            "video": "DynObstruction2D-o0-v0_planner_seed-7.mp4",
+            "fps": 60,
+            "stop_after_steps": null,
+            "outcome_matches_expected": true,
+            "computation_seconds": 17.42424566677073,
+            "elapsed_seconds": 134.5069823169615,
+            "timeout_seconds": 600.0,
+            "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+            "source": {
+              "report": "reports/planner_results_300.md",
+              "outcome": "step_limit",
+              "timeout_seconds": 600.0
+            }
+          },
+          "poster": "DynObstruction2D-o0-v0_planner_seed-7.poster.jpg",
+          "sha256": "ea11d949a4bc2f23969ea6743409f671827edc5fff2a81b79525aad23f8baa1e",
+          "size_bytes": 5064529,
+          "mtime_ns": 1797876102392425134,
+          "valid": true,
+          "issues": [],
+          "frames": 7180,
+          "fps": 60.0,
+          "dimensions": [
+            810,
+            588
+          ],
+          "duration_seconds": 119.667,
+          "codec": "h264",
+          "validation": "Cached ffprobe result; SHA-256 unchanged"
+        },
+        "after": {
+          "video": "DynObstruction2D-o0-v0_planner_seed-7_after-fix.mp4",
+          "report": "DynObstruction2D-o0-v0_planner_seed-7_after-fix.json",
+          "original": false,
+          "environment": "kinder/DynObstruction2D-o0-v0",
+          "seed": 7,
+          "steps": 92,
+          "outcome": "success",
+          "failure_kind": null,
+          "expected_outcome": "success",
+          "actual_outcome": "success",
+          "terminated": true,
+          "timed_out": false,
+          "max_steps": 7000,
+          "timeout_seconds": 600.0,
+          "recording": {
+            "video": "DynObstruction2D-o0-v0_planner_seed-7_after-fix.mp4",
+            "fps": 60,
+            "stop_after_steps": null,
+            "outcome_matches_expected": true,
+            "computation_seconds": 0.20387924055103213,
+            "elapsed_seconds": 2.1909570110146888,
+            "timeout_seconds": 600.0,
+            "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+            "source": {
+              "report": "reports/dyn_obstruction_o0_300_after.json",
+              "outcome": "success",
+              "timeout_seconds": 600.0
+            }
+          },
+          "poster": "DynObstruction2D-o0-v0_planner_seed-7_after-fix.poster.jpg",
+          "sha256": "11536f58f194e63013406f0db04eee2387fec6c36d5fc1af75cb309777e00f71",
+          "size_bytes": 94798,
+          "mtime_ns": 1797877861551843471,
+          "valid": true,
+          "issues": [],
+          "frames": 272,
+          "fps": 60.0,
+          "dimensions": [
+            810,
+            588
+          ],
+          "duration_seconds": 4.534,
+          "codec": "h264",
+          "validation": "ffprobe -count_frames"
+        },
+        "evaluation_report": "reports/dyn_obstruction_o0_300_after.md",
+        "evaluation_report_sha256": "02707d0237ffa71ffe353adf206bd3a65c5694efbbe4e7a2955d791e1e62d05b",
+        "evaluation_report_link": "../reports/dyn_obstruction_o0_300_after.md"
+      },
       "replay_discrepancies": [],
       "current_success_seeds": [
-        0
+        0,
+        7
       ],
       "current_failed_seeds": [
         7
@@ -2274,6 +2514,7 @@
     {
       "environment": "kinder/DynObstruction2D-o1-v0",
       "name": "DynObstruction2D-o1-v0",
+      "anchor": "dynobstruction2d-o1-v0",
       "family": "DynObstruction2D",
       "report_300": {
         "completed_runs": 300,
@@ -2415,6 +2656,7 @@
         "codec": "h264",
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -2427,6 +2669,7 @@
     {
       "environment": "kinder/DynObstruction2D-o2-v0",
       "name": "DynObstruction2D-o2-v0",
+      "anchor": "dynobstruction2d-o2-v0",
       "family": "DynObstruction2D",
       "report_300": {
         "completed_runs": 300,
@@ -2566,6 +2809,7 @@
         "codec": "h264",
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [
@@ -2576,6 +2820,7 @@
     {
       "environment": "kinder/DynObstruction2D-o3-v0",
       "name": "DynObstruction2D-o3-v0",
+      "anchor": "dynobstruction2d-o3-v0",
       "family": "DynObstruction2D",
       "report_300": {
         "completed_runs": 300,
@@ -2746,6 +2991,7 @@
         "codec": "h264",
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -2758,6 +3004,7 @@
     {
       "environment": "kinder/DynPushPullHook2D-o0-v0",
       "name": "DynPushPullHook2D-o0-v0",
+      "anchor": "dynpushpullhook2d-o0-v0",
       "family": "DynPushPullHook2D",
       "report_300": {
         "completed_runs": 300,
@@ -2882,8 +3129,9 @@
         ],
         "duration_seconds": 119.667,
         "codec": "h264",
-        "validation": "ffprobe -count_frames"
+        "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -2896,6 +3144,7 @@
     {
       "environment": "kinder/DynPushPullHook2D-o1-v0",
       "name": "DynPushPullHook2D-o1-v0",
+      "anchor": "dynpushpullhook2d-o1-v0",
       "family": "DynPushPullHook2D",
       "report_300": {
         "completed_runs": 300,
@@ -3022,8 +3271,9 @@
         ],
         "duration_seconds": 119.667,
         "codec": "h264",
-        "validation": "ffprobe -count_frames"
+        "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [
@@ -3034,6 +3284,7 @@
     {
       "environment": "kinder/DynPushPullHook2D-o5-v0",
       "name": "DynPushPullHook2D-o5-v0",
+      "anchor": "dynpushpullhook2d-o5-v0",
       "family": "DynPushPullHook2D",
       "report_300": {
         "completed_runs": 300,
@@ -3190,8 +3441,9 @@
         ],
         "duration_seconds": 119.667,
         "codec": "h264",
-        "validation": "ffprobe -count_frames"
+        "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -3204,6 +3456,7 @@
     {
       "environment": "kinder/DynPushT2D-t1-v0",
       "name": "DynPushT2D-t1-v0",
+      "anchor": "dynpusht2d-t1-v0",
       "family": "DynPushT2D",
       "report_300": {
         "completed_runs": 300,
@@ -3332,8 +3585,9 @@
         ],
         "duration_seconds": 119.667,
         "codec": "h264",
-        "validation": "ffprobe -count_frames"
+        "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [
@@ -3344,6 +3598,7 @@
     {
       "environment": "kinder/DynScoopPour2D-o10-v0",
       "name": "DynScoopPour2D-o10-v0",
+      "anchor": "dynscooppour2d-o10-v0",
       "family": "DynScoopPour2D",
       "report_300": {
         "completed_runs": 300,
@@ -3604,6 +3859,7 @@
         "codec": "h264",
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -3616,6 +3872,7 @@
     {
       "environment": "kinder/DynScoopPour2D-o20-v0",
       "name": "DynScoopPour2D-o20-v0",
+      "anchor": "dynscooppour2d-o20-v0",
       "family": "DynScoopPour2D",
       "report_300": {
         "completed_runs": 300,
@@ -3875,6 +4132,7 @@
         "codec": "h264",
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -3887,6 +4145,7 @@
     {
       "environment": "kinder/DynScoopPour2D-o30-v0",
       "name": "DynScoopPour2D-o30-v0",
+      "anchor": "dynscooppour2d-o30-v0",
       "family": "DynScoopPour2D",
       "report_300": {
         "completed_runs": 300,
@@ -4125,6 +4384,7 @@
         "codec": "h264",
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [
@@ -4135,6 +4395,7 @@
     {
       "environment": "kinder/DynScoopPour2D-o50-v0",
       "name": "DynScoopPour2D-o50-v0",
+      "anchor": "dynscooppour2d-o50-v0",
       "family": "DynScoopPour2D",
       "report_300": {
         "completed_runs": 300,
@@ -4386,6 +4647,7 @@
         "codec": "h264",
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -4398,6 +4660,7 @@
     {
       "environment": "kinder/Dynamo3D-o1-v0",
       "name": "Dynamo3D-o1-v0",
+      "anchor": "dynamo3d-o1-v0",
       "family": "Dynamo3D",
       "report_300": {
         "completed_runs": 300,
@@ -4465,6 +4728,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -4475,6 +4739,7 @@
     {
       "environment": "kinder/Dynamo3D-o12-v0",
       "name": "Dynamo3D-o12-v0",
+      "anchor": "dynamo3d-o12-v0",
       "family": "Dynamo3D",
       "report_300": {
         "completed_runs": 300,
@@ -4542,6 +4807,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -4552,6 +4818,7 @@
     {
       "environment": "kinder/Dynamo3D-o3-v0",
       "name": "Dynamo3D-o3-v0",
+      "anchor": "dynamo3d-o3-v0",
       "family": "Dynamo3D",
       "report_300": {
         "completed_runs": 300,
@@ -4605,6 +4872,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
@@ -4613,6 +4881,7 @@
     {
       "environment": "kinder/FrankaPickPlace3D-o1-v0",
       "name": "FrankaPickPlace3D-o1-v0",
+      "anchor": "frankapickplace3d-o1-v0",
       "family": "FrankaPickPlace3D",
       "report_300": {
         "completed_runs": 300,
@@ -4666,6 +4935,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -4676,6 +4946,7 @@
     {
       "environment": "kinder/KinematicCylinderShelf3D-o1-v0",
       "name": "KinematicCylinderShelf3D-o1-v0",
+      "anchor": "kinematiccylindershelf3d-o1-v0",
       "family": "KinematicCylinderShelf3D",
       "report_300": {
         "completed_runs": 300,
@@ -4743,6 +5014,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -4753,6 +5025,7 @@
     {
       "environment": "kinder/KinematicCylinderShelf3D-o2-v0",
       "name": "KinematicCylinderShelf3D-o2-v0",
+      "anchor": "kinematiccylindershelf3d-o2-v0",
       "family": "KinematicCylinderShelf3D",
       "report_300": {
         "completed_runs": 300,
@@ -4820,6 +5093,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -4830,6 +5104,7 @@
     {
       "environment": "kinder/KinematicCylinderShelf3D-o3-v0",
       "name": "KinematicCylinderShelf3D-o3-v0",
+      "anchor": "kinematiccylindershelf3d-o3-v0",
       "family": "KinematicCylinderShelf3D",
       "report_300": {
         "completed_runs": 300,
@@ -4899,6 +5174,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -4909,6 +5185,7 @@
     {
       "environment": "kinder/KinematicShelf3D-o1-v0",
       "name": "KinematicShelf3D-o1-v0",
+      "anchor": "kinematicshelf3d-o1-v0",
       "family": "KinematicShelf3D",
       "report_300": {
         "completed_runs": 300,
@@ -4976,6 +5253,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -4986,6 +5264,7 @@
     {
       "environment": "kinder/KinematicShelf3D-o10-v0",
       "name": "KinematicShelf3D-o10-v0",
+      "anchor": "kinematicshelf3d-o10-v0",
       "family": "KinematicShelf3D",
       "report_300": {
         "completed_runs": 300,
@@ -5062,6 +5341,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -5072,6 +5352,7 @@
     {
       "environment": "kinder/KinematicShelf3D-o2-v0",
       "name": "KinematicShelf3D-o2-v0",
+      "anchor": "kinematicshelf3d-o2-v0",
       "family": "KinematicShelf3D",
       "report_300": {
         "completed_runs": 300,
@@ -5139,6 +5420,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -5149,6 +5431,7 @@
     {
       "environment": "kinder/KinematicShelf3D-o3-v0",
       "name": "KinematicShelf3D-o3-v0",
+      "anchor": "kinematicshelf3d-o3-v0",
       "family": "KinematicShelf3D",
       "report_300": {
         "completed_runs": 300,
@@ -5202,6 +5485,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
@@ -5210,6 +5494,7 @@
     {
       "environment": "kinder/KinematicShelf3D-o5-v0",
       "name": "KinematicShelf3D-o5-v0",
+      "anchor": "kinematicshelf3d-o5-v0",
       "family": "KinematicShelf3D",
       "report_300": {
         "completed_runs": 300,
@@ -5279,6 +5564,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -5289,6 +5575,7 @@
     {
       "environment": "kinder/LimbRepositioning3D-bed-left-arm-v0",
       "name": "LimbRepositioning3D-bed-left-arm-v0",
+      "anchor": "limbrepositioning3d-bed-left-arm-v0",
       "family": "LimbRepositioning3D",
       "report_300": {
         "completed_runs": 300,
@@ -5356,6 +5643,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -5366,6 +5654,7 @@
     {
       "environment": "kinder/LimbRepositioning3D-bed-left-leg-v0",
       "name": "LimbRepositioning3D-bed-left-leg-v0",
+      "anchor": "limbrepositioning3d-bed-left-leg-v0",
       "family": "LimbRepositioning3D",
       "report_300": {
         "completed_runs": 300,
@@ -5433,6 +5722,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -5443,6 +5733,7 @@
     {
       "environment": "kinder/LimbRepositioning3D-bed-right-arm-v0",
       "name": "LimbRepositioning3D-bed-right-arm-v0",
+      "anchor": "limbrepositioning3d-bed-right-arm-v0",
       "family": "LimbRepositioning3D",
       "report_300": {
         "completed_runs": 300,
@@ -5811,6 +6102,7 @@
         "codec": "h264",
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [
@@ -5992,6 +6284,7 @@
     {
       "environment": "kinder/LimbRepositioning3D-bed-right-leg-v0",
       "name": "LimbRepositioning3D-bed-right-leg-v0",
+      "anchor": "limbrepositioning3d-bed-right-leg-v0",
       "family": "LimbRepositioning3D",
       "report_300": {
         "completed_runs": 300,
@@ -6059,6 +6352,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -6069,6 +6363,7 @@
     {
       "environment": "kinder/LimbRepositioning3D-human-left-arm-v0",
       "name": "LimbRepositioning3D-human-left-arm-v0",
+      "anchor": "limbrepositioning3d-human-left-arm-v0",
       "family": "LimbRepositioning3D",
       "report_300": {
         "completed_runs": 300,
@@ -6197,6 +6492,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -6207,6 +6503,7 @@
     {
       "environment": "kinder/LimbRepositioning3D-human-left-leg-v0",
       "name": "LimbRepositioning3D-human-left-leg-v0",
+      "anchor": "limbrepositioning3d-human-left-leg-v0",
       "family": "LimbRepositioning3D",
       "report_300": {
         "completed_runs": 300,
@@ -6534,6 +6831,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [
         {
           "environment": "kinder/LimbRepositioning3D-human-left-leg-v0",
@@ -6826,6 +7124,7 @@
     {
       "environment": "kinder/LimbRepositioning3D-human-right-arm-v0",
       "name": "LimbRepositioning3D-human-right-arm-v0",
+      "anchor": "limbrepositioning3d-human-right-arm-v0",
       "family": "LimbRepositioning3D",
       "report_300": {
         "completed_runs": 300,
@@ -6893,6 +7192,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -6903,6 +7203,7 @@
     {
       "environment": "kinder/LimbRepositioning3D-human-right-leg-v0",
       "name": "LimbRepositioning3D-human-right-leg-v0",
+      "anchor": "limbrepositioning3d-human-right-leg-v0",
       "family": "LimbRepositioning3D",
       "report_300": {
         "completed_runs": 300,
@@ -6972,6 +7273,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -6982,6 +7284,7 @@
     {
       "environment": "kinder/LimbRepositioning3D-isolated-left-arm-v0",
       "name": "LimbRepositioning3D-isolated-left-arm-v0",
+      "anchor": "limbrepositioning3d-isolated-left-arm-v0",
       "family": "LimbRepositioning3D",
       "report_300": {
         "completed_runs": 300,
@@ -7163,6 +7466,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [
         {
           "environment": "kinder/LimbRepositioning3D-isolated-left-arm-v0",
@@ -7439,6 +7743,7 @@
     {
       "environment": "kinder/LimbRepositioning3D-isolated-left-leg-v0",
       "name": "LimbRepositioning3D-isolated-left-leg-v0",
+      "anchor": "limbrepositioning3d-isolated-left-leg-v0",
       "family": "LimbRepositioning3D",
       "report_300": {
         "completed_runs": 300,
@@ -7513,6 +7818,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -7523,6 +7829,7 @@
     {
       "environment": "kinder/LimbRepositioning3D-isolated-right-arm-v0",
       "name": "LimbRepositioning3D-isolated-right-arm-v0",
+      "anchor": "limbrepositioning3d-isolated-right-arm-v0",
       "family": "LimbRepositioning3D",
       "report_300": {
         "completed_runs": 299,
@@ -7590,6 +7897,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -7600,6 +7908,7 @@
     {
       "environment": "kinder/LimbRepositioning3D-isolated-right-leg-v0",
       "name": "LimbRepositioning3D-isolated-right-leg-v0",
+      "anchor": "limbrepositioning3d-isolated-right-leg-v0",
       "family": "LimbRepositioning3D",
       "report_300": {
         "completed_runs": 299,
@@ -7667,6 +7976,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -7677,6 +7987,7 @@
     {
       "environment": "kinder/LimbRepositioning3D-wheelchair-left-arm-v0",
       "name": "LimbRepositioning3D-wheelchair-left-arm-v0",
+      "anchor": "limbrepositioning3d-wheelchair-left-arm-v0",
       "family": "LimbRepositioning3D",
       "report_300": {
         "completed_runs": 297,
@@ -7730,6 +8041,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
@@ -7738,6 +8050,7 @@
     {
       "environment": "kinder/LimbRepositioning3D-wheelchair-left-leg-v0",
       "name": "LimbRepositioning3D-wheelchair-left-leg-v0",
+      "anchor": "limbrepositioning3d-wheelchair-left-leg-v0",
       "family": "LimbRepositioning3D",
       "report_300": {
         "completed_runs": 299,
@@ -8105,6 +8418,7 @@
         "codec": "h264",
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [
@@ -8286,6 +8600,7 @@
     {
       "environment": "kinder/LimbRepositioning3D-wheelchair-right-arm-v0",
       "name": "LimbRepositioning3D-wheelchair-right-arm-v0",
+      "anchor": "limbrepositioning3d-wheelchair-right-arm-v0",
       "family": "LimbRepositioning3D",
       "report_300": {
         "completed_runs": 298,
@@ -8353,6 +8668,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -8363,6 +8679,7 @@
     {
       "environment": "kinder/LimbRepositioning3D-wheelchair-right-leg-v0",
       "name": "LimbRepositioning3D-wheelchair-right-leg-v0",
+      "anchor": "limbrepositioning3d-wheelchair-right-leg-v0",
       "family": "LimbRepositioning3D",
       "report_300": {
         "completed_runs": 299,
@@ -8430,6 +8747,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -8440,6 +8758,7 @@
     {
       "environment": "kinder/Motion2D-p0-v0",
       "name": "Motion2D-p0-v0",
+      "anchor": "motion2d-p0-v0",
       "family": "Motion2D",
       "report_300": {
         "completed_runs": 300,
@@ -8507,6 +8826,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -8517,6 +8837,7 @@
     {
       "environment": "kinder/Motion2D-p1-v0",
       "name": "Motion2D-p1-v0",
+      "anchor": "motion2d-p1-v0",
       "family": "Motion2D",
       "report_300": {
         "completed_runs": 300,
@@ -8584,6 +8905,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -8594,6 +8916,7 @@
     {
       "environment": "kinder/Motion2D-p2-v0",
       "name": "Motion2D-p2-v0",
+      "anchor": "motion2d-p2-v0",
       "family": "Motion2D",
       "report_300": {
         "completed_runs": 300,
@@ -8661,6 +8984,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -8671,6 +8995,7 @@
     {
       "environment": "kinder/Motion2D-p3-v0",
       "name": "Motion2D-p3-v0",
+      "anchor": "motion2d-p3-v0",
       "family": "Motion2D",
       "report_300": {
         "completed_runs": 300,
@@ -8724,6 +9049,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
@@ -8732,6 +9058,7 @@
     {
       "environment": "kinder/Motion2D-p4-v0",
       "name": "Motion2D-p4-v0",
+      "anchor": "motion2d-p4-v0",
       "family": "Motion2D",
       "report_300": {
         "completed_runs": 300,
@@ -8799,6 +9126,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -8809,6 +9137,7 @@
     {
       "environment": "kinder/Motion2D-p5-v0",
       "name": "Motion2D-p5-v0",
+      "anchor": "motion2d-p5-v0",
       "family": "Motion2D",
       "report_300": {
         "completed_runs": 300,
@@ -8876,6 +9205,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -8886,6 +9216,7 @@
     {
       "environment": "kinder/Obstruction2D-o0-v0",
       "name": "Obstruction2D-o0-v0",
+      "anchor": "obstruction2d-o0-v0",
       "family": "Obstruction2D",
       "report_300": {
         "completed_runs": 300,
@@ -8955,6 +9286,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -8965,6 +9297,7 @@
     {
       "environment": "kinder/Obstruction2D-o1-v0",
       "name": "Obstruction2D-o1-v0",
+      "anchor": "obstruction2d-o1-v0",
       "family": "Obstruction2D",
       "report_300": {
         "completed_runs": 300,
@@ -9036,6 +9369,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -9046,6 +9380,7 @@
     {
       "environment": "kinder/Obstruction2D-o2-v0",
       "name": "Obstruction2D-o2-v0",
+      "anchor": "obstruction2d-o2-v0",
       "family": "Obstruction2D",
       "report_300": {
         "completed_runs": 300,
@@ -9102,6 +9437,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
@@ -9110,6 +9446,7 @@
     {
       "environment": "kinder/Obstruction2D-o3-v0",
       "name": "Obstruction2D-o3-v0",
+      "anchor": "obstruction2d-o3-v0",
       "family": "Obstruction2D",
       "report_300": {
         "completed_runs": 300,
@@ -9182,6 +9519,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -9192,6 +9530,7 @@
     {
       "environment": "kinder/Obstruction2D-o4-v0",
       "name": "Obstruction2D-o4-v0",
+      "anchor": "obstruction2d-o4-v0",
       "family": "Obstruction2D",
       "report_300": {
         "completed_runs": 300,
@@ -9264,6 +9603,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -9274,6 +9614,7 @@
     {
       "environment": "kinder/Obstruction3D-o0-v0",
       "name": "Obstruction3D-o0-v0",
+      "anchor": "obstruction3d-o0-v0",
       "family": "Obstruction3D",
       "report_300": {
         "completed_runs": 300,
@@ -9341,6 +9682,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -9351,6 +9693,7 @@
     {
       "environment": "kinder/Obstruction3D-o1-v0",
       "name": "Obstruction3D-o1-v0",
+      "anchor": "obstruction3d-o1-v0",
       "family": "Obstruction3D",
       "report_300": {
         "completed_runs": 300,
@@ -9418,6 +9761,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -9428,6 +9772,7 @@
     {
       "environment": "kinder/Obstruction3D-o2-v0",
       "name": "Obstruction3D-o2-v0",
+      "anchor": "obstruction3d-o2-v0",
       "family": "Obstruction3D",
       "report_300": {
         "completed_runs": 299,
@@ -9481,6 +9826,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
@@ -9489,6 +9835,7 @@
     {
       "environment": "kinder/Obstruction3D-o3-v0",
       "name": "Obstruction3D-o3-v0",
+      "anchor": "obstruction3d-o3-v0",
       "family": "Obstruction3D",
       "report_300": {
         "completed_runs": 299,
@@ -9561,6 +9908,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -9571,6 +9919,7 @@
     {
       "environment": "kinder/Obstruction3D-o4-v0",
       "name": "Obstruction3D-o4-v0",
+      "anchor": "obstruction3d-o4-v0",
       "family": "Obstruction3D",
       "report_300": {
         "completed_runs": 298,
@@ -9656,6 +10005,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -9666,6 +10016,7 @@
     {
       "environment": "kinder/Packing3D-p1-v0",
       "name": "Packing3D-p1-v0",
+      "anchor": "packing3d-p1-v0",
       "family": "Packing3D",
       "report_300": {
         "completed_runs": 300,
@@ -9733,6 +10084,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -9743,6 +10095,7 @@
     {
       "environment": "kinder/Packing3D-p2-v0",
       "name": "Packing3D-p2-v0",
+      "anchor": "packing3d-p2-v0",
       "family": "Packing3D",
       "report_300": {
         "completed_runs": 299,
@@ -9796,6 +10149,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
@@ -9804,6 +10158,7 @@
     {
       "environment": "kinder/Packing3D-p3-v0",
       "name": "Packing3D-p3-v0",
+      "anchor": "packing3d-p3-v0",
       "family": "Packing3D",
       "report_300": {
         "completed_runs": 300,
@@ -9871,6 +10226,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -9881,6 +10237,7 @@
     {
       "environment": "kinder/PickPlace3D-o1-v0",
       "name": "PickPlace3D-o1-v0",
+      "anchor": "pickplace3d-o1-v0",
       "family": "PickPlace3D",
       "report_300": {
         "completed_runs": 300,
@@ -9948,6 +10305,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -9958,6 +10316,7 @@
     {
       "environment": "kinder/PrplLab3D-o1-v0",
       "name": "PrplLab3D-o1-v0",
+      "anchor": "prpllab3d-o1-v0",
       "family": "PrplLab3D",
       "report_300": {
         "completed_runs": 299,
@@ -10025,6 +10384,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -10035,6 +10395,7 @@
     {
       "environment": "kinder/PrplLab3D-o2-v0",
       "name": "PrplLab3D-o2-v0",
+      "anchor": "prpllab3d-o2-v0",
       "family": "PrplLab3D",
       "report_300": {
         "completed_runs": 299,
@@ -10088,6 +10449,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
@@ -10096,6 +10458,7 @@
     {
       "environment": "kinder/PushPullHook2D-v0",
       "name": "PushPullHook2D-v0",
+      "anchor": "pushpullhook2d-v0",
       "family": "PushPullHook2D",
       "report_300": {
         "completed_runs": 300,
@@ -10149,6 +10512,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
@@ -10157,6 +10521,7 @@
     {
       "environment": "kinder/Rearrange3D-o1-put_the_boxed_drink_behind_the_bowl-v0",
       "name": "Rearrange3D-o1-put_the_boxed_drink_behind_the_bowl-v0",
+      "anchor": "rearrange3d-o1-put_the_boxed_drink_behind_the_bowl-v0",
       "family": "Rearrange3D",
       "report_300": {
         "completed_runs": 300,
@@ -10252,6 +10617,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -10262,6 +10628,7 @@
     {
       "environment": "kinder/Rearrange3D-o1-put_the_boxed_drink_in_front_of_the_bowl-v0",
       "name": "Rearrange3D-o1-put_the_boxed_drink_in_front_of_the_bowl-v0",
+      "anchor": "rearrange3d-o1-put_the_boxed_drink_in_front_of_the_bowl-v0",
       "family": "Rearrange3D",
       "report_300": {
         "completed_runs": 300,
@@ -10357,6 +10724,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -10367,6 +10735,7 @@
     {
       "environment": "kinder/Rearrange3D-o1-put_the_boxed_drink_next_to_the_bowl-v0",
       "name": "Rearrange3D-o1-put_the_boxed_drink_next_to_the_bowl-v0",
+      "anchor": "rearrange3d-o1-put_the_boxed_drink_next_to_the_bowl-v0",
       "family": "Rearrange3D",
       "report_300": {
         "completed_runs": 300,
@@ -10462,6 +10831,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -10472,6 +10842,7 @@
     {
       "environment": "kinder/Rearrange3D-o1-put_the_boxed_drink_on_the_left_side_of_the_bowl-v0",
       "name": "Rearrange3D-o1-put_the_boxed_drink_on_the_left_side_of_the_bowl-v0",
+      "anchor": "rearrange3d-o1-put_the_boxed_drink_on_the_left_side_of_the_bowl-v0",
       "family": "Rearrange3D",
       "report_300": {
         "completed_runs": 300,
@@ -10567,6 +10938,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -10577,6 +10949,7 @@
     {
       "environment": "kinder/Rearrange3D-o1-put_the_boxed_drink_on_the_right_side_of_the_bowl-v0",
       "name": "Rearrange3D-o1-put_the_boxed_drink_on_the_right_side_of_the_bowl-v0",
+      "anchor": "rearrange3d-o1-put_the_boxed_drink_on_the_right_side_of_the_bowl-v0",
       "family": "Rearrange3D",
       "report_300": {
         "completed_runs": 300,
@@ -10644,6 +11017,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -10654,6 +11028,7 @@
     {
       "environment": "kinder/Rearrange3D-o2-put_the_boxed_drink_and_the_can_next_to_the_bowl-v0",
       "name": "Rearrange3D-o2-put_the_boxed_drink_and_the_can_next_to_the_bowl-v0",
+      "anchor": "rearrange3d-o2-put_the_boxed_drink_and_the_can_next_to_the_bowl-v0",
       "family": "Rearrange3D",
       "report_300": {
         "completed_runs": 300,
@@ -10748,6 +11123,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -10758,6 +11134,7 @@
     {
       "environment": "kinder/Rearrange3D-o2-put_the_boxed_drink_in_front_of_and_the_can_behind_the_bowl-v0",
       "name": "Rearrange3D-o2-put_the_boxed_drink_in_front_of_and_the_can_behind_the_bowl-v0",
+      "anchor": "rearrange3d-o2-put_the_boxed_drink_in_front_of_and_the_can_behind_the_bowl-v0",
       "family": "Rearrange3D",
       "report_300": {
         "completed_runs": 300,
@@ -10852,6 +11229,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -10862,6 +11240,7 @@
     {
       "environment": "kinder/Rearrange3D-o2-put_the_boxed_drink_on_the_left_and_the_can_on_the_right_side_of_the_bowl-v0",
       "name": "Rearrange3D-o2-put_the_boxed_drink_on_the_left_and_the_can_on_the_right_side_of_the_bowl-v0",
+      "anchor": "rearrange3d-o2-put_the_boxed_drink_on_the_left_and_the_can_on_the_right_side_of_the_bowl-v0",
       "family": "Rearrange3D",
       "report_300": {
         "completed_runs": 300,
@@ -10943,6 +11322,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
@@ -10951,6 +11331,7 @@
     {
       "environment": "kinder/Rearrange3D-o2-put_the_can_in_front_of_and_the_boxed_drink_behind_the_bowl-v0",
       "name": "Rearrange3D-o2-put_the_can_in_front_of_and_the_boxed_drink_behind_the_bowl-v0",
+      "anchor": "rearrange3d-o2-put_the_can_in_front_of_and_the_boxed_drink_behind_the_bowl-v0",
       "family": "Rearrange3D",
       "report_300": {
         "completed_runs": 300,
@@ -11046,6 +11427,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -11056,6 +11438,7 @@
     {
       "environment": "kinder/Rearrange3D-o2-put_the_can_on_the_left_and_the_boxed_drink_on_the_right_side_of_the_bowl-v0",
       "name": "Rearrange3D-o2-put_the_can_on_the_left_and_the_boxed_drink_on_the_right_side_of_the_bowl-v0",
+      "anchor": "rearrange3d-o2-put_the_can_on_the_left_and_the_boxed_drink_on_the_right_side_of_the_bowl-v0",
       "family": "Rearrange3D",
       "report_300": {
         "completed_runs": 300,
@@ -11151,6 +11534,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -11161,6 +11545,7 @@
     {
       "environment": "kinder/ScoopPour3D-o10-v0",
       "name": "ScoopPour3D-o10-v0",
+      "anchor": "scooppour3d-o10-v0",
       "family": "ScoopPour3D",
       "report_300": {
         "completed_runs": 300,
@@ -11226,6 +11611,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
@@ -11234,6 +11620,7 @@
     {
       "environment": "kinder/ScoopPour3D-o100-v0",
       "name": "ScoopPour3D-o100-v0",
+      "anchor": "scooppour3d-o100-v0",
       "family": "ScoopPour3D",
       "report_300": {
         "completed_runs": 132,
@@ -11424,6 +11811,7 @@
         "codec": "h264",
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [
@@ -11519,6 +11907,7 @@
     {
       "environment": "kinder/ScoopPour3D-o20-v0",
       "name": "ScoopPour3D-o20-v0",
+      "anchor": "scooppour3d-o20-v0",
       "family": "ScoopPour3D",
       "report_300": {},
       "latest_success_seeds": [
@@ -11626,6 +12015,7 @@
         "codec": "h264",
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -11638,6 +12028,7 @@
     {
       "environment": "kinder/ScoopPour3D-o30-v0",
       "name": "ScoopPour3D-o30-v0",
+      "anchor": "scooppour3d-o30-v0",
       "family": "ScoopPour3D",
       "report_300": {},
       "latest_success_seeds": [
@@ -11745,6 +12136,7 @@
         "codec": "h264",
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -11757,6 +12149,7 @@
     {
       "environment": "kinder/ScoopPour3D-o40-v0",
       "name": "ScoopPour3D-o40-v0",
+      "anchor": "scooppour3d-o40-v0",
       "family": "ScoopPour3D",
       "report_300": {},
       "latest_success_seeds": [],
@@ -11865,6 +12258,7 @@
         "codec": "h264",
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         5
@@ -11928,6 +12322,7 @@
     {
       "environment": "kinder/ScoopPour3D-o50-v0",
       "name": "ScoopPour3D-o50-v0",
+      "anchor": "scooppour3d-o50-v0",
       "family": "ScoopPour3D",
       "report_300": {},
       "latest_success_seeds": [],
@@ -11991,6 +12386,7 @@
         "codec": "h264",
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [
@@ -12087,6 +12483,7 @@
     {
       "environment": "kinder/Shelf3D-o1-v0",
       "name": "Shelf3D-o1-v0",
+      "anchor": "shelf3d-o1-v0",
       "family": "Shelf3D",
       "report_300": {},
       "latest_success_seeds": [
@@ -12146,6 +12543,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -12156,6 +12554,7 @@
     {
       "environment": "kinder/Shelf3D-o2-v0",
       "name": "Shelf3D-o2-v0",
+      "anchor": "shelf3d-o2-v0",
       "family": "Shelf3D",
       "report_300": {},
       "latest_success_seeds": [
@@ -12201,6 +12600,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
@@ -12209,6 +12609,7 @@
     {
       "environment": "kinder/Shelf3D-o3-v0",
       "name": "Shelf3D-o3-v0",
+      "anchor": "shelf3d-o3-v0",
       "family": "Shelf3D",
       "report_300": {},
       "latest_success_seeds": [
@@ -12268,6 +12669,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -12278,6 +12680,7 @@
     {
       "environment": "kinder/Shelf3D-o4-v0",
       "name": "Shelf3D-o4-v0",
+      "anchor": "shelf3d-o4-v0",
       "family": "Shelf3D",
       "report_300": {},
       "latest_success_seeds": [
@@ -12337,6 +12740,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -12347,6 +12751,7 @@
     {
       "environment": "kinder/Shelf3D-o6-v0",
       "name": "Shelf3D-o6-v0",
+      "anchor": "shelf3d-o6-v0",
       "family": "Shelf3D",
       "report_300": {},
       "latest_success_seeds": [
@@ -12406,6 +12811,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -12416,6 +12822,7 @@
     {
       "environment": "kinder/Shelf3D-o8-v0",
       "name": "Shelf3D-o8-v0",
+      "anchor": "shelf3d-o8-v0",
       "family": "Shelf3D",
       "report_300": {},
       "latest_success_seeds": [
@@ -12475,6 +12882,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -12485,6 +12893,7 @@
     {
       "environment": "kinder/SortClutteredBlocks3D-o12-sort_the_blocks_into_the_cupboard-v0",
       "name": "SortClutteredBlocks3D-o12-sort_the_blocks_into_the_cupboard-v0",
+      "anchor": "sortclutteredblocks3d-o12-sort_the_blocks_into_the_cupboard-v0",
       "family": "SortClutteredBlocks3D",
       "report_300": {},
       "latest_success_seeds": [],
@@ -12544,6 +12953,7 @@
         "codec": "h264",
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [
@@ -12725,6 +13135,7 @@
     {
       "environment": "kinder/SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bins-v0",
       "name": "SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bins-v0",
+      "anchor": "sortclutteredblocks3d-o20-sort_the_cluttered_blocks_into_bins-v0",
       "family": "SortClutteredBlocks3D",
       "report_300": {},
       "latest_success_seeds": [
@@ -12784,6 +13195,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -12794,6 +13206,7 @@
     {
       "environment": "kinder/SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0",
       "name": "SortClutteredBlocks3D-o20-sort_the_cluttered_blocks_into_bowls-v0",
+      "anchor": "sortclutteredblocks3d-o20-sort_the_cluttered_blocks_into_bowls-v0",
       "family": "SortClutteredBlocks3D",
       "report_300": {},
       "latest_success_seeds": [],
@@ -12898,6 +13311,7 @@
         "codec": "h264",
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         5
@@ -12961,6 +13375,7 @@
     {
       "environment": "kinder/SortClutteredBlocks3D-o4-sort_the_cluttered_blocks_into_bins-v0",
       "name": "SortClutteredBlocks3D-o4-sort_the_cluttered_blocks_into_bins-v0",
+      "anchor": "sortclutteredblocks3d-o4-sort_the_cluttered_blocks_into_bins-v0",
       "family": "SortClutteredBlocks3D",
       "report_300": {},
       "latest_success_seeds": [
@@ -13006,6 +13421,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
@@ -13014,6 +13430,7 @@
     {
       "environment": "kinder/StickButton2D-b1-v0",
       "name": "StickButton2D-b1-v0",
+      "anchor": "stickbutton2d-b1-v0",
       "family": "StickButton2D",
       "report_300": {},
       "latest_success_seeds": [
@@ -13073,6 +13490,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -13083,6 +13501,7 @@
     {
       "environment": "kinder/StickButton2D-b10-v0",
       "name": "StickButton2D-b10-v0",
+      "anchor": "stickbutton2d-b10-v0",
       "family": "StickButton2D",
       "report_300": {},
       "latest_success_seeds": [
@@ -13142,6 +13561,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -13152,6 +13572,7 @@
     {
       "environment": "kinder/StickButton2D-b2-v0",
       "name": "StickButton2D-b2-v0",
+      "anchor": "stickbutton2d-b2-v0",
       "family": "StickButton2D",
       "report_300": {},
       "latest_success_seeds": [
@@ -13211,6 +13632,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -13221,6 +13643,7 @@
     {
       "environment": "kinder/StickButton2D-b3-v0",
       "name": "StickButton2D-b3-v0",
+      "anchor": "stickbutton2d-b3-v0",
       "family": "StickButton2D",
       "report_300": {},
       "latest_success_seeds": [
@@ -13266,6 +13689,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
@@ -13274,6 +13698,7 @@
     {
       "environment": "kinder/StickButton2D-b5-v0",
       "name": "StickButton2D-b5-v0",
+      "anchor": "stickbutton2d-b5-v0",
       "family": "StickButton2D",
       "report_300": {},
       "latest_success_seeds": [
@@ -13333,6 +13758,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -13343,6 +13769,7 @@
     {
       "environment": "kinder/SweepIntoDrawer3D-o5-v0",
       "name": "SweepIntoDrawer3D-o5-v0",
+      "anchor": "sweepintodrawer3d-o5-v0",
       "family": "SweepIntoDrawer3D",
       "report_300": {},
       "latest_success_seeds": [
@@ -13388,6 +13815,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
@@ -13396,6 +13824,7 @@
     {
       "environment": "kinder/SweepSimple3D-o1-sweep_the_blocks_to_the_left_side_of_the_kitchen_island-v0",
       "name": "SweepSimple3D-o1-sweep_the_blocks_to_the_left_side_of_the_kitchen_island-v0",
+      "anchor": "sweepsimple3d-o1-sweep_the_blocks_to_the_left_side_of_the_kitchen_island-v0",
       "family": "SweepSimple3D",
       "report_300": {},
       "latest_success_seeds": [
@@ -13455,6 +13884,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -13465,6 +13895,7 @@
     {
       "environment": "kinder/SweepSimple3D-o10-sweep_the_blocks_to_the_left_side_of_the_kitchen_island-v0",
       "name": "SweepSimple3D-o10-sweep_the_blocks_to_the_left_side_of_the_kitchen_island-v0",
+      "anchor": "sweepsimple3d-o10-sweep_the_blocks_to_the_left_side_of_the_kitchen_island-v0",
       "family": "SweepSimple3D",
       "report_300": {},
       "latest_success_seeds": [
@@ -13524,6 +13955,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -13534,6 +13966,7 @@
     {
       "environment": "kinder/SweepSimple3D-o5-sweep_the_blocks_to_the_left_side_of_the_kitchen_island-v0",
       "name": "SweepSimple3D-o5-sweep_the_blocks_to_the_left_side_of_the_kitchen_island-v0",
+      "anchor": "sweepsimple3d-o5-sweep_the_blocks_to_the_left_side_of_the_kitchen_island-v0",
       "family": "SweepSimple3D",
       "report_300": {},
       "latest_success_seeds": [
@@ -13593,6 +14026,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -13603,6 +14037,7 @@
     {
       "environment": "kinder/SweepSimple3D-o50-sweep_the_blocks_to_the_left_side_of_the_kitchen_island-v0",
       "name": "SweepSimple3D-o50-sweep_the_blocks_to_the_left_side_of_the_kitchen_island-v0",
+      "anchor": "sweepsimple3d-o50-sweep_the_blocks_to_the_left_side_of_the_kitchen_island-v0",
       "family": "SweepSimple3D",
       "report_300": {},
       "latest_success_seeds": [
@@ -13662,6 +14097,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -13703,6 +14139,7 @@
     {
       "environment": "kinder/SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_counter-v0",
       "name": "SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_counter-v0",
+      "anchor": "sweepsimple3d-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_counter-v0",
       "family": "SweepSimple3D",
       "report_300": {},
       "latest_success_seeds": [
@@ -13765,6 +14202,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [
         {
           "environment": "kinder/SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_counter-v0",
@@ -13904,6 +14342,7 @@
     {
       "environment": "kinder/SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0",
       "name": "SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0",
+      "anchor": "sweepsimple3d-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0",
       "family": "SweepSimple3D",
       "report_300": {},
       "latest_success_seeds": [
@@ -13963,6 +14402,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -13973,6 +14413,7 @@
     {
       "environment": "kinder/Table3D-o1-v0",
       "name": "Table3D-o1-v0",
+      "anchor": "table3d-o1-v0",
       "family": "Table3D",
       "report_300": {},
       "latest_success_seeds": [
@@ -14032,6 +14473,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -14042,6 +14484,7 @@
     {
       "environment": "kinder/Table3D-o2-v0",
       "name": "Table3D-o2-v0",
+      "anchor": "table3d-o2-v0",
       "family": "Table3D",
       "report_300": {},
       "latest_success_seeds": [
@@ -14087,6 +14530,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
@@ -14095,6 +14539,7 @@
     {
       "environment": "kinder/Table3D-o3-v0",
       "name": "Table3D-o3-v0",
+      "anchor": "table3d-o3-v0",
       "family": "Table3D",
       "report_300": {},
       "latest_success_seeds": [
@@ -14154,6 +14599,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -14164,6 +14610,7 @@
     {
       "environment": "kinder/Tossing3D-o1-v0",
       "name": "Tossing3D-o1-v0",
+      "anchor": "tossing3d-o1-v0",
       "family": "Tossing3D",
       "report_300": {},
       "latest_success_seeds": [
@@ -14209,6 +14656,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
@@ -14217,6 +14665,7 @@
     {
       "environment": "kinder/Tossing3D-o2-v0",
       "name": "Tossing3D-o2-v0",
+      "anchor": "tossing3d-o2-v0",
       "family": "Tossing3D",
       "report_300": {},
       "latest_success_seeds": [
@@ -14276,6 +14725,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -14286,6 +14736,7 @@
     {
       "environment": "kinder/Transport3D-o1-v0",
       "name": "Transport3D-o1-v0",
+      "anchor": "transport3d-o1-v0",
       "family": "Transport3D",
       "report_300": {},
       "latest_success_seeds": [
@@ -14345,6 +14796,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [
         0
@@ -14355,6 +14807,7 @@
     {
       "environment": "kinder/Transport3D-o2-v0",
       "name": "Transport3D-o2-v0",
+      "anchor": "transport3d-o2-v0",
       "family": "Transport3D",
       "report_300": {},
       "latest_success_seeds": [
@@ -14400,6 +14853,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
@@ -14408,6 +14862,7 @@
     {
       "environment": "kinder/VegaMotion3D-v0",
       "name": "VegaMotion3D-v0",
+      "anchor": "vegamotion3d-v0",
       "family": "VegaMotion3D",
       "report_300": {},
       "latest_success_seeds": [
@@ -14453,6 +14908,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
@@ -14461,6 +14917,7 @@
     {
       "environment": "kinder/VegaPickPlace3D-v0",
       "name": "VegaPickPlace3D-v0",
+      "anchor": "vegapickplace3d-v0",
       "family": "VegaPickPlace3D",
       "report_300": {},
       "latest_success_seeds": [
@@ -14506,6 +14963,7 @@
         "validation": "Cached ffprobe result; SHA-256 unchanged"
       },
       "failure": null,
+      "comparison": null,
       "replay_discrepancies": [],
       "current_success_seeds": [],
       "current_failed_seeds": [],
@@ -15226,6 +15684,52 @@
       "validation": "Cached ffprobe result; SHA-256 unchanged"
     },
     {
+      "video": "DynObstruction2D-o0-v0_planner_seed-7_after-fix.mp4",
+      "report": "DynObstruction2D-o0-v0_planner_seed-7_after-fix.json",
+      "original": false,
+      "environment": "kinder/DynObstruction2D-o0-v0",
+      "seed": 7,
+      "steps": 92,
+      "outcome": "success",
+      "failure_kind": null,
+      "expected_outcome": "success",
+      "actual_outcome": "success",
+      "terminated": true,
+      "timed_out": false,
+      "max_steps": 7000,
+      "timeout_seconds": 600.0,
+      "recording": {
+        "video": "DynObstruction2D-o0-v0_planner_seed-7_after-fix.mp4",
+        "fps": 60,
+        "stop_after_steps": null,
+        "outcome_matches_expected": true,
+        "computation_seconds": 0.20387924055103213,
+        "elapsed_seconds": 2.1909570110146888,
+        "timeout_seconds": 600.0,
+        "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+        "source": {
+          "report": "reports/dyn_obstruction_o0_300_after.json",
+          "outcome": "success",
+          "timeout_seconds": 600.0
+        }
+      },
+      "poster": "DynObstruction2D-o0-v0_planner_seed-7_after-fix.poster.jpg",
+      "sha256": "11536f58f194e63013406f0db04eee2387fec6c36d5fc1af75cb309777e00f71",
+      "size_bytes": 94798,
+      "mtime_ns": 1797877861551843471,
+      "valid": true,
+      "issues": [],
+      "frames": 272,
+      "fps": 60.0,
+      "dimensions": [
+        810,
+        588
+      ],
+      "duration_seconds": 4.534,
+      "codec": "h264",
+      "validation": "ffprobe -count_frames"
+    },
+    {
       "video": "DynObstruction2D-o1-v0_planner_seed-0.mp4",
       "report": "DynObstruction2D-o1-v0_planner_seed-0.json",
       "original": false,
@@ -15577,7 +16081,7 @@
       ],
       "duration_seconds": 119.667,
       "codec": "h264",
-      "validation": "ffprobe -count_frames"
+      "validation": "Cached ffprobe result; SHA-256 unchanged"
     },
     {
       "video": "DynPushPullHook2D-o1-v0_planner_seed-0.mp4",
@@ -15655,7 +16159,7 @@
       ],
       "duration_seconds": 119.667,
       "codec": "h264",
-      "validation": "ffprobe -count_frames"
+      "validation": "Cached ffprobe result; SHA-256 unchanged"
     },
     {
       "video": "DynPushPullHook2D-o5-v0_planner_seed-0.mp4",
@@ -15747,7 +16251,7 @@
       ],
       "duration_seconds": 119.667,
       "codec": "h264",
-      "validation": "ffprobe -count_frames"
+      "validation": "Cached ffprobe result; SHA-256 unchanged"
     },
     {
       "video": "DynPushT2D-t1-v0_planner_seed-0.mp4",
@@ -15825,7 +16329,7 @@
       ],
       "duration_seconds": 119.667,
       "codec": "h264",
-      "validation": "ffprobe -count_frames"
+      "validation": "Cached ffprobe result; SHA-256 unchanged"
     },
     {
       "video": "DynScoopPour2D-o10-v0_planner_seed-0.mp4",

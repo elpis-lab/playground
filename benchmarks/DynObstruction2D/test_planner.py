@@ -1,4 +1,4 @@
-"""End-to-end checks for the two-obstruction variant."""
+"""End-to-end checks for empty and obstructed target surfaces."""
 
 import unittest
 
@@ -6,6 +6,35 @@ from kinder_benchmark.evaluation import evaluate, load_agent
 
 
 class PlannerTest(unittest.TestCase):
+    def test_resolves_all_reported_unobstructed_failures(self):
+        # Exact unsolved seeds from reports/planner_results_300.md. These cover
+        # tipping, a rotation blocked by the wall, and unsafe wall-side lowering.
+        seeds = [7, 10, 17, 35, 50, 53, 54, 59, 64, 74, 75, 97, 112, 137,
+                 151, 156, 157, 185, 196, 197, 219, 228, 229, 242, 249, 250,
+                 269, 274, 279, 283, 296, 298]
+        results = evaluate(
+            load_agent("planner", "DynObstruction2D"),
+            env_id="kinder/DynObstruction2D-o0-v0", seeds=seeds,
+            max_steps=1000, progress=False,
+        )
+        for result in results:
+            with self.subTest(seed=result.seed):
+                self.assertTrue(result.terminated)
+                self.assertFalse(result.truncated)
+
+    def test_preserves_successes_near_both_walls(self):
+        # Previously solved scenes that caught regressions during the fix.
+        results = evaluate(
+            load_agent("planner", "DynObstruction2D"),
+            env_id="kinder/DynObstruction2D-o0-v0",
+            seeds=[0, 1, 19, 116, 132, 135, 139, 158, 203, 205, 243, 299],
+            max_steps=1000, progress=False,
+        )
+        for result in results:
+            with self.subTest(seed=result.seed):
+                self.assertTrue(result.terminated)
+                self.assertFalse(result.truncated)
+
     def test_pushes_in_both_directions_and_near_a_wall(self):
         # Both directions, crowded goal, block near wall, tilted finish and
         # a robot starting close to the left wall.

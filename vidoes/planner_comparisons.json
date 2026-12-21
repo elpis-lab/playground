@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "comparisons": [
+    {
+      "environment": "kinder/DynObstruction2D-o0-v0",
+      "before_video": "DynObstruction2D-o0-v0_planner_seed-7.mp4",
+      "after_video": "DynObstruction2D-o0-v0_planner_seed-7_after-fix.mp4",
+      "evaluation_report": "reports/dyn_obstruction_o0_300_after.md"
+    }
+  ]
+}

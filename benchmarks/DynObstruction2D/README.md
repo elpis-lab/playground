@@ -23,10 +23,32 @@ This strategy pushes obstructions ahead of the block. It can fail if the
 blocks jam against a wall, tip over or slide past the target. Recovery does
 not resolve every pile or jam. Pymunk contacts can vary between runs.
 
+For the unobstructed `o0` variant, the
+[clear-surface controller](clear_surface.py) adds two geometry-based transfers.
+It grasps narrow blocks from above, carries them upright, and releases them
+over the goal. This avoids tipping a tall block onto a side that is too wide
+for the target. For wider blocks near a wall, short contacts with the circular
+base create room for the fingers. The subsequent push accounts for the full
+wrist crossbar, which remains wide even with closed fingers. Tall blocks switch
+to a lower push once there is enough space, and the robot releases contact at
+the goal so the block can settle. Rotations happen with clearance from the wall;
+angles are normalized when returning from a mirrored wall approach.
+These transfers use public observations and actions. Other variants retain
+the original pushing controller.
+
+The [evaluation after the o0 fix](../../reports/dyn_obstruction_o0_300_after.md)
+records the full 300-seed rerun and the 32 previously failing seeds. The
+[video comparison](../../vidoes/outcomes.html#dynobstruction2d-o0-v0) preserves
+the old seed-7 failure beside the new success for the same seed.
+
+```bash
+kinder-bench --env kinder/DynObstruction2D-o0-v0 --agent planner --seed 0 --episodes 300 --max-steps 7000 --timeout 600 --workers 6 --output reports/dyn_obstruction_o0_300_after.json
+```
+
 ## Results
 
 The latest 300-seed evaluation and remaining failures are recorded in the
-[combined planner report](../../planner_results.md). The smaller runs below
+[original combined planner report](../../reports/planner_results_300.md). The smaller runs below
 are historical results from the original planner.
 
 KinDER 0.2.5 with a 100-action limit. The standard scenes were used during
