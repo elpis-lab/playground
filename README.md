@@ -1,143 +1,94 @@
-# Cluttered Retrieval benchmark
+# KinDER agent benchmarks
 
-With Python 3.10 installed, create an environment and install the evaluation command:
+Each [benchmark folder](benchmarks/) owns its agents and results. KinDER 0.2.5
+provides 33 families with 125 variants, including the optional Vega environments.
+For example, [Motion2D](benchmarks/Motion2D/) has one editable
+[random policy](benchmarks/Motion2D/random_agent.py) and
+[six separate reports](benchmarks/Motion2D/results/random/) for different passage counts.
+[ClutteredRetrieval2D](benchmarks/ClutteredRetrieval2D/) also contains the original
+planner, demo, geometry tests, and historical measurements.
+
+## Setup
+
+Use Python 3.10–3.12 and install in editable mode from the repository root.
 
 ```bash
 python3.10 -m venv .venv
 source .venv/bin/activate
-python -m pip install -e .
+python -m pip install -e '.[all]'
+kinder-bench --list
 ```
 
-KinDER itself is the published `kindergarden` dependency; this local package adds
-the benchmark command and agents.
+The `all` extra adds the Vega backend. For the other families, `pip install -e .`
+suffices. The CLI reads the installed [KinDER](https://github.com/Princeton-Robot-Planning-and-Learning/kindergarden)
+registry. A full sweep reports missing benchmark families if a backend is unavailable.
+
+On headless Ubuntu, MuJoCo needs `libosmesa6`. If you use the copy unpacked
+inside this checkout's virtual environment, set the library path in your shell.
 
 ```bash
-evaluation_cluttered_retrieval --agent random
+export LD_LIBRARY_PATH="$PWD/.venv/osmesa/usr/lib/x86_64-linux-gnu${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 ```
 
-This evaluates `kinder/ClutteredRetrieval2D-o10-v0` on **10 scenes**, with seeds
-0–9 and a **1,000-action limit per episode**, without rendering. The same seeds
-are used for every agent so comparisons use the same scenes. A fresh agent is
-created per episode. Evaluation stops an episode on success or truncation.
+KinDER downloads about 1 GB of
+MimicLabs assets on first use. LimbRepositioning3D builds IKFast on first use
+and needs a C++ compiler, Python headers, BLAS, LAPACK, and the Fortran runtime.
+When using OpenBLAS on Ubuntu with `liblapack.a` in `/usr/lib/x86_64-linux-gnu`,
+export `LAPACK_DIR=/usr/lib/x86_64-linux-gnu`. Run the first episode with one
+worker so the initial build and downloads finish before parallel use.
 
-The reported average reward is the mean of the **summed rewards per episode**.
-KinDER gives -1 per action (including the successful final action), so a timeout
-at 1,000 actions earns -1,000. Higher returns are better. Success rate and mean
-episode length are also reported.
+## Create an agent
 
 ```bash
-evaluation_cluttered_retrieval --agent random --episodes 10 --max-steps 200 --seed 100
-evaluation_cluttered_retrieval --agent random --output results/random.json
-evaluation_cluttered_retrieval --agent random --workers 4
-evaluation_cluttered_retrieval --agent random --episodes 100
+kinder-bench --env Motion2D --new-agent greedy
+# Edit benchmarks/Motion2D/greedy_agent.py
+kinder-bench --env Motion2D --agent greedy --max-steps 100 --save
 ```
 
-`--workers 4` runs four independent episodes in parallel on CPU cores. It keeps
-the same scene seeds, action seeds, step limits, and ordered results as the default
-single-process run. Speedup depends on available CPU capacity and agent cost.
+Use `--env all --new-agent greedy` to create independent starter files everywhere.
+Existing files and packages are preserved. For a new KinDER family, run
+`--new-agent random` to generate its random baseline policy.
 
-To rerun specific scenes, provide `--seeds` instead of a consecutive seed range.
-The episode count is the number of seeds supplied:
+Replace the starter's `act(observation, info)` with your policy. Each episode
+gets a fresh `Agent` with keyword arguments `observation_space`, `action_space`,
+and `seed`. The evaluator checks each action against the environment's action
+space. Larger agents can use a `<name>_agent/` package exporting `Agent` from
+`__init__.py`, as in [the planner](benchmarks/ClutteredRetrieval2D/planner_agent/).
+
+## Run baselines
+
+The checked-in suite uses seeds 0–9 and a **100-action limit** per episode.
+Use the same budget when comparing a new agent against these reports.
 
 ```bash
-evaluation_cluttered_retrieval --agent planner --seeds 96 232 249 --workers 3 --output results/planner_failures_fixed.json
+# One variant, with an optional custom output file
+kinder-bench --env kinder/Motion2D-p2-v0 --max-steps 100 --output /tmp/motion.json
+
+# Every variant of one family
+kinder-bench --env Motion2D --agent random --max-steps 100 --save
+
+# Rebuild the complete random baseline
+kinder-bench --env all --agent random --episodes 10 --max-steps 100 --save
 ```
 
-You can also run `python evaluation_cluttered_retrieval.py --agent random`.
+`--save` replaces each successful run's
+`benchmarks/<family>/results/<agent>/<variant>.json`. Without an output option,
+runs only print results. Batch evaluation continues after a failed variant and
+exits with an error listing failures. Earlier reports for failed variants remain
+in place.
 
-## Add an agent
+Each JSON report includes the seeds, episode returns, step counts, termination
+and truncation flags, and summary statistics. Average reward is the mean of
+episode sums. Success rate counts episodes with KinDER's termination flag.
+A time limit alone counts as truncation.
 
-Create `agents/my_agent/__init__.py` and `agents/my_agent/main.py` containing:
-
-```python
-class Agent:
-    def __init__(self, *, observation_space, action_space, seed):
-        self.observation_space = observation_space
-        self.action_space = action_space
-        self.action_space.seed(seed)
-        # Initialize policy state here; use seed for any other random generators.
-
-    def act(self, observation, info):
-        # Replace this random baseline with your policy.
-        return self.action_space.sample()
-```
-
-Then run `evaluation_cluttered_retrieval --agent my`. Agents receive the latest
-129-value observation and info dictionary, and return a valid five-value action.
-Use `self.observation_space.devectorize(observation)` to access named objects.
-The agent is not given the environment instance.
-
-## Planning agent
+Use `--seed 100 --episodes 10` for seeds 100–109 or `--seeds 96 232 249` for
+specific scenes. `--workers 4` parallelizes episodes within each variant.
+The default remains 10 episodes of up to 1,000 actions on
+`kinder/ClutteredRetrieval2D-o10-v0`. The original commands still work.
 
 ```bash
-evaluation_cluttered_retrieval --agent planner --workers 4 --output results/planner.json
-python cluttered_retrieval_demo.py --agent planner --seed 0
-```
-
-The implementation is in `agents/planner_agent/main.py`. It uses the observation's
-object geometry and the known room dimensions for this specific environment:
-
-1. Sample straight and angled suction grasps on exposed object faces.
-2. Reject grasps in disconnected regions that the robot base cannot reach.
-3. Plan collision-free base, rotation, and arm motion with bidirectional RRT.
-4. Check the carried object's geometry during transport and shorten paths to
-   reduce the number of actions (each action costs one reward point).
-5. If retrieval is blocked, move clutter out of the goal or clear a grasp approach,
-   then plan again using the resulting observation.
-
-The policy does not access or modify the evaluated environment's internal state.
-It uses geometry and hypothetical states inside its own model. Scene seeds are
-used only for reproducible planning randomness, with no stored per-seed solutions.
-This is a finite-budget planner, not a proof of globally optimal reward. Planning
-adds computation time; the first action and clutter rearrangements can pause the
-visual demo while a path is computed. Evaluation reward measures executed actions,
-not planning time.
-
-Measured with the installed KinDER 0.2.5 and a 1,000-action episode limit:
-
-| Agent | Scene seeds | Success rate | Average episode reward |
-| --- | --- | --- | --- |
-| Random | 0–9 | 0/10 | -1000.0 |
-| Planner | 0–9 | 10/10 | -55.3 |
-| Planner, additional scenes | 10–19 | 10/10 | -58.2 |
-
-The final planner runs took about 81 seconds and 70 seconds respectively with four
-workers on this machine. Per-scene results are saved in `results/planner.json` and
-`results/planner_unseen.json`; the random baseline is in `results/random.json`.
-
-The larger evaluation in `results/planner_1000_seeds.json` succeeded on 997/1,000
-scenes, with an average return of -61.838. Seeds 96, 232, and 249 failed because
-valid initial target/blocker gaps were smaller than the planner's 0.0002 clearance
-buffer. The corrected planner permits a physically collision-free starting pose
-inside that buffer while retaining the normal buffer on subsequent waypoints,
-edge midpoints, and goals. Actual initial overlaps are still rejected.
-
-Targeted reruns solved those seeds in 50, 38, and 118 actions respectively. The
-original 1,000-seed result is retained as the pre-fix baseline; it is not a complete
-evaluation of the corrected planner.
-
-The follow-up in `results/planner_failure_regression.json` passed all 26 scenes:
-the 11 initial scenes with gaps inside the clearance buffer, seeds 0–9, and the
-five longest successful episodes from the original run. The original 10-scene
-benchmark kept its exact scores. Eleven unit tests pass, including close-gap
-escape, rejection of actual overlap, and selection of explicit evaluation seeds.
-
-Run a separate set of scenes with:
-
-```bash
-evaluation_cluttered_retrieval --agent planner --seed 10 --workers 4 --output results/planner_unseen.json
-```
-
-Run the evaluation and geometry regression tests with:
-
-```bash
-python -m unittest discover -s tests -v
-```
-
-## Interactive demo
-
-```bash
+evaluation_cluttered_retrieval --agent planner --seeds 96 232 249
 python cluttered_retrieval_demo.py --paused --seed 42
+python -m unittest discover -v
 ```
-
-Space pauses/resumes, N steps, R generates another scene, and Esc quits.

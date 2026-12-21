@@ -1,0 +1,100 @@
+"""Create or evaluate benchmark-local KinDER agents."""
+
+import argparse
+import json
+from dataclasses import asdict
+from importlib.metadata import version
+from pathlib import Path
+
+from .catalog import ROOT, catalog, scaffold, select, unavailable
+from .evaluation import ENV_ID, evaluate, load_agent, summarize
+
+
+def result_path(family, agent, env_id):
+    return ROOT / family / "results" / agent / f"{env_id.removeprefix('kinder/')}.json"
+
+
+def save(path, env_id, agent, max_steps, workers, results):
+    report = {
+        "environment": env_id,
+        "kindergarden": version("kindergarden"),
+        "agent": agent,
+        "first_seed": results[0].seed,
+        "seeds": [result.seed for result in results],
+        "max_steps": max_steps,
+        "workers": workers,
+        "summary": summarize(results),
+        "episodes": [asdict(result) for result in results],
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    print(f"Results saved to {path}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--env", default=ENV_ID, help="Family, full KinDER ID, or all")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--list", action="store_true", help="List registered families and IDs")
+    mode.add_argument("--new-agent", metavar="NAME", help="Create missing agent files")
+    mode.add_argument("--agent", default="random", help="Local agent name (default random)")
+    parser.add_argument("--episodes", type=int, default=10)
+    parser.add_argument("--max-steps", type=int, default=1000)
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--seed", type=int, default=0, help="First environment/agent seed")
+    selection.add_argument("--seeds", type=int, nargs="+", help="Explicit scene seeds")
+    parser.add_argument("--workers", type=int, default=1, help="Parallel episode processes")
+    output = parser.add_mutually_exclusive_group()
+    output.add_argument("--output", type=Path, help="JSON file for one variant")
+    output.add_argument("--save", action="store_true", help="Save in each benchmark's results folder")
+    args = parser.parse_args()
+    families = catalog()
+    if args.list:
+        for family, ids in families.items():
+            print(family, *ids, sep="\n  ")
+        for family in unavailable(families):
+            print(f"{family} (unavailable, check backend installation)")
+        return
+    try:
+        jobs = select(families, args.env)
+        selected = sorted({family for family, _ in jobs})
+        if args.new_agent is not None:
+            for family in selected:
+                path = scaffold(family, args.new_agent)
+                print(f"Created {path}" if path else f"{family}: keeping existing agent")
+            return
+        if args.output and len(jobs) != 1:
+            parser.error("--output requires a single variant. Use --save for multiple IDs.")
+        agents = {family: load_agent(args.agent, family) for family in selected}
+    except ValueError as exc:
+        parser.error(str(exc))
+    if min(args.episodes, args.max_steps, args.workers) <= 0 or args.seed < 0:
+        parser.error("--episodes/--max-steps/--workers must be positive and --seed nonnegative")
+    if args.seeds and (min(args.seeds) < 0 or len(set(args.seeds)) != len(args.seeds)):
+        parser.error("--seeds must contain unique nonnegative integers")
+
+    failed = []
+    for family, env_id in jobs:
+        print(f"Environment: {env_id}\nAgent: {args.agent}", flush=True)
+        try:
+            results = evaluate(
+                agents[family], env_id=env_id, episodes=args.episodes,
+                max_steps=args.max_steps, seed=args.seed, seeds=args.seeds,
+                workers=args.workers,
+            )
+        except Exception as exc:
+            if len(jobs) == 1:
+                raise
+            failed.append(env_id)
+            print(f"Failed {env_id}: {exc}", flush=True)
+            continue
+        summary = summarize(results)
+        print(f"Average reward (total per episode): {summary['average_reward']:.2f}")
+        print(f"Reward standard deviation: {summary['reward_std']:.2f}")
+        print(f"Success rate: {summary['success_rate']:.1%}")
+        print(f"Average steps: {summary['average_steps']:.1f}")
+        if args.save or args.output:
+            path = args.output or result_path(family, args.agent, env_id)
+            save(path, env_id, args.agent, args.max_steps, args.workers, results)
+    if failed:
+        parser.exit(1, f"Failed environments: {', '.join(failed)}\n")

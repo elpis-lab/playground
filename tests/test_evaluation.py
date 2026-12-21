@@ -6,7 +6,7 @@ from unittest.mock import patch
 import gymnasium as gym
 import numpy as np
 
-from agents.random_agent.main import Agent
+from benchmarks.ClutteredRetrieval2D.random_agent import Agent
 from evaluation_cluttered_retrieval import (
     ENV_ID, EpisodeResult, evaluate, load_agent, main, summarize,
 )
@@ -86,10 +86,10 @@ class EvaluationTests(unittest.TestCase):
     def test_command_defaults_to_ten_scenes(self):
         result = EpisodeResult(seed=0, reward=-1000.0, steps=1000, terminated=False, truncated=True)
         with patch("sys.argv", ["evaluation_cluttered_retrieval", "--agent", "random"]), patch(
-            "evaluation_cluttered_retrieval.evaluate", return_value=[result]
+            "kinder_benchmark.cli.evaluate", return_value=[result]
         ) as run, patch("builtins.print"):
             main()
-        run.assert_called_once_with(Agent, episodes=10, max_steps=1000, seed=0, workers=1)
+        run.assert_called_once_with(Agent, env_id=ENV_ID, episodes=10, max_steps=1000, seed=0, seeds=None, workers=1)
 
     def test_explicit_seed_selection_preserves_order(self):
         env = SmallEnv()
