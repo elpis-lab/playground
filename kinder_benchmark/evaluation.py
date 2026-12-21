@@ -1,7 +1,9 @@
 """Evaluate agents on seeded KinDER scenes, optionally with a live viewer."""
 
 import importlib
+import math
 import multiprocessing
+from contextlib import closing
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from functools import partial
@@ -23,6 +25,7 @@ class EpisodeResult:
     steps: int
     terminated: bool
     truncated: bool
+    timed_out: bool = False
 
 
 def load_agent(name: str, family="ClutteredRetrieval2D"):
@@ -63,7 +66,9 @@ def _evaluate_one(seed, *, agent_class, max_steps, env_id, description_seed=None
 
 
 def _print_progress(result, index, episodes):
-    outcome = "success" if result.terminated else "time limit"
+    outcome = "success" if result.terminated else "step limit"
+    if result.timed_out:
+        outcome = "scene timeout"
     print(
         f"[{index + 1:3}/{episodes}] seed={result.seed} "
         f"reward={result.reward:.1f} steps={result.steps} {outcome}",
@@ -71,7 +76,7 @@ def _print_progress(result, index, episodes):
     )
 
 
-def run_episode(env, agent_class, seed, max_steps, viewer=None):
+def run_episode(env, agent_class, seed, max_steps, viewer=None, *, on_step=None):
     """Run one seed with a fresh agent in an open KinDER environment."""
     observation, info = env.reset(seed=seed)
     agent = agent_class(
@@ -90,6 +95,8 @@ def run_episode(env, agent_class, seed, max_steps, viewer=None):
             raise ValueError(f"Invalid action at seed {seed}, step {step}: {action}")
         observation, reward, terminated, truncated, info = env.step(action)
         total_reward += float(reward)
+        if on_step is not None:
+            on_step(step, total_reward)
         if viewer is not None:
             viewer.draw(
                 env.render(), seed=seed, step=step, total_reward=total_reward
@@ -104,6 +111,7 @@ def run_episode(env, agent_class, seed, max_steps, viewer=None):
 def evaluate(
     agent_class, *, episodes=10, max_steps=1000, seed=0, progress=True,
     workers=1, seeds=None, env_id=ENV_ID, render=False, fps=20, paused=False, describe=None,
+    timeout=None,
 ):
     """Evaluate scene seeds; task descriptions follow progress unless overridden."""
     if episodes <= 0 or max_steps <= 0 or workers <= 0 or seed < 0:
@@ -122,6 +130,26 @@ def evaluate(
     episodes = len(episode_seeds)
     if describe is None:
         describe = progress
+    if timeout is not None:
+        from .timed import timed_episodes
+
+        if not math.isfinite(timeout) or timeout <= 0:
+            raise ValueError("timeout must be positive and finite")
+        jobs = ((env_id, agent_class, s) for s in episode_seeds)
+        completed = timed_episodes(
+            jobs, min(workers, episodes), max_steps, timeout,
+            description_seed=episode_seeds[0] if describe else None,
+            viewer_options={"fps": fps, "paused": paused} if render else None,
+        )
+        by_seed = {}
+        with closing(completed):
+            for index, (_, scene, _, result) in enumerate(completed):
+                if isinstance(result, Exception):
+                    raise result
+                by_seed[scene] = result
+                if progress:
+                    _print_progress(result, index, episodes)
+        return [by_seed[s] for s in episode_seeds]
     if workers > 1:
         # Each process owns its environment and agent. Seeds and result order match
         # sequential evaluation, regardless of scheduling.

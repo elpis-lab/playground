@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import math
 from dataclasses import asdict
 from importlib.metadata import version
 from pathlib import Path
@@ -16,7 +17,7 @@ def result_path(family, agent, env_id):
     return ROOT / family / "results" / agent / f"{env_id.removeprefix('kinder/')}.json"
 
 
-def save(path, env_id, agent, max_steps, workers, results):
+def save(path, env_id, agent, max_steps, workers, results, timeout=None):
     report = {
         "environment": env_id,
         "kindergarden": version("kindergarden"),
@@ -28,6 +29,12 @@ def save(path, env_id, agent, max_steps, workers, results):
         "summary": summarize(results),
         "episodes": [asdict(result) for result in results],
     }
+    if timeout is not None:
+        report["timeout_seconds"] = timeout
+        report["summary"]["scene_timeouts"] = sum(r.timed_out for r in results)
+    else:
+        for episode in report["episodes"]:
+            episode.pop("timed_out")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(f"Results saved to {path}")
@@ -43,6 +50,10 @@ def main():
     mode.add_argument("--all-planners", action="store_true", help="Run every local planner and write Markdown")
     parser.add_argument("--episodes", "--num-seeds", type=int, default=10, help="Seeds per benchmark")
     parser.add_argument("--max-steps", type=int, default=1000)
+    parser.add_argument(
+        "--timeout", "--scene-timeout", type=float, metavar="SECONDS",
+        help="Wall-clock limit per scene from reset through the final step (default unlimited)",
+    )
     selection = parser.add_mutually_exclusive_group()
     selection.add_argument("--seed", type=int, default=0, help="First environment/agent seed")
     selection.add_argument("--seeds", type=int, nargs="+", help="Explicit scene seeds")
@@ -57,6 +68,8 @@ def main():
     output.add_argument("--output", type=Path, help="Markdown for --all-planners, JSON for one variant")
     output.add_argument("--save", action="store_true", help="Save in each benchmark's results folder")
     args = parser.parse_args()
+    if args.timeout is not None and (not math.isfinite(args.timeout) or args.timeout <= 0):
+        parser.error("--timeout must be a positive, finite number of seconds")
     if args.render and args.workers != 1:
         parser.error("--render requires --workers 1")
     if args.paused and not args.render:
@@ -84,7 +97,7 @@ def main():
             parser.error("--all-planners requires a Markdown (.md) output path")
         seeds = args.seeds or list(range(args.seed, args.seed + args.episodes))
         try:
-            ok = run_suite(families, seeds, args.max_steps, args.workers, path)
+            ok = run_suite(families, seeds, args.max_steps, args.workers, path, timeout=args.timeout)
         except ValueError as exc:
             parser.error(str(exc))
         if not ok:
@@ -112,6 +125,7 @@ def main():
                 agents[family], env_id=env_id, episodes=args.episodes,
                 max_steps=args.max_steps, seed=args.seed, seeds=args.seeds,
                 workers=args.workers, render=args.render, fps=args.fps, paused=args.paused,
+                timeout=args.timeout,
             )
         except VisualizationClosed:
             print("Visualization stopped. No report saved for the interrupted variant.")
@@ -127,8 +141,10 @@ def main():
         print(f"Reward standard deviation: {summary['reward_std']:.2f}")
         print(f"Success rate: {summary['success_rate']:.1%}")
         print(f"Average steps: {summary['average_steps']:.1f}")
+        if args.timeout is not None:
+            print(f"Scene timeouts: {sum(r.timed_out for r in results)}")
         if args.save or args.output:
             path = args.output or result_path(family, args.agent, env_id)
-            save(path, env_id, args.agent, args.max_steps, args.workers, results)
+            save(path, env_id, args.agent, args.max_steps, args.workers, results, args.timeout)
     if failed:
         parser.exit(1, f"Failed environments: {', '.join(failed)}\n")

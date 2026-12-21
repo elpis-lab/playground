@@ -131,7 +131,9 @@ class PlannerSuiteTests(unittest.TestCase):
     def test_default_output_and_seed_count(self):
         with patch.object(cli, "run_suite", return_value=True) as run:
             self.command("--seed", "20", "--num-seeds", "3", "--workers", "2")
-        run.assert_called_once_with(self.families, [20, 21, 22], 1000, 2, Path("planner_results.md"))
+        run.assert_called_once_with(
+            self.families, [20, 21, 22], 1000, 2, Path("planner_results.md"), timeout=None,
+        )
 
     def test_parallel_motion_report(self):
         folder = self.root / "Motion2D"
@@ -155,6 +157,7 @@ class PlannerSuiteTests(unittest.TestCase):
         for args in [
             ("--env", "Example"), ("--agent", "random"), ("--save",), ("--render",),
             ("--num-seeds", "0"), ("--workers", "0"), ("--output", "file.json"),
+            ("--timeout", "0"), ("--timeout", "-1"), ("--timeout", "nan"), ("--timeout", "inf"),
         ]:
             with self.subTest(args=args), patch("sys.stderr"), self.assertRaises(SystemExit) as status:
                 self.command(*args)

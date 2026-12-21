@@ -136,7 +136,7 @@ class EvaluationTests(unittest.TestCase):
             main()
         run.assert_called_once_with(
             Agent, env_id=ENV_ID, episodes=10, max_steps=1000, seed=0,
-            seeds=None, workers=1, render=False, fps=20, paused=False,
+            seeds=None, workers=1, render=False, fps=20, paused=False, timeout=None,
         )
 
     def test_explicit_seed_selection_preserves_order(self):

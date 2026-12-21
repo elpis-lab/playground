@@ -85,6 +85,30 @@ fields, action definitions and any unsolved seeds. A missing backend or a
 planner error appears in the report and sets a nonzero exit status after the
 remaining benchmarks finish. The suite leaves the per-variant JSON files alone.
 
+### Limit time per scene
+
+By default, episodes have a step limit and unlimited computation time.
+Use `--timeout` to set a wall-clock budget in seconds for each seed.
+For example, this run allows up to 60 seconds and 1,000 actions per scene.
+
+```bash
+kinder-bench --all-planners --num-seeds 300 --workers 30 \
+    --timeout 60 --output reports/planners-60s.md
+```
+
+The clock starts immediately before the environment resets for that seed.
+It includes reset, agent construction, planning, simulation and any time
+spent rendering or paused. Queue time, worker startup and environment
+creation are excluded. The same option works with `--env` for a single
+benchmark. Fractional seconds are supported.
+
+The first limit reached ends the scene. If a planner gets stuck inside an
+action, the evaluator stops that worker and starts a replacement for pending
+work. A scene timeout counts as an unsuccessful run with the steps and reward
+completed so far, possibly zero. The Markdown report lists scene timeouts
+separately from step limits and errors. Timed JSON reports record
+`timeout_seconds` and a `timed_out` flag for each episode.
+
 ## Create an agent
 
 ```bash

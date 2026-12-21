@@ -85,7 +85,7 @@ class Benchmark:
     results: list[EpisodeResult] = field(default_factory=list)
     errors: list[str] = field(default_factory=list)
 
-    def row(self):
+    def row(self, show_timeouts=False):
         count = len(self.results)
         successes = sum(result.terminated for result in self.results)
         rate = steps = "—"
@@ -94,9 +94,10 @@ class Benchmark:
             rate = f"{summary['success_rate']:.1%}"
             steps = f"{summary['average_steps']:.2f}"
         label = self.name.removeprefix("kinder/")
+        timeouts = f"{sum(r.timed_out for r in self.results)} | " if show_timeouts else ""
         return (
             f"| [{label}](#{label.lower()}) | {count} | {successes} | {rate} | "
-            f"{steps} | {len(self.errors)} |"
+            f"{steps} | {timeouts}{len(self.errors)} |"
         )
 
     def details(self):
@@ -104,6 +105,9 @@ class Benchmark:
         missed = sorted(r.seed for r in self.results if not r.terminated)
         if missed:
             parts.append("**Unsolved seeds** " + ", ".join(map(str, missed)))
+        expired = sorted(r.seed for r in self.results if r.timed_out)
+        if expired:
+            parts.append("**Scene timeout seeds** " + ", ".join(map(str, expired)))
         if self.errors:
             parts.append("#### Errors\n\n" + "\n".join(f"- {e}" for e in sorted(self.errors)))
         return "\n\n".join(parts)
@@ -150,9 +154,21 @@ def _run_job(job):
     return _worker.run(*job)
 
 
-def _completed(jobs, workers, max_steps):
+def _completed(jobs, workers, max_steps, timeout=None):
     """Feed a shared queue across family boundaries and consume in finish order."""
     jobs = iter(jobs)
+    if timeout is not None:
+        from .timed import timed_episodes
+
+        with closing(timed_episodes(jobs, workers, max_steps, timeout, describe=describe)) as stream:
+            for env_id, seed, description, outcome in stream:
+                episode = Benchmark(env_id, description)
+                if isinstance(outcome, Exception):
+                    episode.errors.append(f"Seed {seed} — {outcome}")
+                else:
+                    episode.results.append(outcome)
+                yield episode
+        return
     if workers <= 1:
         with closing(_Worker(max_steps)) as worker:
             for job in jobs:
@@ -179,29 +195,32 @@ def _completed(jobs, workers, max_steps):
                 yield future.result()
 
 
-def _report(benchmarks, seeds, max_steps, workers, progress):
+def _report(benchmarks, seeds, max_steps, workers, progress, timeout=None):
     seed_list = ", ".join(map(str, seeds))
     if len(seeds) > 2 and seeds == list(range(seeds[0], seeds[0] + len(seeds))):
         seed_list = f"{seeds[0]}–{seeds[-1]}"
     runs = sum(len(b.results) for b in benchmarks)
     successes = sum(r.terminated for b in benchmarks for r in b.results)
+    limit = f" · Scene timeout {timeout:g} s" if timeout else ""
+    column = "Scene timeouts | " if timeout else ""
+    divider = "---: | " if timeout else ""
     lines = [
         "# KinDER planner benchmark", "",
         f"**{successes} successes in {runs} completed runs** · {progress} benchmarks checked", "",
         f"KinDER {version('kindergarden')} · Seeds {seed_list} · "
-        f"Step limit {max_steps} · Worker limit {workers}", "",
+        f"Step limit {max_steps} · Worker limit {workers}{limit}", "",
         "Success requires KinDER termination. Average steps include timeouts. "
         "Errors are excluded from the run count and averages.", "",
-        "| Benchmark | Runs | Successes | Success rate | Average steps | Errors |",
-        "| --- | ---: | ---: | ---: | ---: | ---: |",
-        *(b.row() for b in benchmarks),
+        f"| Benchmark | Runs | Successes | Success rate | Average steps | {column}Errors |",
+        f"| --- | ---: | ---: | ---: | ---: | {divider}---: |",
+        *(b.row(show_timeouts=timeout is not None) for b in benchmarks),
         "", "## Tasks and spaces", "",
         "\n\n".join(b.details() for b in benchmarks),
     ]
     return "\n".join(lines) + "\n"
 
 
-def run_suite(families, seeds, max_steps, workers, output):
+def run_suite(families, seeds, max_steps, workers, output, timeout=None):
     """Schedule independent episodes across the entire suite."""
     names = planner_families()
     if not names:
@@ -229,11 +248,11 @@ def run_suite(families, seeds, max_steps, workers, output):
     def checkpoint():
         active = [b for b in benchmarks.values() if b.results or b.errors]
         progress = f"{checked}/{len(benchmarks)}"
-        output.write_text(_report(active, seeds, max_steps, workers, progress), encoding="utf-8")
+        output.write_text(_report(active, seeds, max_steps, workers, progress, timeout), encoding="utf-8")
 
     print(f"Scheduling {total} episodes with up to {workers} workers", flush=True)
     last_update = monotonic()
-    for index, episode in enumerate(_completed(jobs, min(workers, total), max_steps), 1):
+    for index, episode in enumerate(_completed(jobs, min(workers, total), max_steps, timeout), 1):
         benchmark = benchmarks[episode.name]
         if episode.description:
             benchmark.description = episode.description
@@ -242,7 +261,7 @@ def run_suite(families, seeds, max_steps, workers, output):
         finished = len(benchmark.results) + len(benchmark.errors) == len(seeds)
         if finished:
             checked += 1
-            print(benchmark.row(), flush=True)
+            print(benchmark.row(show_timeouts=timeout is not None), flush=True)
         if finished or monotonic() - last_update >= 10:
             print(f"[{index}/{total}] episodes processed", flush=True)
             checkpoint()
