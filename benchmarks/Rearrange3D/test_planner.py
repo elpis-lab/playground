@@ -9,6 +9,20 @@ from .planner_agent import Agent
 
 
 class RearrangeTests(unittest.TestCase):
+    def test_variant_selects_drinks_and_sides(self):
+        # Several tasks have identical observations and opposite goals.
+        for task, axis, sign in [
+            ("o1-put_the_boxed_drink_behind_the_bowl", 0, -1),
+            ("o1-put_the_boxed_drink_on_the_right_side_of_the_bowl", 1, 1),
+            ("o2-put_the_can_in_front_of_and_the_boxed_drink_behind_the_bowl", 0, -1),
+            ("o2-put_the_can_on_the_left_and_the_boxed_drink_on_the_right_side_of_the_bowl", 1, 1),
+        ]:
+            with self.subTest(task=task):
+                agent = Agent(observation_space=None, action_space=None, seed=0,
+                              env_id=f"kinder/Rearrange3D-{task}-v0")
+                self.assertGreater(sign * agent.carton_offset[axis], 0.05)
+                self.assertEqual(agent.carton_offset[1 - axis], 0)
+
     def test_place_both_drinks(self):
         kinder.register_all_environments()
         env = kinder.make(Agent.benchmark_env_id)

@@ -1,9 +1,9 @@
 # Obstruction2D planner
 
-The `planner` agent clears movable obstructions from the target surface and
-places the purple target block on it. It receives only the current observation,
-action/observation spaces, and a random seed; it never accesses the evaluated
-environment or uses stored per-seed solutions.
+The `planner` agent handles all five variants, from `o0` to `o4`. It clears
+movable obstructions from the target surface and places the purple target
+block on it. It uses only observations, action and observation spaces, and
+a random seed.
 
 ```bash
 source .venv/bin/activate
@@ -17,10 +17,12 @@ Space pauses/resumes, N single-steps, and Esc quits.
 ## Method and limits
 
 The agent reconstructs oriented block geometry from observations and adds the
-benchmark's fixed table and golden-ratio-by-1 room bounds. It samples top grasps
-and first attempts to place the target directly. If blocked, it moves a tall
-obstruction to a free table location away from the goal and tries again.
-Transfers use collision-checked straight paths or an overhead route; a bounded
+benchmark's fixed table and golden-ratio-by-1 room bounds. It adjusts top
+grasps near walls to keep the robot base inside the room. It tries placing
+the target at the center and near either edge of the surface. If blocked, it
+prioritizes obstructions overlapping those placements and checks a grid of
+41 table locations for a free spot away from the goal.
+Transfers use collision-checked straight paths or an overhead route. A bounded
 RRT is available for difficult approaches. Candidate actions respect the robot
 limits and suction engages on the following transition, matching KinDER.
 
@@ -31,13 +33,17 @@ blocks, and room boundaries are included in collision checks. Unexpected robot
 motion invalidates the remaining commands and triggers replanning.
 
 The strategy assumes the standard task's initially axis-aligned blocks and
-fixed room/table geometry. It is a finite-search heuristic, not a proof of
-completeness or minimum action count. If no transfer is found it retries on
-later actions, so difficult scenes can time out.
+fixed room and table geometry. Its finite search can miss valid placements
+or longer routes. If no transfer is found it retries on later actions, so
+difficult scenes can time out.
 
 ## Validation
 
-KinDER 0.2.5, variant `kinder/Obstruction2D-o2-v0`:
+With KinDER 0.2.5 and a 200-action limit, the updated planner solved all 15
+scenes across `o0`–`o4` on seeds 0–2. It also solved all 24 additional
+scenes tested on `o2` (seeds 3–19) and `o4` (seeds 3–9).
+
+The earlier reports for `kinder/Obstruction2D-o2-v0` record these results.
 
 - With a 200-action limit, the planner solved all 20 tested scenes (seeds 0–19),
   averaging 79.6 actions, with a range of 26–119 actions.
@@ -49,9 +55,8 @@ Reports are in [results/planner](results/planner/). The 200-action reports for
 seeds 0–9 and 10–19 are split from one actual 20-scene evaluation. The original
 random reports are unchanged.
 
-Tests verify suction attaches only the requested block, the table and room
-boundaries are respected, input observations remain unchanged, actions are
-valid, and a complete scene reaches KinDER's actual goal predicate:
+Tests check single-block suction, table and room collisions, observation
+integrity, action validity, and goal completion in regular and crowded scenes.
 
 ```bash
 python -m unittest benchmarks.Obstruction2D.test_planner -v

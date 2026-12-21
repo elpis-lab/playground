@@ -1,0 +1,43 @@
+{
+  "environment": "kinder/FrankaPickPlace3D-o1-v0",
+  "kindergarden": "0.2.5",
+  "agent": "planner",
+  "first_seed": 0,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "max_steps": 1000,
+  "workers": 3,
+  "summary": {
+    "episodes": 3,
+    "average_reward": -69.33333333333333,
+    "reward_std": 4.784233364802441,
+    "success_rate": 1.0,
+    "average_steps": 69.33333333333333
+  },
+  "episodes": [
+    {
+      "seed": 0,
+      "reward": -67.0,
+      "steps": 67,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 1,
+      "reward": -76.0,
+      "steps": 76,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 2,
+      "reward": -65.0,
+      "steps": 65,
+      "terminated": true,
+      "truncated": false
+    }
+  ]
+}

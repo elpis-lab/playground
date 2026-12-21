@@ -9,6 +9,36 @@ from .planner_agent import Agent
 
 
 class TossingPlannerTests(unittest.TestCase):
+    def test_two_throws_land_in_separate_halves(self):
+        kinder.register_all_environments()
+        env = kinder.make("kinder/Tossing3D-o2-v0", max_episode_steps=1000)
+        self.addCleanup(env.close)
+        obs, info = env.reset(seed=0)
+        agent = Agent(observation_space=env.observation_space,
+                      action_space=env.action_space, seed=0)
+        releases = 0
+        closed = False
+        for _ in range(1000):
+            action = agent.act(obs, info)
+            self.assertTrue(env.action_space.contains(action))
+            if closed and action[-1] == 0:
+                releases += 1
+            closed = action[-1] == 1
+            obs, _, done, truncated, info = env.step(action)
+            if done or truncated:
+                break
+        self.assertTrue(done)
+        self.assertEqual(releases, 2)
+        for _ in range(12):
+            obs, _, done, _, info = env.step(agent.act(obs, info))
+        self.assertTrue(done)
+        state = env.observation_space.devectorize(obs)
+        cubes = [state[o] for o in state if o.name.startswith("cube_")]
+        self.assertLess(cubes[0][1] * cubes[1][1], 0)
+        for cube in cubes:
+            self.assertAlmostEqual(cube[2], 0.045, delta=0.003)
+            self.assertLess(np.linalg.norm(cube[7:10]), 0.01)
+
     def test_flight_and_landing(self):
         kinder.register_all_environments()
         env = kinder.make(Agent.benchmark_env_id)

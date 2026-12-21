@@ -1,19 +1,26 @@
 # SweepSimple3D
 
 The planner clears the floor by picking up each cube with the TidyBot gripper
-and carrying it around the kitchen island. KinDER checks the positions of all
-50 cubes and allows this approach. The planner leaves the wiper in place.
+and carrying it around the kitchen island. KinDER checks the final positions
+of 1, 5, 10 or 50 cubes. The planner leaves the wiper in place.
 In preliminary trials, the wiper tilted and slipped over cubes under load.
 
-## Run the right-side island variant
+The public variant ID selects the left or right side of the island or the
+right side of the counter. The planner mirrors the approach and drop grid
+for left-side goals and translates the grid for the counter. When two close
+cubes block repeated grasps, it tries to lift the pair together.
+
+## Run all six variants or just the right-side island variant
 
 With the KinDER dependencies, MimicLabs assets and MuJoCo backend available,
 run these commands from the repository root.
 
 ```bash
+.venv/bin/kinder-bench --env SweepSimple3D --agent planner --episodes 3 --workers 3 --max-steps 7000
 .venv/bin/kinder-bench --env kinder/SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0 --agent planner --episodes 3 --workers 3 --max-steps 7000 --save
 .venv/bin/python -m unittest benchmarks.SweepSimple3D.test_planner
 .venv/bin/python -m benchmarks.SweepSimple3D.validate --seed 0
+.venv/bin/python -m benchmarks.SweepSimple3D.validate --env kinder/SweepSimple3D-o1-sweep_the_blocks_to_the_left_side_of_the_kitchen_island-v0 --seed 0
 ```
 
 ## Motion and limitations

@@ -15,8 +15,42 @@ Observation-based planners are also available for
 [Motion2D](benchmarks/Motion2D/README.md),
 [Obstruction2D](benchmarks/Obstruction2D/README.md), and
 [StickButton2D](benchmarks/StickButton2D/README.md).
-The [Dynamic3D results](#dynamic3d-planners) cover 11 more tasks, including
+The [Dynamic3D results](#dynamic3d-planners) include
 navigation, object manipulation and limb repositioning.
+
+## Families, variants and seeds
+
+KinDER 0.2.5 supplies **33 task families and 125 registered variants**.
+Each family has its own planner and random agent. A family such as Motion2D
+contains related tasks. A variant such as `kinder/Motion2D-p3-v0` specifies
+a configuration, in this case three passages. Seeds select different scenes
+within the same variant. Run `kinder-bench --list` to see the registered
+IDs, counts and planner availability for your installation.
+
+| Category | Families | Variants | Variants per family |
+| --- | ---: | ---: | --- |
+| Kinematic2D | 6 | 24 | ClutteredRetrieval2D (3), ClutteredStorage2D (4), Motion2D (6), Obstruction2D (5), PushPullHook2D (1), StickButton2D (5) |
+| Dynamic2D | 4 | 12 | DynObstruction2D (4), DynPushPullHook2D (3), DynPushT2D (1), DynScoopPour2D (4) |
+| Kinematic3D | 8 | 24 | BaseMotion3D (1), KinematicCylinderShelf3D (3), KinematicShelf3D (5), Obstruction3D (5), Packing3D (3), PrplLab3D (2), Table3D (3), Transport3D (2) |
+| Kinematic3Dv2 | 2 | 2 | VegaMotion3D (1), VegaPickPlace3D (1) |
+| Dynamic3D | 13 | 63 | BalanceBeam3D (1), ConstrainedCupboard3D (6), Dynamo3D (3), FrankaPickPlace3D (1), LimbRepositioning3D (16), PickPlace3D (1), Rearrange3D (10), ScoopPour3D (6), Shelf3D (6), SortClutteredBlocks3D (4), SweepIntoDrawer3D (1), SweepSimple3D (6), Tossing3D (2) |
+| **Total** | **33** | **125** | |
+
+In the [three-seed evaluation](reports/planner_results_all_variants.md), the
+planners solved **344 of 375 scenes**. All 33 families had at least one
+success. Of the 125 variants, 109 passed all three seeds, nine passed one
+or two seeds, and seven had no successes. Twelve scenes reached the
+420-second limit and 19 reached the 7,000-action limit. No scene raised an
+evaluation error.
+
+| Family | Variants with no successes on seeds 0–2 | Limit reached |
+| --- | --- | --- |
+| [LimbRepositioning3D](benchmarks/LimbRepositioning3D/README.md) | Bed right arm and wheelchair left leg | Actions |
+| [ScoopPour3D](benchmarks/ScoopPour3D/README.md) | 40, 50 and 100 cubes | Time |
+| [SortClutteredBlocks3D](benchmarks/SortClutteredBlocks3D/README.md) | 12 objects into the cupboard and 20 cubes into bowls | Actions |
+
+The earlier [300-seed report](planner_results_big.md) evaluated 33 selected
+variants and recorded 3,000 OSMesa errors. Its averages exclude those errors.
 
 ## Setup
 
@@ -33,8 +67,10 @@ The `all` extra adds the Vega backend. For the other families, `pip install -e .
 suffices. The CLI reads the installed [KinDER](https://github.com/Princeton-Robot-Planning-and-Learning/kindergarden)
 registry. A full sweep reports missing benchmark families if a backend is unavailable.
 
-On headless Ubuntu, MuJoCo needs `libosmesa6`. If you use the copy unpacked
-inside this checkout's virtual environment, set the library path in your shell.
+On headless Ubuntu, MuJoCo needs `libosmesa6`. The CLI and its workers use the
+system library when available. They also detect the copy unpacked under
+`$VIRTUAL_ENV/osmesa/usr/lib/<architecture>-linux-gnu/` in this checkout.
+For standalone scripts that import KinDER directly, you can also set
 
 ```bash
 export LD_LIBRARY_PATH="$PWD/.venv/osmesa/usr/lib/x86_64-linux-gnu${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
@@ -58,10 +94,23 @@ kinder-bench --all-planners --num-seeds 10 --workers 4
 ```
 
 The command discovers `planner_agent.py` files and `planner_agent/` packages
-under `benchmarks/`. It skips random-only folders. Each current planner runs
-on its documented variant. For a new planner, set `benchmark_env_id` on its
-`Agent` class to target one variant. Without that attribute, the suite runs
-every registered variant in that family.
+under `benchmarks/`. It skips random-only folders and runs each planner
+on **every registered variant** of its family. The first table counts how
+many variants each planner solved on at least one seed and on every seed.
+The second shows each variant separately.
+A planner's `benchmark_env_id` is still useful as a default for
+standalone tests, but it no longer limits suite coverage.
+
+To reproduce the three-seed evaluation or schedule the full 37,500 scenes
+with the earlier 300-seed budget, use separate report files.
+
+```bash
+kinder-bench --all-planners --num-seeds 3 --workers 30 \
+    --max-steps 7000 --timeout 420 --output reports/planner_results_all_variants.md
+
+kinder-bench --all-planners --num-seeds 300 --workers 30 \
+    --max-steps 7000 --timeout 600 --output reports/planner_results_300.md
+```
 
 The defaults are 10 seeds starting at 0, one worker and a limit of 1,000
 actions per episode. Workers share one queue across all benchmarks. Each
@@ -130,13 +179,18 @@ Existing files and packages are preserved. For a new KinDER family, run
 
 Replace the starter's `act(observation, info)` with your policy. Each episode
 gets a fresh `Agent` with keyword arguments `observation_space`, `action_space`,
-and `seed`. The evaluator checks each action against the environment's action
+and `seed`. A planner that needs the public task ID to distinguish goals
+can declare an additional `env_id` keyword parameter in its constructor, as
+in [Rearrange3D](benchmarks/Rearrange3D/planner_agent.py).
+The evaluator checks each action against the environment's action
 space. Larger agents can use a `<name>_agent/` package exporting `Agent` from
 `__init__.py`, as in [the planner](benchmarks/ClutteredRetrieval2D/planner_agent/).
 
 ## Kinematic3D, Vega and Dynamic2D planners
 
-Each benchmark has its own `planner` agent. Select a specific variant by its
+The [cylinder shelf planner](benchmarks/KinematicCylinderShelf3D/README.md)
+uses side grasps for one to three cylinders. Each benchmark has its own
+`planner` agent. Select a specific variant by its
 full ID. This loop runs the same seeds 0–9 and 100-action limit used for the
 random baselines.
 
@@ -187,9 +241,10 @@ observation, so its benchmark folder also documents a settling check.
 
 ### Dynamic3D planners
 
-`--all-planners` discovers these controllers automatically. Each name links
-to its implementation notes, run command and tests. The success counts link
-to the saved KinDER reports. Those runs used seeds 0–2, except for
+The table shows selected local runs. For the current evaluation of all 63
+Dynamic3D variants, see the [full report](reports/planner_results_all_variants.md).
+Each name links to its implementation notes, run command and tests. The
+success counts link to saved KinDER reports. Those runs used seeds 0–2, except for
 BalanceBeam3D, which used seeds 0–9. Averages include unsuccessful runs.
 
 | Planner | Task | Solved | Mean actions | Action limit |
@@ -197,18 +252,18 @@ BalanceBeam3D, which used seeds 0–9. Averages include unsuccessful runs.
 | [BalanceBeam3D](benchmarks/BalanceBeam3D/README.md) | Balance three cubes on the beam. | [10/10](benchmarks/BalanceBeam3D/results/planner/BalanceBeam3D-o3-v0.json) | 644.4 | 1,000 |
 | [ConstrainedCupboard3D](benchmarks/ConstrainedCupboard3D/README.md) | Insert the rod into the bottom shelf. | [3/3](benchmarks/ConstrainedCupboard3D/results/planner/ConstrainedCupboard3D-o1-v0.json) | 388.3 | 1,000 |
 | [Dynamo3D](benchmarks/Dynamo3D/README.md) | Drive around three chairs into the target square. | [3/3](benchmarks/Dynamo3D/results/planner/Dynamo3D-o3-v0.json) | 90.3 | 1,000 |
+| [FrankaPickPlace3D](benchmarks/FrankaPickPlace3D/README.md) | Move a cube across the desk with the FR3 arm. | [3/3](benchmarks/FrankaPickPlace3D/results/planner/FrankaPickPlace3D-o1-v0.json) | 69.3 | 1,000 |
 | [LimbRepositioning3D](benchmarks/LimbRepositioning3D/README.md) | Guide the seated model’s left arm to the target joint angles. | [3/3](benchmarks/LimbRepositioning3D/results/planner/LimbRepositioning3D-wheelchair-left-arm-v0.json) | 291.3 | 1,000 |
+| [PickPlace3D](benchmarks/PickPlace3D/README.md) | Move the floor cube into the target square. | [3/3](benchmarks/PickPlace3D/results/planner/PickPlace3D-o1-v0.json) | 221.0 | 1,000 |
 | [Rearrange3D](benchmarks/Rearrange3D/README.md) | Place the boxed drink and can on opposite sides of the bowl. | [3/3](benchmarks/Rearrange3D/results/planner/Rearrange3D-o2-put_the_boxed_drink_on_the_left_and_the_can_on_the_right_side_of_the_bowl-v0.json) | 421.0 | 1,000 |
 | [ScoopPour3D](benchmarks/ScoopPour3D/README.md) | Transfer all 100 cubes to the green bin. | [0/3](benchmarks/ScoopPour3D/results/planner/ScoopPour3D-o100-v0.json) | 400.0 | 400 |
-| [Shelf3D](benchmarks/Shelf3D/README.md) | Place two cubes on the third shelf. | [3/3](benchmarks/Shelf3D/results/planner/Shelf3D-o2-v0.json) | 609.3 | 1,000 |
+| [Shelf3D](benchmarks/Shelf3D/README.md) | Place two cubes on the third shelf. | [3/3](benchmarks/Shelf3D/results/planner/Shelf3D-o2-v0-current.json) | 251.3 | 1,000 |
 | [SortClutteredBlocks3D](benchmarks/SortClutteredBlocks3D/README.md) | Sort four cubes into their matching color bins. | [3/3](benchmarks/SortClutteredBlocks3D/results/planner/SortClutteredBlocks3D-o4-sort_the_cluttered_blocks_into_bins-v0.json) | 441.7 | 1,000 |
 | [SweepIntoDrawer3D](benchmarks/SweepIntoDrawer3D/README.md) | Open the drawer and sweep five cubes into it. | [3/3](benchmarks/SweepIntoDrawer3D/results/planner/SweepIntoDrawer3D-o5-v0.json) | 564.0 | 1,000 |
 | [SweepSimple3D](benchmarks/SweepSimple3D/README.md) | Move all 50 cubes to the right side of the island. | [3/3](benchmarks/SweepSimple3D/results/planner/SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0.json) | 4,876.3 | 7,000 |
 | [Tossing3D](benchmarks/Tossing3D/README.md) | Toss a cube into the bin beyond the barrier. | [3/3](benchmarks/Tossing3D/results/planner/Tossing3D-o1-v0.json) | 369.7 | 1,000 |
 
-In additional runs on seeds 103, 211 and 302, all ten planners with
-successes in the table also solved all three scenes at the listed action
-limits. To repeat these checks on an individual benchmark, replace
+To check additional seeds on an individual benchmark, replace
 `--episodes 3` or `--episodes 10` with `--seeds 103 211 302` and omit `--save`.
 
 **SweepSimple3D needs a longer action budget.** The robot carries cubes
@@ -224,7 +279,7 @@ kinder-bench --all-planners --num-seeds 3 --workers 3 --max-steps 7000 \
 
 **ScoopPour3D remains unsolved at 100 cubes.** The planner moves small
 groups with the gripper. It solved the [10-cube variant](benchmarks/ScoopPour3D/results/planner/ScoopPour3D-o10-v0.json)
-on all three seeds. The suite targets the 100-cube variant.
+on all three seeds. The suite evaluates all six pile sizes.
 
 KinDER can signal success before objects come to rest. In a separate
 [BalanceBeam3D settling check](benchmarks/BalanceBeam3D/results/planner/settled-validation.json),
@@ -301,7 +356,7 @@ Every run prints the problem's goal and selected variant details from KinDER's
 metadata before the first action. This also applies to `--render`, parallel
 runs, and each variant in a batch.
 
-The checked-in suite uses seeds 0–9 and a **100-action limit** per episode.
+The checked-in random baselines use seeds 0–9 and a **100-action limit** per episode.
 Use the same budget when comparing a new agent against these reports.
 
 ```bash

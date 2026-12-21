@@ -1,4 +1,4 @@
-"""Lift a cube over the barrier and toss it into the bin with TidyBot."""
+"""Lift each cube over the barrier and toss it into the bin with TidyBot."""
 
 from dataclasses import dataclass
 from math import acos, atan2, cos, pi, sin, sqrt
@@ -36,9 +36,9 @@ def grasp_pose(x, y, z, yaw):
     ])
 
 
-def plan(state):
+def plan(state, cube_name, offset=0.0):
     """Align with the faces of the resting cube, then face the bin."""
-    cube = state.get_object_from_name("cube_0")
+    cube = state.get_object_from_name(cube_name)
     target = state.get_object_from_name("bin_0")
     x, y = (state.get(cube, axis) for axis in ("x", "y"))
     bx, by = (state.get(target, axis) for axis in ("x", "y"))
@@ -48,7 +48,10 @@ def plan(state):
     # The fully extended arm and cube reach 1.16 m beyond the base.
     # Leave 21 cm for free flight and extend high to clear the barrier
     # before lowering the arm to the nearly horizontal launch pose.
-    base_x = bx - 1.16 - 0.21
+    # With a second cube, launch farther back to keep the mobile
+    # base clear of the next grasp. Aim at separate halves of the bin.
+    base_x = bx - 1.16 - (0.48 if offset else 0.21)
+    by += offset
     high = np.array([
         base_x, by - LATERAL_OFFSET, 0, 0, 0.82, pi, 0, 0, 0, pi / 2,
     ])
@@ -77,13 +80,25 @@ class Agent:
         self.index = 0
         self.dwell = 0
 
+    def _next_throw(self, state):
+        self.cube_name = self.remaining.pop(0)
+        offset = -0.05 if self.remaining else (0.05 if self.waypoints else 0.0)
+        self.waypoints = plan(state, self.cube_name, offset)
+        self.index = self.dwell = 0
+
     def act(self, observation, info):
         state = self.observation_space.devectorize(observation)
         if self.waypoints is None:
-            self.waypoints = plan(state)
+            # Throw the cube closest to the approach path first.
+            cubes = [o for o in state if o.name.startswith("cube_")]
+            cubes.sort(key=lambda o: state.get(o, "x"))
+            self.remaining = [o.name for o in cubes]
+            self._next_throw(state)
+        elif self.index > len(self.waypoints) and self.remaining:
+            self._next_throw(state)
         action = np.zeros(self.action_space.shape, dtype=self.action_space.dtype)
         if self.index == len(self.waypoints):
-            cube = state.get_object_from_name("cube_0")
+            cube = state.get_object_from_name(self.cube_name)
             target = state.get_object_from_name("bin_0")
             # Release from rest. Aim for the cube centre 4.5 cm above
             # the bin base (2 cm floor plus the cube's half height).

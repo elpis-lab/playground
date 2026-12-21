@@ -5,10 +5,17 @@ import unittest
 import kinder
 import numpy as np
 
-from kinder_benchmark.evaluation import load_agent
+from kinder_benchmark.evaluation import evaluate, load_agent
 
 
 class TransportPlannerTests(unittest.TestCase):
+    def test_single_cube(self):
+        result, = evaluate(
+            load_agent("planner", "Transport3D"), env_id="kinder/Transport3D-o1-v0",
+            episodes=1, max_steps=100, progress=False,
+        )
+        self.assertTrue(result.terminated)
+
     def test_carry_loaded_box(self):
         kinder.register_all_environments()
         env = kinder.make("kinder/Transport3D-o2-v0", max_episode_steps=100)

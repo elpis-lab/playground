@@ -1,12 +1,16 @@
-"""Navigate around three chairs to the far corner of the Dynamo3D goal."""
+"""Reach the Dynamo3D goal by moving a chair or navigating around a group."""
 
 import numpy as np
 
 
 def plan_route(start, chairs):
-    """Choose a short perimeter route on the east or north of the chairs."""
-    # The fixed goal spans [3.45, 4.20] on each axis. The middle chair can
-    # overlap it. Enter near the northeast corner, furthest from that chair.
+    """Push straight ahead in the small scene or choose a perimeter route."""
+    if len(chairs) == 1:
+        # Here the chair starts inside the small goal. Approach slowly
+        # and push it forward until the base occupies the vacated space.
+        return np.array([[0.96, 0.0]])
+    # In the larger layouts the goal spans [3.45, 4.20] on each axis.
+    # Enter near the northeast corner, furthest from the middle chair.
     entry = 4.18
     margin = 0.95  # base centre to chair centre, in metres
     routes = []
@@ -46,7 +50,7 @@ class Agent:
         if self.route is None:
             chairs = np.array([
                 [state.get(obj, a) for a in "xy"]
-                for obj in state if obj.name.startswith("obstacle_chair_")
+                for obj in state if obj.name.startswith("obstacle_chair")
             ])
             self.route = plan_route(position, chairs)
 
@@ -58,4 +62,6 @@ class Agent:
         # Scale both coordinates together to stay on the planned segment.
         action = np.zeros(self.action_space.shape, dtype=self.action_space.dtype)
         action[:2] = delta / max(1.0, np.max(np.abs(delta) / self.action_space.high[:2]))
+        if len(self.route) == 1:
+            action[:2] = np.clip(action[:2], -0.025, 0.025)
         return action

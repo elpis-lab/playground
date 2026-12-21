@@ -1,0 +1,43 @@
+{
+  "environment": "kinder/ConstrainedCupboard3D-o3-v0",
+  "kindergarden": "0.2.5",
+  "agent": "planner",
+  "first_seed": 0,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "max_steps": 1000,
+  "workers": 3,
+  "summary": {
+    "episodes": 3,
+    "average_reward": -437.3333333333333,
+    "reward_std": 71.90889297499224,
+    "success_rate": 1.0,
+    "average_steps": 437.3333333333333
+  },
+  "episodes": [
+    {
+      "seed": 0,
+      "reward": -405.0,
+      "steps": 405,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 1,
+      "reward": -370.0,
+      "steps": 370,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 2,
+      "reward": -537.0,
+      "steps": 537,
+      "terminated": true,
+      "truncated": false
+    }
+  ]
+}

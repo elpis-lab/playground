@@ -1,4 +1,4 @@
-"""Integration checks for pick-and-place in Packing3D-p2."""
+"""Integration checks for all three Packing3D variants."""
 
 import unittest
 
@@ -8,14 +8,14 @@ from .planner_agent import Agent
 
 
 class PackingTests(unittest.TestCase):
-    def test_both_triangle_shapes_and_same_side_starts(self):
+    def test_all_parts_seated_in_rack(self):
         kinder.register_all_environments()
-        env = kinder.make("kinder/Packing3D-p2-v0", max_episode_steps=100)
-        self.addCleanup(env.close)
-        # Right triangle on the same side as the box, then an equilateral
-        # triangle on the opposite side. Use independent planner and scene seeds.
-        for seed in (4, 5):
-            with self.subTest(seed=seed):
+        # Include both single-triangle shapes in p2 and all three pairings
+        # of right and equilateral triangles in p3.
+        for count, seed in ((1, 0), (2, 4), (2, 5), (3, 0), (3, 2), (3, 5)):
+            with self.subTest(count=count, seed=seed):
+                env = kinder.make(f"kinder/Packing3D-p{count}-v0", max_episode_steps=100)
+                self.addCleanup(env.close)
                 obs, info = env.reset(seed=seed)
                 policy = Agent(
                     observation_space=env.observation_space,
@@ -33,6 +33,6 @@ class PackingTests(unittest.TestCase):
                     if done or truncated:
                         break
                 self.assertTrue(done)
-                self.assertEqual(picked, {"part0", "part1"})
+                self.assertEqual(picked, {f"part{i}" for i in range(count)})
                 self.assertIsNone(state.grasped_object)
                 self.assertTrue(all(state.is_part_inside_rack(name) for name in picked))

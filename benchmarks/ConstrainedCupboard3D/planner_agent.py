@@ -1,4 +1,4 @@
-"""Top-down grasp and end push for the single-rod TidyBot cupboard task."""
+"""Top-down grasps and shelf insertions for the TidyBot cupboard tasks."""
 
 from math import acos, atan2, cos, pi, sin
 
@@ -25,16 +25,46 @@ def pose(x, y, z, yaw=0.0):
     ])
 
 
-def plan(state):
+def plan(state, index, count):
     """Yield joint targets, gripper commands, dwell times and speed limits."""
-    rod = state.get_object_from_name("cuboid_0")
-    cupboard = state.get_object_from_name("cupboard_1")
+    rod = state.get_object_from_name(f"cuboid_{index}")
+    cupboard = state.get_object_from_name(f"cupboard_{1 if count <= 2 else index}")
+    # In o3–o6 the first three rods go on shelf 1. Its floor is one
+    # opening (10 cm) and one shelf (2 cm) above the bottom surface.
+    height = 0.12 if count >= 3 and index < 3 else 0
+    # In o2 both rods share the same narrow shelf. Stack the second.
+    if count == 2:
+        other = state.get_object_from_name(f"cuboid_{1 - index}")
+        if state.get(other, "x") > state.get(cupboard, "x") - 0.15:
+            height = 0.03
     x, y = (state.get(rod, k) for k in ("x", "y"))
     cx, cy = (state.get(cupboard, k) for k in ("x", "y"))
 
     # Local y is the rod's long axis. Either end can lead, so choose the
     # direction requiring at most a quarter turn to point along world x.
     yaw = 2 * atan2(state.get(rod, "qz"), state.get(rod, "qw")) % pi - pi / 2
+    if count == 1:
+        yield from single_rod_plan(x, y, yaw, cx, cy)
+        return
+
+    # With multiple rods, insert each past the balance point before opening.
+    # This leaves the neighboring slots clear during withdrawal.
+    x -= 0.125 * cos(yaw)
+    y -= 0.125 * sin(yaw)
+    grasp = pose(x, y, 0.035, yaw)
+    yield pose(x, y, 0.09, yaw), 0, 1, 0.099
+    yield grasp, 0, 3, 0.099
+    yield grasp, 1, 8, 0.099
+    yield pose(x, y, 0.1 + height), 1, 1, 0.099
+    yield pose(cx - 0.52, cy, 0.1 + height), 1, 3, 0.085
+    release = pose(cx - 0.24, cy, 0.092 + height)
+    yield release, 1, 4, 0.05
+    yield release, 0, 9, 0.05
+    yield pose(cx - 0.43, cy, 0.11 + height), 0, 2, 0.08
+
+
+def single_rod_plan(x, y, yaw, cx, cy):
+    """Follow the original deeper placement using a final push."""
     x -= 0.12 * cos(yaw)
     y -= 0.12 * sin(yaw)
     grasp = pose(x, y, 0.035, yaw)
@@ -65,8 +95,6 @@ def plan(state):
 class Agent:
     """Track poses using observed joint and base positions."""
 
-    benchmark_env_id = "kinder/ConstrainedCupboard3D-o1-v0"
-
     def __init__(self, *, observation_space, action_space, seed):
         self.observation_space = observation_space
         self.action_space = action_space
@@ -79,7 +107,11 @@ class Agent:
     def act(self, observation, info):
         state = self.observation_space.devectorize(observation)
         if self.waypoints is None:
-            self.waypoints = plan(state)
+            rods = [obj for obj in state if obj.name.startswith("cuboid_")]
+            rods.sort(key=lambda obj: state.get(obj, "x"))
+            self.pending = [int(obj.name.split("_")[1]) for obj in rods]
+            self.count = len(rods)
+            self.waypoints = plan(state, self.pending.pop(0), self.count)
             self.target = next(self.waypoints)
 
         action = np.zeros(self.action_space.shape, dtype=self.action_space.dtype)
@@ -100,6 +132,9 @@ class Agent:
             self.dwell += 1
         if self.dwell >= hold or self.elapsed >= 160:
             self.target = next(self.waypoints, None)
+            if self.target is None and self.pending:
+                self.waypoints = plan(state, self.pending.pop(0), self.count)
+                self.target = next(self.waypoints)
             self.timed_grip = self.target is not None and np.array_equal(
                 self.target[0], goal
             )

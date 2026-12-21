@@ -1,12 +1,14 @@
 # DynPushPullHook2D
 
 The robot must bring the target block into contact with the divider. The
-`o1` variant adds a movable obstruction near the block.
+`o0`, `o1` and `o5` variants place zero, one and five movable obstructions
+near the block, respectively.
 
 Run from the repository root after [setup](../../README.md#setup).
 
 ```bash
 kinder-bench --env kinder/DynPushPullHook2D-o1-v0 --agent planner --max-steps 100 --save
+kinder-bench --env kinder/DynPushPullHook2D-o5-v0 --agent planner --seeds 0 1 2 --max-steps 1000
 kinder-bench --env kinder/DynPushPullHook2D-o1-v0 --agent planner --seeds 0 1 3 --render --fps 10
 python -m unittest benchmarks.DynPushPullHook2D.test_planner
 ```
@@ -18,9 +20,14 @@ the shaft, advances and closes the gripper.
 
 After grasping, the robot usually sweeps the block down and left. Near the
 right wall, where there is less room to swing, it lifts the hook over the
-block and pulls down. The controller tracks the block at each step. It uses
-the v0 dimensions and does not explicitly plan around the obstruction. A
-deflection can spoil the grasp or leave the block beyond the hook's reach.
+block and pulls down. In crowded scenes (`o5`), the robot slows its sweep
+near the left wall. For targets farther right, it rotates the hook low and
+lifts it beside the cluster before reaching over the block. This reduces
+the chance of pushing the target up against the top wall.
+
+The controller tracks the block at each step. It uses the v0 dimensions
+and counts observed obstructions without predicting individual collisions.
+A deflection can spoil the grasp or leave the block beyond the hook's reach.
 The controller tilts the hook to reach targets near the left wall. If the
 target stops moving during dragging or pulling, it retries the approach
 above the observed target position.

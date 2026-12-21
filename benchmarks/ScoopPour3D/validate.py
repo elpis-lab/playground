@@ -18,11 +18,12 @@ def count_transfers(state):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--cubes", type=int, choices=[10, 20, 30, 40, 50, 100], default=100)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--max-steps", type=int, default=400)
     args = parser.parse_args()
     kinder.register_all_environments()
-    env = kinder.make(Agent.benchmark_env_id, max_episode_steps=args.max_steps)
+    env = kinder.make(f"kinder/ScoopPour3D-o{args.cubes}-v0", max_episode_steps=args.max_steps)
     try:
         obs, info = env.reset(seed=args.seed)
         agent = Agent(

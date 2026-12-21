@@ -9,7 +9,7 @@ from pathlib import Path
 
 from .catalog import ROOT, catalog, scaffold, select, unavailable
 from .evaluation import ENV_ID, evaluate, load_agent, summarize
-from .suite import run_suite
+from .suite import planner_families, run_suite
 from .visualization import VisualizationClosed
 
 
@@ -44,11 +44,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--env", help="Family, full KinDER ID, or all")
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--list", action="store_true", help="List registered families and IDs")
+    mode.add_argument("--list", action="store_true", help="Show registered variants and planner coverage")
     mode.add_argument("--new-agent", metavar="NAME", help="Create missing agent files")
     mode.add_argument("--agent", default="random", help="Local agent name (default random)")
-    mode.add_argument("--all-planners", action="store_true", help="Run every local planner and write Markdown")
-    parser.add_argument("--episodes", "--num-seeds", type=int, default=10, help="Seeds per benchmark")
+    mode.add_argument(
+        "--all-planners", action="store_true",
+        help="Run all registered variants of every local planner and write Markdown",
+    )
+    parser.add_argument("--episodes", "--num-seeds", type=int, default=10, help="Seeds per variant")
     parser.add_argument("--max-steps", type=int, default=1000)
     parser.add_argument(
         "--timeout", "--scene-timeout", type=float, metavar="SECONDS",
@@ -87,8 +90,15 @@ def main():
         parser.error("--video requires --episodes 1 or exactly one --seeds value")
     families = catalog()
     if args.list:
+        planners = set(planner_families()).intersection(families)
+        total = sum(map(len, families.values()))
+        covered = sum(len(families[name]) for name in planners)
+        print(f"Planners found for {len(planners)}/{len(families)} families "
+              f"covering {covered}/{total} registered variants")
         for family, ids in families.items():
-            print(family, *ids, sep="\n  ")
+            status = "planner" if family in planners else "no planner"
+            count = "1 variant" if len(ids) == 1 else f"{len(ids)} variants"
+            print(f"{family} ({count}, {status})", *ids, sep="\n  ")
         for family in unavailable(families):
             print(f"{family} (unavailable, check backend installation)")
         return

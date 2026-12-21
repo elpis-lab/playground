@@ -1,4 +1,4 @@
-"""Vertical pick-and-place planner for kinder/Packing3D-p2-v0."""
+"""Vertical pick-and-place planner for KinDER's Packing3D v0 rack."""
 
 from math import acos, atan2, cos, pi, sin
 
@@ -25,26 +25,45 @@ def configuration(x, y, z):
     ])
 
 
+def rack_offsets(state):
+    """Assign peg positions inside the 18 x 28 cm rack cavity."""
+    poses = state.part_poses
+    if len(poses) == 1:
+        return {next(iter(poses)): (0, 0)}
+    if len(poses) == 2:
+        low, high = sorted(poses, key=lambda name: poses[name].position[1])
+        return {low: (0, -0.07), high: (0, 0.07)}
+
+    # The fourth feature is -1 for a square, 0 for an equilateral triangle
+    # and 1 for a right triangle. Keep a right triangle at lower left when
+    # possible so its hypotenuse faces the other triangle. Pegs sit at the
+    # centroid, 1/3 of a leg from each straight edge of the right triangle.
+    features = state.part_features
+    square, upper, lower = sorted(poses, key=lambda name: features[name][3])
+    return {
+        square: (0, -0.081),
+        lower: (-0.050 if features[lower][3] else -0.036, 0.009),
+        upper: (0.015, 0.065) if features[upper][3] else (0.036, 0.075),
+    }
+
+
 def plan(state):
     """Generate an approach, grasp, carry and release for each part."""
     rack_x, rack_y, rack_z = state.rack_pose.position
     wall_thickness = 0.01
     part_half_height = 0.01
     floor = rack_z - state.rack_half_extents[2] + wall_thickness
-    # At this tool height the bottom of a carried part clears even the
-    # other part's peg, and a lift fits in a single 0.2-radian action.
+    # At this tool height a carried part clears the other parts' pegs.
     carry_z = 0.235
-    # The peg sits over the part centroid, which differs from the body
-    # origin on right triangles. Sort along the rack to avoid crossing.
-    poses = sorted(state.part_poses.values(), key=lambda pose: pose.position[1])
-    if len(poses) != 2:
-        raise ValueError("This planner expects the two-part Packing3D-p2 variant")
+    offsets = rack_offsets(state)
+    poses = state.part_poses
     # The joint-space lift bows slightly toward +x. Take the farther
     # part first so that the lift moves away from its neighbour.
-    picks = sorted(zip(poses, (-1, 1)), key=lambda pick: -pick[0].position[0])
-    for index, (pose, side) in enumerate(picks):
-        x, y, z = pose.position
-        slot = rack_y + side * 0.07
+    picks = sorted(poses, key=lambda name: -poses[name].position[0])
+    for index, name in enumerate(picks):
+        x, y, z = poses[name].position
+        dx, dy = offsets[name]
+        slot_x, slot_y = rack_x + dx, rack_y + dy
         # Hold the 5 cm peg between the fingers. Keep 2.5 mm clearance
         # above the rack floor, within KinDER's 5 mm support tolerance.
         grasp_offset = 0.065
@@ -52,16 +71,14 @@ def plan(state):
         yield configuration(x, y, carry_z), 0
         yield configuration(x, y, z + grasp_offset), -1
         yield configuration(x, y, carry_z), 0
-        yield configuration(rack_x, slot, carry_z), 0
-        yield configuration(rack_x, slot, release_z), 1
-        if index == 0:
-            yield configuration(rack_x, slot, carry_z), 0
+        yield configuration(slot_x, slot_y, carry_z), 0
+        yield configuration(slot_x, slot_y, release_z), 1
+        if index + 1 < len(picks):
+            yield configuration(slot_x, slot_y, carry_z), 0
 
 
 class Agent:
     """Track the next waypoint using observed joint positions and base pose."""
-
-    benchmark_env_id = "kinder/Packing3D-p2-v0"
 
     def __init__(self, *, observation_space, action_space, seed):
         self.observation_space = observation_space

@@ -1,8 +1,9 @@
-# Transport3D, two cubes
+# Transport3D, one or two cubes
 
 Run the [planner](planner_agent.py) from the repository root after [setup](../../README.md#setup).
 
 ```bash
+kinder-bench --env Transport3D --agent planner --episodes 3 --max-steps 1000
 kinder-bench --env kinder/Transport3D-o2-v0 --agent planner --seeds 10 --render --fps 5
 kinder-bench --env kinder/Transport3D-o2-v0 --agent planner --max-steps 100 --save
 python -m unittest benchmarks.Transport3D.test_planner
@@ -17,7 +18,7 @@ onto the middle of the table. It then opens the gripper and withdraws.
 The [integration test](test_planner.py) checks that the box rests upright
 over the tabletop and both cubes sit inside its walls.
 
-The planner assumes the two-cube v0 geometry and the default TidyBot
+The planner counts cubes in the observation and assumes the v0 box geometry and the default TidyBot
 with a Gen3 arm. It solves for a downward grasp with closed-form inverse
 kinematics and tracks waypoints using the observed base and joints.
 The clearance rules are heuristic. Unusually tight layouts can block a

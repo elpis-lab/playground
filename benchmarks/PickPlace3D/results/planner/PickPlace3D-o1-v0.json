@@ -1,0 +1,43 @@
+{
+  "environment": "kinder/PickPlace3D-o1-v0",
+  "kindergarden": "0.2.5",
+  "agent": "planner",
+  "first_seed": 0,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "max_steps": 1000,
+  "workers": 3,
+  "summary": {
+    "episodes": 3,
+    "average_reward": -221.0,
+    "reward_std": 1.632993161855452,
+    "success_rate": 1.0,
+    "average_steps": 221.0
+  },
+  "episodes": [
+    {
+      "seed": 0,
+      "reward": -219.0,
+      "steps": 219,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 1,
+      "reward": -221.0,
+      "steps": 221,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 2,
+      "reward": -223.0,
+      "steps": 223,
+      "terminated": true,
+      "truncated": false
+    }
+  ]
+}

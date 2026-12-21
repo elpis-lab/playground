@@ -38,6 +38,7 @@ source .venv/bin/activate
 kinder-bench --env kinder/ScoopPour3D-o100-v0 --agent planner --episodes 3 --workers 3 --max-steps 400 --save
 kinder-bench --env kinder/ScoopPour3D-o10-v0 --agent planner --episodes 3 --workers 3 --max-steps 1000 --save
 python -m benchmarks.ScoopPour3D.validate --seed 0 --max-steps 1000
+python -m benchmarks.ScoopPour3D.validate --cubes 20 --seed 0 --max-steps 1000
 python -m unittest -v benchmarks.ScoopPour3D.test_planner
 ```
 

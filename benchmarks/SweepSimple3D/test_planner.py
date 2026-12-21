@@ -10,6 +10,19 @@ from .planner_agent import Agent, SLOTS, in_goal, pose
 
 
 class SweepTests(unittest.TestCase):
+    def test_release_grid_tracks_target_variant(self):
+        for location, x, y in [
+            ("left_side_of_the_kitchen_island", 0.5, 1.1875),
+            ("right_side_of_the_kitchen_island", 0.5, -1.1875),
+            ("right_side_of_the_kitchen_counter", 2.62, -1.1875),
+        ]:
+            with self.subTest(location=location):
+                agent = Agent(observation_space=None, action_space=None, seed=0,
+                              env_id=f"kinder/SweepSimple3D-o50-sweep_the_blocks_to_the_{location}-v0")
+                self.assertTrue(np.all(np.abs(agent.slots - [x, y]) < [.375, .1875]))
+                agent.c = np.array([[x, y], [1.5, 0.]])
+                np.testing.assert_array_equal(agent.placed(), [True, False])
+
     def test_release_grid(self):
         self.assertGreaterEqual(len(SLOTS), 50)
         self.assertTrue(np.all(in_goal(SLOTS)))

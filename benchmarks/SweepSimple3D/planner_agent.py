@@ -32,9 +32,14 @@ class Agent:
 
     benchmark_env_id = "kinder/SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0"
 
-    def __init__(self, *, observation_space, action_space, seed):
+    def __init__(self, *, observation_space, action_space, seed, env_id=benchmark_env_id):
         self.observation_space = observation_space
         self.action_space = action_space
+        # Left-side targets require approaching the cubes from +y. The
+        # counter goal is the same size as the island goal, shifted along x.
+        self.direction = -1 if "_left_side_" in env_id else 1
+        self.offset = 2.12 if "_kitchen_counter-" in env_id else 0.
+        self.slots = SLOTS * [1, self.direction] + [self.offset, 0]
         self.plan = self.moves()
         self.attempts = {}
 
@@ -56,11 +61,18 @@ class Agent:
             a[-1] = grip
             yield a
 
+    def placed(self, cubes=None):
+        """Test cube centers against the goal for this variant."""
+        if cubes is None:
+            cubes = self.c
+        return in_goal((cubes[:, :2] - [self.offset, 0]) * [1, self.direction])
+
     def choose(self):
         best = None
-        for i in np.flatnonzero(~in_goal(self.c)):
+        for i in np.flatnonzero(~self.placed()):
             x, y, z, w, qx, qy, qz = self.c[i]
-            yaw = acos(np.clip((x - np.clip(x, 1.285, 1.835)) / .54, -.65, .65))
+            yaw = self.direction * acos(np.clip((x - np.clip(x, 1.285, 1.835)) / .54, -.65, .65))
+            yaw_change = atan2(sin(yaw - self.q[2]), cos(yaw - self.q[2]))
             theta = atan2(2 * (w*qz + qx*qy), 1 - 2 * (qy*qy + qz*qz))
             others = np.delete(self.c[:, :2], i, axis=0) - [x, y]
             for k in range(2):
@@ -69,24 +81,42 @@ class Agent:
                 axis = np.array([cos(angle), sin(angle)])
                 jam = np.any((np.abs(others @ axis) < .071)
                              & (np.abs(others @ [-axis[1], axis[0]]) < .027))
-                cost = (self.attempts.get(i, 0)*10 + jam*5 + .2*y
-                        + abs(roll - self.q[9]) + abs(yaw-self.q[2]) + .1*x)
+                cost = (self.attempts.get(i, 0)*10 + jam*5 + .2*y*self.direction
+                        + abs(roll - self.q[9]) + abs(yaw_change) + .1*x)
                 best = min(best, (cost, i, yaw, roll)) if best else (cost, i, yaw, roll)
         return best
 
     def moves(self):
         first = True
-        while not np.all(in_goal(self.c)):
+        while not np.all(self.placed()):
             _, i, yaw, roll = self.choose()
             self.attempts[i] = self.attempts.get(i, 0) + 1
             x, y = self.c[i, :2]
+            # If neighboring cubes repeatedly block a finger, straddle the
+            # pair and close along the line between their centers.
+            if self.attempts[i] > 1:
+                distances = np.linalg.norm(self.c[:, :2] - [x, y], axis=1)
+                distances[i] = np.inf
+                j = np.argmin(distances)
+                if distances[j] < .054:
+                    dx, dy = self.c[j, :2] - [x, y]
+                    x, y = x + dx / 2, y + dy / 2
+                    angle = atan2(dy, dx)
+                    roll = (angle - yaw - self.q[9] + pi / 2) % pi - pi / 2 + self.q[9]
             # Carry the final cube above the goal ceiling until release.
-            last_cube = np.count_nonzero(~in_goal(self.c)) == 1
+            last_cube = np.count_nonzero(~self.placed()) == 1
             height = .15 if last_cube else .084
             high = pose(x, y, height, yaw, roll)
             low = pose(x, y, .019, yaw, roll)
             corner = high.copy()
-            corner[:2] = [1.49, -1.70]
+            corner[:2] = [1.49, -1.70 * self.direction]
+            if first and self.direction < 0 and self.q[1] < 0:
+                # The large left-side scene starts across the island.
+                staging = self.q.copy()
+                staging[:2] = [1.49, -1.70]
+                yield from self.move(staging)
+                staging[1] = 1.70
+                yield from self.move(staging)
             yield from self.move(corner, steps=110 if first else 28, tol=.022)
             first = False
             yield from self.move(high, steps=50, tol=.006)
@@ -99,15 +129,15 @@ class Agent:
                 continue
             # Sometimes two adjacent cubes are lifted together. Keep
             # both above the goal until release in this case as well.
-            if not last_cube and np.all(in_goal(self.c) | (self.c[:, 2] >= .035)):
+            if not last_cube and np.all(self.placed() | (self.c[:, 2] >= .035)):
                 height = .15
                 high = pose(x, y, height, yaw, roll)
                 yield from self.move(high, 1, steps=12, tol=.004)
                 corner[2:] = high[2:]
-            distances = np.linalg.norm(SLOTS[:, None, :] - self.c[None, :, :2], axis=2)
+            distances = np.linalg.norm(self.slots[:, None, :] - self.c[None, :, :2], axis=2)
             clearance = distances.min(axis=1)
             free = clearance > .044
-            slot = SLOTS[np.argmax(free) if np.any(free) else np.argmax(clearance)]
+            slot = self.slots[np.argmax(free) if np.any(free) else np.argmax(clearance)]
             drop = pose(*slot, height, yaw, roll)
             corner[1] = drop[1]
             yield from self.move(corner, 1, speed=.09, steps=42, tol=.015)
