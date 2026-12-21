@@ -79,7 +79,17 @@ class ScoopPlannerTests(unittest.TestCase):
         # geometry occurs in all four particle-count variants.
         for count in (10, 20, 30, 50):
             with self.subTest(particles=count):
-                self._check_seeded_physical_transfer(count, 1)
+                self._check_seeded_physical_transfer(count, 1, max_steps=2500)
+
+    def test_previous_divider_jams_complete_and_settle(self):
+        for seed in (79, 194):
+            with self.subTest(seed=seed):
+                self._check_seeded_physical_transfer(10, seed)
+
+    def test_partial_pour_resumes_when_particles_do_not_settle(self):
+        # Positions meet the target while a particle keeps moving on the hook.
+        # The former indefinite hold consumed the entire 7,000-action budget.
+        self._check_seeded_physical_transfer(30, 137, max_steps=2500)
 
     def test_sweep_collects_particles_at_the_left_boundary(self):
         # The old sweep stopped with its lip at x=0.1. This scene transferred
@@ -124,9 +134,9 @@ class ScoopPlannerTests(unittest.TestCase):
         self.assertEqual(self.agent.phase, 0)
         self.assertTrue(self.env.action_space.contains(action))
 
-    def _check_seeded_physical_transfer(self, count, seed, *, require_regrasp=False):
+    def _check_seeded_physical_transfer(self, count, seed, *, require_regrasp=False, max_steps=7000):
         env = kinder.make(f'kinder/DynScoopPour2D-o{count}-v0',
-                          max_episode_steps=7000)
+                          max_episode_steps=max_steps)
         try:
             observation, info = env.reset(seed=seed)
             agent = Agent(observation_space=env.observation_space,
@@ -135,7 +145,7 @@ class ScoopPlannerTests(unittest.TestCase):
             previous_held = False
             grasp_count = 0
             repositioned = False
-            for _ in range(7000):
+            for _ in range(max_steps):
                 original = observation.copy()
                 action = agent.act(observation, info)
                 self.assertTrue(env.action_space.contains(action))

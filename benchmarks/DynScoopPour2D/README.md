@@ -17,63 +17,77 @@ at least half of the particles to have x > 1.75, y < 0.75, and squared linear
 speed < 0.0001. The targets are respectively 5, 10, 15, and 25 settled particles.
 
 The controller approaches the hook's upper endpoint and closes the fingers.
-When the hook starts too close to the right wall, physical contact between the
-robot base and the horizontal hook bar drags the tool left. After a stroke,
-the policy checks the hook’s observed movement. If it moved left by less than
-0.02 units, a hook still next to the wall receives an angled grasp supported by
-the wall. The robot places it in open space and releases/regrasps it in the normal
-carrying pose. The wall approach references the fixed wall and floor and starts
-closing during the final approach, preventing contact from repeatedly moving its
-own target. Other stalled contacts use a different offset and height; useful
-contacts are retained. This avoids repeating a failed contact or forcing the
-tool through the floor. The robot then
-moves to an overhead waypoint with x ≤ 2.6 before completing the grasp approach.
-This leaves room for the extended arm and gripper to turn downward. Previously,
-the robot tried this turn at the hook's x coordinate and jammed against the wall.
-The actual robot also completes any accumulated turn into the canonical angle
-range before descending to grasp; a waypoint timeout cannot skip that turn.
+A hook immediately beside the right wall receives an angled, wall-supported
+grasp first, avoiding redundant preparation strokes. The robot places it in
+open space and releases/regrasps it in the normal carrying pose. The wall
+approach references the fixed wall and floor and starts closing during the final
+approach, preventing contact from repeatedly moving its own target.
+
+Other wall-adjacent positions use physical contact to drag the hook left. During
+a stroke, the controller tracks actual leftward hook progress: it retreats once
+a normal grasp fits, or after 40 actions without at least 0.002 units of further
+progress. Productive strokes continue. An unsuccessful stroke changes the
+contact offset and height. Previously, stalled strokes could consume the full
+500-action waypoint timeout before trying another contact.
+
+The robot turns at an overhead waypoint with x ≤ 2.6, leaving clearance for its
+extended arm and gripper. Free overhead turns use up to 0.08 radians per action;
+wall-supported grasps and loaded turns retain the gentle 0.025-radian limit.
+The actual robot completes any accumulated turn into the canonical angle range
+before descending to grasp; a waypoint timeout cannot skip that turn.
 
 The observed attachment flag controls entry into the scoop cycle. Losing the
 hook returns the policy to its grasp routine. A shallow forward tilt makes the
 hook a ramp during gathering. Raising the open lip retains particles while the
-hook lifts and travels slowly over the divider. It then turns to pour on the
-right. The floor sweep also extends far enough for its lip to reach x = 0.02, collecting
-particles that the previous sweep left against the left boundary. Floor sweeps
-move slowly to avoid large impulses through dense piles. Before each pass, the
+hook lifts and travels over the divider. Loaded travel permits 0.024 units per
+action, three times the previous limit; floor sweeps retain the gentle
+0.008-unit limit. It then turns to pour on the right. The floor sweep extends far
+enough for its lip to reach x = 0.02, collecting particles that the previous sweep
+left against the left boundary. Gentle floor sweeps avoid large impulses through
+dense piles. Before each pass, the
 planner locates the leftmost remaining particle and adjusts where it lifts the
 scoop. This avoids empty trips when particles remain near the divider. Close to
 that wall, it lifts vertically before tilting for transport. Larger variants
 can require several scoop cycles. Target robot positions
 are recalculated from the observed hook-to-robot transform on every action.
 Once enough particles are on the right below y = 0.75, the robot holds still
-while gravity and damping settle them.
+for up to 100 actions while gravity and damping settle them. If the velocity
+condition remains unmet, it resumes pouring instead of holding indefinitely
+with a particle still moving against the hook. Once enough particles meet the
+actual settling condition, it continues holding.
 
 The policy uses observations and action-space bounds. It does not access the
 evaluated environment, change physical state, or use the seed to choose actions.
-The waypoints use the standard room and tool dimensions. Waypoints use bounded retries, and the evaluator also bounds any required
-full rotation and the whole episode.
+The waypoints use the standard room and tool dimensions and bounded retries.
+The evaluator also bounds any required full rotation and the whole episode.
 
 ## Validation
 
-The current full-suite evaluation is documented in
-[the 300-seed report](../../reports/dyn_scoop_pour_300_after.md), with
-[per-episode results](../../reports/dyn_scoop_pour_300_after.json) and planner
-provenance. It runs seeds 0–299 in every variant with 7,000 actions and a
-600-second scene deadline. The retained planner solves 298/300 o10 scenes and
-300/300 in each other variant. All 566 historical failures recovered, but o10
-seeds 79 and 194 are new failures at the 7,000-action limit. Those regressions
-are recorded in the report. The
-[original 300-seed report](../../reports/planner_results_300.md) is preserved.
-The older four-seed, 2,500-action o30 report under `results/planner/` is historical.
+The current action-count comparison is documented in
+[the optimization report](../../reports/dyn_scoop_pour_action_optimization.md),
+with [per-episode results](../../reports/dyn_scoop_pour_action_optimization.json).
+It compares all 300 seeds (0–299) in every variant, keeping the same 7,000-action
+budget and 600-second scene deadline. Failed episodes remain in the action
+average. The controller does not use seed-specific decisions.
+
+The [previous fix report](../../reports/dyn_scoop_pour_300_after.md) and
+[original report](../../reports/planner_results_300.md) remain historical records.
+Existing gallery comparison clips show the previous fix; their action counts
+are not recordings of this optimized planner. The older four-seed,
+2,500-action o30 report under `results/planner/` is also historical.
 
 ```bash
 env -u DISPLAY OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m unittest benchmarks.DynScoopPour2D.test_planner -v
 ```
 
 Tests cover lost-attachment recovery, grasp retries, the settling hold, a full
-physical scoop/pour episode, dense-pile sweeps, adaptive pickup near the divider, adaptive recovery from stalled contact, and wall-adjacent tool recovery for the same
-formerly failing seed in all four variants. They check action bounds, unchanged
-observations, real hook attachment, and actual environment termination.
+physical scoop/pour episode, dense-pile sweeps, adaptive pickup near the divider,
+adaptive recovery from stalled contact, and wall-adjacent tool recovery for the
+same formerly failing seed in all four variants. Additional regressions cover the
+two previously remaining divider jams and a partial pour that needs to resume
+after settling stalls. The wall-adjacent seed must finish within 2,500 actions in
+all four variants. Tests check action bounds, unchanged observations, real hook
+attachment, and actual environment termination.
 
 KinDER computes its terminal flag from the previous observation before
 refreshing the current physics observation. The physical regressions therefore

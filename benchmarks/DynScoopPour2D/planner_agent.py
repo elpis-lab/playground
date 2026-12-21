@@ -13,7 +13,10 @@ class Agent:
 
     WAYPOINT_TIMEOUT = 500
     CARRY_PHASE = 6
-    CARRY_STEP = 0.008
+    SWEEP_STEP = 0.008
+    CARRY_STEP = 0.024
+    FREE_ROTATION_STEP = 0.08
+    SETTLE_WAIT = 100
     ROTATION_STEP = 0.025
     PREPARATION_CONTACTS = ((.3, .22), (.4, .21), (.35, .21), (.3, .215))
     REGRASP_POSES = ((2.8, .15, -np.pi / 2), (2.8, .03, -np.pi / 2))
@@ -48,10 +51,19 @@ class Agent:
         self.wall_grasp_attempted = False
         self.regrasp_stage = None
         self.sweep_left = .52
+        self.prep_best_x = float("inf")
+        self.prep_stall = 0
+        self.settle_ticks = 0
 
     def _prepare(self, hook):
         """Move the tool away from the wall, recovering a stalled contact."""
         hook_x = float(hook[0])
+        if hook_x > 3.4 and self.prep_last_hook_x is None and not self.wall_grasp_attempted:
+            self.wall_grasp = True
+            self.wall_grasp_attempted = True
+            self.preparation = []
+            self.phase, self.ticks = 0, 0
+            return
         # Repeating a stalled contact can leave the tool against the wall
         # indefinitely. Change the contact location only when the previous
         # stroke did not move the observed hook sufficiently far left.
@@ -79,19 +91,26 @@ class Agent:
         ]
         self.prep_index = 0
         self.ticks = 0
+        self.prep_best_x = hook_x
+        self.prep_stall = 0
 
     def act(self, observation, info):
         """Advance one feedback waypoint and return a bounded relative action."""
         state = self.observation_space.devectorize(observation)
         particles = [obj for obj in state if obj.name.startswith("small_")]
-        transferred = sum(
-            state.get(obj, "x") > 1.75 and state.get(obj, "y") < .75
-            for obj in particles
-        )
-        # Stop disturbing a completed transfer and let gravity/damping settle
-        # it. This uses current particle positions, never the terminal flag.
-        if particles and transferred >= (len(particles) + 1) // 2:
-            return np.zeros(self.action_space.shape, dtype=self.action_space.dtype)
+        transferred = [obj for obj in particles
+                       if state.get(obj, "x") > 1.75 and state.get(obj, "y") < .75]
+        required = (len(particles) + 1) // 2
+        if particles and len(transferred) >= required:
+            settled = sum(state.get(obj, "vx") ** 2 + state.get(obj, "vy") ** 2 < 1e-4
+                          for obj in transferred)
+            self.settle_ticks += 1
+            # Let a dropped batch settle, but resume pouring if a particle
+            # stays supported or moving on the tool instead of settling.
+            if settled >= required or self.settle_ticks <= self.SETTLE_WAIT:
+                return np.zeros(self.action_space.shape, dtype=self.action_space.dtype)
+        else:
+            self.settle_ticks = 0
         robot = state.get_object_from_name('robot')
         hook = state.get_object_from_name('hook')
         q = np.array([state.get(robot, f) for f in
@@ -189,6 +208,14 @@ class Agent:
         slow_carry = (held and self.phase == self.CARRY_PHASE
                       and self.regrasp_stage is None)
         waypoint_timed_out = self.ticks > self.WAYPOINT_TIMEOUT
+        if self.preparation and self.prep_index == 2:
+            if pose[0] < self.prep_best_x - .002:
+                self.prep_best_x = float(pose[0])
+                self.prep_stall = 0
+            else:
+                self.prep_stall += 1
+            # End an unproductive drag, or retreat once a normal grasp fits.
+            waypoint_timed_out |= self.prep_stall >= 40 or pose[0] < 3.23
         if canonical_approach and abs(delta[2]) >= .03:
             # Never descend before the physical turn is complete. The total
             # episode action budget still bounds an obstructed approach.
@@ -208,9 +235,13 @@ class Agent:
                 if self.wall_grasp and self.phase == 2:
                     self.wall_grasp = False
                 self.phase = (self.phase + 1) % 3
-        if slow_carry or (held and self.regrasp_stage is None and self.phase == 3):
+        if slow_carry:
             delta[:2] = np.clip(delta[:2], -self.CARRY_STEP, self.CARRY_STEP)
-        delta[2] = np.clip(delta[2], -self.ROTATION_STEP, self.ROTATION_STEP)
+        elif held and self.regrasp_stage is None and self.phase == 3:
+            delta[:2] = np.clip(delta[:2], -self.SWEEP_STEP, self.SWEEP_STEP)
+        free_turn = not held and not self.wall_grasp and q[1] > 2.1 and q[0] < 2.65
+        turn_step = self.FREE_ROTATION_STEP if free_turn else self.ROTATION_STEP
+        delta[2] = np.clip(delta[2], -turn_step, turn_step)
         return np.clip(
             delta, self.action_space.low, self.action_space.high
         ).astype(self.action_space.dtype)
