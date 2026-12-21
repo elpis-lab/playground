@@ -24,6 +24,7 @@ class Agent:
         self.observation_space = observation_space
         self.action_space = action_space
         self.phase = "start"
+        self.crowded = False
         self.previous_target = None
         self.stationary_steps = 0
 
@@ -53,12 +54,19 @@ class Agent:
                 self.stationary_steps = 0
             goal = self._transport(robot, elbow, angle, tx, ty, width)
         else:
+            if self.phase == "start":
+                self.crowded = sum(
+                    obj.name.startswith("obstruction") for obj in state
+                ) > 1
             tip = elbow - complex(_SHAFT, _THICKNESS / 2) * _direction(angle)
             goal = self._grasp(robot, tip, angle)
 
         base, heading, length, gap = goal
         delta = np.array([base.real, base.imag, heading, length, gap]) - robot
         delta[2] = (delta[2] + np.pi) % (2 * np.pi) - np.pi
+        if self.phase == "sweep" and self.crowded:
+            # Slow the swing to limit impulses through clusters near the wall.
+            delta[2] = min(0.04, delta[2])
         return np.clip(delta, self.action_space.low, self.action_space.high)
 
     def _grasp(self, robot, tip, angle):
@@ -130,6 +138,20 @@ class Agent:
         if self.phase == "grasp":
             # A leftward sweep needs room on the right for the extended arm.
             self.phase = "raise" if tx < 2.25 else "rotate"
+            if self.crowded and tx >= 1.5:
+                self.phase = "rotate_low"
+
+        # If there is room left of the cluster, rotate near the floor and
+        # lift beside it. Raising directly under it can launch the target.
+        if self.phase == "rotate_low":
+            if angle < 1.74 or y > 0.35:
+                return complex(0.44, 0.3), heading + 1.79 - angle, 0.24, gap
+            self.phase = "overhead"
+        if self.phase == "overhead":
+            left = max(0.03, tx - 1.1)
+            if (elbow.imag < 3.36 and y < 1.45) or abs(elbow.real - left) > 0.08:
+                return move_hook(complex(left, 3.38), 1.79, 0.48)
+            self.phase = "reach"
 
         if self.phase == "raise":
             if angle < 1.53:

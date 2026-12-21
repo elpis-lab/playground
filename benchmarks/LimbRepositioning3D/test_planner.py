@@ -1,4 +1,4 @@
-"""Integration test for the wheelchair arm controller."""
+"""Integration test for the limb controller across scenes and limbs."""
 
 import unittest
 
@@ -11,14 +11,27 @@ from .planner_agent import Agent
 class LimbPlannerTests(unittest.TestCase):
     def test_reaches_measured_goal_with_valid_torques(self):
         kinder.register_all_environments()
-        env = kinder.make(Agent.benchmark_env_id, max_episode_steps=1000)
+        for variant, seed in (
+            ("wheelchair-left-arm", 7),
+            ("bed-right-leg", 7),
+            ("isolated-right-arm", 7),
+            ("human-left-arm", 1),  # Robot elbow starts below its lower limit.
+        ):
+            with self.subTest(variant=variant, seed=seed):
+                self._check_rollout(variant, seed)
+
+    def _check_rollout(self, variant, seed):
+        env_id = f"kinder/LimbRepositioning3D-{variant}-v0"
+        env = kinder.make(env_id, max_episode_steps=1000)
         self.addCleanup(env.close)
-        observation, info = env.reset(seed=7)
+        observation, info = env.reset(seed=seed)
         agent = Agent(
             observation_space=env.observation_space,
             action_space=env.action_space,
-            seed=7,
+            seed=seed,
+            env_id=env_id,
         )
+        self.assertEqual(agent.model.variant, variant)
         for _ in range(1000):
             before = observation.copy()
             action = agent.act(observation, info)

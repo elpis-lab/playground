@@ -6,6 +6,19 @@ from kinder_benchmark.evaluation import evaluate, load_agent
 
 
 class DynPushPullHookTests(unittest.TestCase):
+    def test_crowded_sweep_and_overhead_approach(self):
+        results = evaluate(
+            load_agent("planner", "DynPushPullHook2D"),
+            env_id="kinder/DynPushPullHook2D-o5-v0",
+            seeds=[0, 1, 2],
+            max_steps=1000,
+            progress=False,
+        )
+        for result in results:
+            with self.subTest(seed=result.seed):
+                self.assertTrue(result.terminated)
+                self.assertFalse(result.truncated)
+
     def test_recovers_reported_wall_and_missed_pull_failures(self):
         results = evaluate(
             load_agent("planner", "DynPushPullHook2D"),

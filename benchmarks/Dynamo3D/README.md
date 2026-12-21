@@ -1,7 +1,12 @@
 # Dynamo3D
 
-The [planner](planner_agent.py) targets `kinder/Dynamo3D-o3-v0`. The robot
-must drive its base into a square spanning 3.45 to 4.20 metres on both
+The [planner](planner_agent.py) uses the observed chair count to choose
+between two layouts. In the one-chair variant the chair occupies the small
+goal centered at (1, 0). The robot drives slowly toward it and pushes it
+out of the way.
+
+With three or twelve chairs the robot must reach a square spanning
+3.45 to 4.20 metres on both
 axes. A chair can overlap the square, so the planner aims near the
 northeast corner.
 
@@ -13,7 +18,7 @@ duration using the larger coordinate change. It follows the faster route,
 scaling the observed waypoint error to fit the action limits. The final
 short leg takes the base centre inside the marked square.
 
-The planner assumes open floor around the three chairs in the standard
+The planner assumes open floor around the chairs in the standard
 scene. It plans once and does not account for moving obstacles or walls
 in optional backgrounds.
 
@@ -24,6 +29,7 @@ MuJoCo. Run these commands from the repository root.
 
 ```bash
 source .venv/bin/activate
+kinder-bench --env Dynamo3D --agent planner --episodes 3 --workers 3
 kinder-bench --env kinder/Dynamo3D-o3-v0 --agent planner --episodes 3 --workers 3 --max-steps 1000 --save
 python -m unittest benchmarks.Dynamo3D.test_planner -v
 ```

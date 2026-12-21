@@ -1,0 +1,43 @@
+{
+  "environment": "kinder/Shelf3D-o2-v0",
+  "kindergarden": "0.2.5",
+  "agent": "planner",
+  "first_seed": 0,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "max_steps": 1000,
+  "workers": 3,
+  "summary": {
+    "episodes": 3,
+    "average_reward": -251.33333333333334,
+    "reward_std": 2.494438257849294,
+    "success_rate": 1.0,
+    "average_steps": 251.33333333333334
+  },
+  "episodes": [
+    {
+      "seed": 0,
+      "reward": -248.0,
+      "steps": 248,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 1,
+      "reward": -252.0,
+      "steps": 252,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 2,
+      "reward": -254.0,
+      "steps": 254,
+      "terminated": true,
+      "truncated": false
+    }
+  ]
+}

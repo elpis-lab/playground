@@ -50,17 +50,23 @@ class Agent:
         return None
 
     def grasps(self, world, name):
-        center, angle, half = world.rectangles[name]
+        center, _, half = world.rectangles[name]
         result = []
         # All initial objects are axis aligned; transfers preserve that rotation.
-        for shift in (0., -.4 * half[0], .4 * half[0]):
+        # Close to a wall the base may only fit over an edge of the block.
+        clearance = world.radius + .001
+        xs = np.clip(center[0] + half[0] * np.array([0., -.4, .4]),
+                     clearance, world.bounds[0] - clearance)
+        for x in np.unique(xs):
             for arm in (.1, .15, .2):
-                q = np.array([center[0] + shift, center[1] + half[1] + .012 + arm, -np.pi / 2, arm])
+                q = np.array([x, center[1] + half[1] + .012 + arm, -np.pi / 2, arm])
                 if not world.collision(q) and world.suction_names(q) == {name}:
                     result.append(q)
         return result
 
     def transfer(self, world, name, destinations):
+        if not destinations:
+            return None
         best = None
         for grasp in self.grasps(world, name):
             approach = self.route(world, world.q, grasp)
@@ -85,26 +91,40 @@ class Agent:
                 commands.append((goal, 0.))
                 if best is None or len(commands) < len(best):
                     best = commands
+                # Destinations are in preference order for this grasp.
+                break
         return best
 
     def make_plan(self, world):
         surface = world.objects['target_surface']
-        target_x = world.state.get(surface, 'x') + world.state.get(surface, 'width') / 2
+        surface_half = world.state.get(surface, 'width') / 2
+        target_x = world.state.get(surface, 'x') + surface_half
         target_half = world.rectangles['target_block'][2]
-        goal = np.array([target_x, .101 + target_half[1]])
-        commands = self.transfer(world, 'target_block', [goal])
+        # A block overlapping one edge of the surface can leave enough room
+        # for an off-center placement. Prefer moving only actual blockers.
+        slack = surface_half - target_half[0] - .001
+        goals = []
+        blockers = set()
+        for x in (target_x, target_x - slack, target_x + slack):
+            goal = np.array([x, .101 + target_half[1]])
+            hits = {name for name, hit in zip(world.names, world.box_hits(goal, 0., target_half))
+                    if hit and name.startswith('obstruction')}
+            blockers.update(hits)
+            if not hits:
+                goals.append(goal)
+        commands = self.transfer(world, 'target_block', goals)
         if commands:
             return commands
         obstacles = [name for name in world.rectangles if name.startswith('obstruction') and name not in self.relocated]
-        obstacles.sort(key=lambda name: -world.rectangles[name][2][1])
+        obstacles.sort(key=lambda name: (name not in blockers, -world.rectangles[name][2][1]))
         for name in obstacles:
             half = world.rectangles[name][2]
             candidates = []
-            for x in np.linspace(.12 + half[0], world.bounds[0] - .12 - half[0], 15):
+            others = World(world.state, held=name, grasp=world.q)
+            for x in np.linspace(.06 + half[0], world.bounds[0] - .06 - half[0], 41):
                 if abs(x - target_x) < half[0] + target_half[0] + .075:
                     continue
                 center = np.array([x, .101 + half[1]])
-                others = World(world.state, held=name, grasp=world.q)
                 hits = others.box_hits(center, 0., half, margin=.02)
                 if not any(hit for obstacle, hit in zip(others.names, hits) if obstacle != 'table'):
                     candidates.append(center)

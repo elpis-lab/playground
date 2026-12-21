@@ -5,7 +5,7 @@ import unittest
 import kinder
 import numpy as np
 
-from .planner_agent import Agent
+from .planner_agent import Agent, plan_route
 
 
 def chair_positions(state):
@@ -16,6 +16,13 @@ def chair_positions(state):
 
 
 class DynamoPlannerTests(unittest.TestCase):
+    def test_variant_goals(self):
+        start = np.zeros(2)
+        short = plan_route(start, np.array([[1., 0.]]))
+        self.assertTrue(np.all(np.abs(short[-1] - [1., 0.]) < 0.2))
+        long = plan_route(start, np.ones((12, 2)) * 3.5)
+        self.assertTrue(np.all((3.45 < long[-1]) & (long[-1] < 4.20)))
+
     def test_reaches_marked_square_without_moving_chairs(self):
         kinder.register_all_environments()
         env = kinder.make(Agent.benchmark_env_id)

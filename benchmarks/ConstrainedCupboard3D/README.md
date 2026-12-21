@@ -1,16 +1,23 @@
 # ConstrainedCupboard3D
 
-The planner targets `kinder/ConstrainedCupboard3D-o1-v0`. It reads the rod
-pose and the location of `cupboard_1` from the observation. The cupboard
-order changes between episodes.
+The planner handles the six registered variants. It orders the rods by
+their initial x position and reads each pose again before picking, since a
+previous movement can displace nearby rods. The observed cupboard positions
+determine where to insert each rod. Analytic inverse kinematics gives joint
+targets for a downward grasp. The controller tracks them with bounded deltas
+from the observed base and arm positions.
 
-The robot grasps the rod 12 cm from its centre, lifts it and rotates the
-long axis to face the shelf. It lowers the leading end into the opening and
-releases the rod across the shelf edge. The wrist is too wide to enter the
-opening, so the robot closes the fingers behind the trailing end and pushes
-the rod in. Analytic inverse kinematics gives joint targets for a downward
-grasp. The controller tracks them with bounded deltas from the observed
-base and arm positions.
+- For one rod, the robot grasps it 12 cm from its center and releases it
+  across the shelf edge. It closes the fingers behind the trailing end and
+  pushes the rod farther onto the shelf.
+- For two rods, it stacks both on the bottom shelf of cupboard 1.
+- For three to six rods, it inserts each rod into its matching cupboard.
+  Rods 0–2 go on the second shelf. The others go on the bottom shelf.
+
+For multiple rods, the robot grasps each rod 12.5 cm from its center,
+rotates during the lift and slides the center past the shelf edge before
+opening the fingers. Part of each rod still projects beyond the shelf.
+A missed grasp or collision can spoil later placements. There is no retry.
 
 ## Reproduce
 
@@ -18,16 +25,21 @@ Use the [repository setup](../../README.md#setup) for KinDER and headless MuJoCo
 
 ```bash
 source .venv/bin/activate
-kinder-bench --env kinder/ConstrainedCupboard3D-o1-v0 --agent planner --episodes 3 --max-steps 1000 --save
+kinder-bench --env ConstrainedCupboard3D --agent planner --episodes 3 --workers 3 --max-steps 1000 --save
 python -m unittest benchmarks.ConstrainedCupboard3D.test_planner -v
 ```
 
-The [saved run](results/planner/ConstrainedCupboard3D-o1-v0.json) solved
-seeds 0, 1 and 2 in 332, 416 and 417 actions respectively. KinDER ends the
-episode when the rod centre enters the shelf region during the push. The
-integration test on seed 1 continues through withdrawal and checks the
-rod's final position and speed. Part of the rod projects past the shelf edge.
+The [saved runs](results/planner/) solved all 18 episodes on seeds 0–2.
+KinDER stops when all rod centers enter the designated shelf regions.
+This can happen before release. The integration tests continue through
+withdrawal and check the final positions and speeds for one rod on seed 1
+and two stacked rods on seed 0.
 
-This controller assumes a single horizontal rod on the floor and a clear
-approach to the standard bottom shelf. It does not replan after a dropped
-grasp or handle the multi-rod variants.
+| Rods | Mean actions |
+| ---: | ---: |
+| 1 | 388.3 |
+| 2 | 323.0 |
+| 3 | 437.3 |
+| 4 | 586.0 |
+| 5 | 759.0 |
+| 6 | 907.7 |

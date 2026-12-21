@@ -3,6 +3,7 @@ import unittest
 import kinder
 import numpy as np
 from kinder.envs.kinematic2d.utils import get_suctioned_objects, is_on
+from kinder_benchmark.evaluation import run_episode
 from .planner_agent import Agent, World
 
 
@@ -36,6 +37,13 @@ class ObstructionPlannerTests(unittest.TestCase):
         self.assertTrue(world.collision(np.array([.5, .15, -np.pi/2, .1])))
         self.assertTrue(world.collision(np.array([1.7, .8, -np.pi/2, .1])))
         self.assertFalse(world.collision(world.q))
+
+    def test_dense_table_and_wall_grasp(self):
+        env = kinder.make('kinder/Obstruction2D-o4-v0', max_episode_steps=200)
+        self.addCleanup(env.close)
+        for seed in (1, 2):
+            with self.subTest(seed=seed):
+                self.assertTrue(run_episode(env, Agent, seed, 200).terminated)
 
     def test_solves_scene_without_mutating_observations(self):
         observation, info = self.env.reset(seed=0)

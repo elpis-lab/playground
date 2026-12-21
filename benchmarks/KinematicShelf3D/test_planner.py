@@ -3,19 +3,21 @@
 import unittest
 
 import kinder
-import numpy as np
 
 from .planner_agent import Agent
 
 
 class ShelfTests(unittest.TestCase):
-    def test_three_distinct_supported_books(self):
+    def test_distinct_supported_books(self):
         kinder.register_all_environments()
-        env = kinder.make("kinder/KinematicShelf3D-o3-v0", max_episode_steps=100)
-        self.addCleanup(env.close)
-        # A typical scene, a tight withdrawal and two adjacent books.
-        for seed in (0, 49, 98):
-            with self.subTest(seed=seed):
+        # Include a tight withdrawal and two adjacent books in the three-book case.
+        for count, seed in ((1, 0), (2, 0), (3, 0), (3, 49), (3, 98), (5, 0), (10, 0)):
+            with self.subTest(count=count, seed=seed):
+                limit = max(100, count * 30)
+                env = kinder.make(
+                    f"kinder/KinematicShelf3D-o{count}-v0", max_episode_steps=limit
+                )
+                self.addCleanup(env.close)
                 obs, info = env.reset(seed=seed)
                 agent = Agent(
                     observation_space=env.observation_space,
@@ -23,7 +25,7 @@ class ShelfTests(unittest.TestCase):
                     seed=seed,
                 )
                 grasps = set()
-                for _ in range(100):
+                for _ in range(limit):
                     action = agent.act(obs, info)
                     self.assertTrue(env.action_space.contains(action))
                     obs, _, done, truncated, info = env.step(action)
@@ -33,7 +35,7 @@ class ShelfTests(unittest.TestCase):
                     if done or truncated:
                         break
                 self.assertTrue(done)
-                self.assertEqual(len(grasps), 3)
+                self.assertEqual(len(grasps), count)
                 shelf = state.get_object_from_name("shelf")
                 shelf_top = state.get(shelf, "pose_z") + 3 * (0.254 + 0.0127) + 0.0127 / 2
                 centers = []
@@ -46,5 +48,6 @@ class ShelfTests(unittest.TestCase):
                     bottom = state.get(cube, "pose_z") - state.get(cube, "half_extent_z")
                     self.assertGreater(bottom, shelf_top)
                     self.assertLess(bottom - shelf_top, 0.005)
-                    centers.append(x)
-                self.assertGreater(np.min(np.diff(sorted(centers))), 0.1)
+                    for u, v in centers:
+                        self.assertTrue(abs(x - u) > 0.1 or abs(y - v) > 0.05)
+                    centers.append((x, y))

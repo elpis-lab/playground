@@ -26,13 +26,7 @@ def planner_families():
 def _load_planner(family, variants):
     if not variants:
         raise ValueError("Unavailable in KinDER. Check backend dependencies.")
-    agent = load_agent("planner", family)
-    target = getattr(agent, "benchmark_env_id", None)
-    if target is None:
-        return agent, variants
-    if target not in variants:
-        raise ValueError(f"Unknown variant {target} for {family}")
-    return agent, [target]
+    return load_agent("planner", family), variants
 
 
 def describe(env):
@@ -195,22 +189,46 @@ def _completed(jobs, workers, max_steps, timeout=None):
                 yield future.result()
 
 
-def _report(benchmarks, seeds, max_steps, workers, progress, timeout=None):
+def _family_table(families, successes, seed_count):
+    """Count variants separately from scenes, including pending and failed runs."""
+    rows = [
+        "## Results by family", "",
+        "| Family | Registered variants | Solved on ≥1 seed | Solved on all seeds |",
+        "| --- | ---: | ---: | ---: |",
+    ]
+    total = any_seed = all_seeds = 0
+    for family, variants in families.items():
+        counts = [successes.get(env_id, 0) for env_id in variants]
+        some = sum(n > 0 for n in counts)
+        every = counts.count(seed_count)
+        rows.append(f"| {family} | {len(counts)} | {some} | {every} |")
+        total += len(counts)
+        any_seed += some
+        all_seeds += every
+    rows.append(f"| **Total** | **{total}** | **{any_seed}** | **{all_seeds}** |")
+    return rows
+
+
+def _report(benchmarks, seeds, max_steps, workers, progress, timeout=None, *, families):
     seed_list = ", ".join(map(str, seeds))
     if len(seeds) > 2 and seeds == list(range(seeds[0], seeds[0] + len(seeds))):
         seed_list = f"{seeds[0]}–{seeds[-1]}"
     runs = sum(len(b.results) for b in benchmarks)
-    successes = sum(r.terminated for b in benchmarks for r in b.results)
+    successes = {b.name: sum(r.terminated for r in b.results) for b in benchmarks}
+    errors = sum(len(b.errors) for b in benchmarks)
     limit = f" · Scene timeout {timeout:g} s" if timeout else ""
     column = "Scene timeouts | " if timeout else ""
     divider = "---: | " if timeout else ""
     lines = [
         "# KinDER planner benchmark", "",
-        f"**{successes} successes in {runs} completed runs** · {progress} benchmarks checked", "",
+        f"**{sum(successes.values())} successes in {runs} completed runs** · {errors} errors", "",
+        progress, "",
         f"KinDER {version('kindergarden')} · Seeds {seed_list} · "
         f"Step limit {max_steps} · Worker limit {workers}{limit}", "",
         "Success requires KinDER termination. Average steps include timeouts. "
         "Errors are excluded from the run count and averages.", "",
+        *_family_table(families, successes, len(seeds)), "",
+        "## Results by variant", "",
         f"| Benchmark | Runs | Successes | Success rate | Average steps | {column}Errors |",
         f"| --- | ---: | ---: | ---: | ---: | {divider}---: |",
         *(b.row(show_timeouts=timeout is not None) for b in benchmarks),
@@ -226,6 +244,7 @@ def run_suite(families, seeds, max_steps, workers, output, timeout=None):
     if not names:
         raise ValueError("No planner modules or packages found")
     output.parent.mkdir(parents=True, exist_ok=True)
+    planner_variants = {name: families.get(name, []) for name in names}
     benchmarks = {}
     agents = {}
     for family in names:
@@ -247,10 +266,16 @@ def run_suite(families, seeds, max_steps, workers, output, timeout=None):
 
     def checkpoint():
         active = [b for b in benchmarks.values() if b.results or b.errors]
-        progress = f"{checked}/{len(benchmarks)}"
-        output.write_text(_report(active, seeds, max_steps, workers, progress, timeout), encoding="utf-8")
+        progress = (
+            f"{len(names)} planner families · {len(agents)} scheduled variants · "
+            f"{total} scheduled runs · {checked}/{len(benchmarks)} rows finished"
+        )
+        report = _report(active, seeds, max_steps, workers, progress, timeout,
+                         families=planner_variants)
+        output.write_text(report, encoding="utf-8")
 
-    print(f"Scheduling {total} episodes with up to {workers} workers", flush=True)
+    print(f"Scheduling {total} episodes across {len(agents)} variants "
+          f"in {len(names)} planner families with up to {workers} workers", flush=True)
     last_update = monotonic()
     for index, episode in enumerate(_completed(jobs, min(workers, total), max_steps, timeout), 1):
         benchmark = benchmarks[episode.name]

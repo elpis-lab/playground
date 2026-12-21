@@ -1,6 +1,7 @@
 """Evaluate agents on seeded KinDER scenes, optionally with a live viewer."""
 
 import importlib
+import inspect
 import math
 import multiprocessing
 from contextlib import closing
@@ -79,10 +80,16 @@ def _print_progress(result, index, episodes):
 def run_episode(env, agent_class, seed, max_steps, viewer=None, *, on_step=None):
     """Run one seed with a fresh agent in an open KinDER environment."""
     observation, info = env.reset(seed=seed)
+    # Tasks with identical state layouts can have different goals. Only
+    # pass the public variant ID to agents that explicitly request it.
+    options = {}
+    if "env_id" in inspect.signature(agent_class).parameters:
+        options["env_id"] = env.spec.id
     agent = agent_class(
         observation_space=env.observation_space,
         action_space=env.action_space,
         seed=seed,
+        **options,
     )
     total_reward = 0.0
     if viewer is not None:

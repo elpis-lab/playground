@@ -30,7 +30,8 @@ def plan(state):
     table_top = tz + state.get_object_half_extents("table")[2]
     table_right = tx + state.get_object_half_extents("table")[0]
     bx, by, bz = state.get_object_pose("box0").position
-    cubes = [state.get_object_pose(f"cube{i}").position for i in range(2)]
+    cubes = [state.get_object_pose(obj.name).position for obj in sorted(state)
+             if obj.name.startswith("cube")]
 
     # For scenes on the far side, take the base around the table before
     # lowering the hand. Stay just inside the +/- pi wrap boundary.

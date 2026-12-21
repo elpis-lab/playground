@@ -45,6 +45,15 @@ class PlannerSuiteTests(unittest.TestCase):
         with patch("sys.argv", ["kinder-bench", "--all-planners", *args]):
             cli.main()
 
+    def test_list_counts_only_registered_planners(self):
+        self.families["RandomOnly"] = ["kinder/RandomOnly-v0"]
+        with patch("sys.argv", ["kinder-bench", "--list"]), patch.object(
+            cli, "planner_families", return_value=["Example", "Unavailable"]
+        ), patch.object(cli, "unavailable", return_value=[]), patch("builtins.print") as output:
+            cli.main()
+        output.assert_any_call("Planners found for 1/2 families covering 2/3 registered variants")
+        output.assert_any_call("RandomOnly (1 variant, no planner)", "kinder/RandomOnly-v0", sep="\n  ")
+
     def test_discovery_and_failures(self):
         for file in (
             "RandomOnly/random_agent.py", "Example/planner_agent.py",
@@ -67,10 +76,15 @@ class PlannerSuiteTests(unittest.TestCase):
             self.command("--episodes", "3", "--max-steps", "4", "--output", str(self.output))
         self.assertEqual(status.exception.code, 1)
         load.assert_called_once_with("planner", "Example")
-        make.assert_called_once_with(ExamplePlanner.benchmark_env_id, max_episode_steps=4)
-        self.assertEqual(env.seeds, [0, 1, 2])
+        self.assertEqual([c.args[0] for c in make.call_args_list], self.families["Example"])
+        self.assertEqual(env.seeds, [0, 1, 2] * 2)
         self.assertTrue(env.closed)
         report = self.output.read_text()
+        self.assertIn("2 scheduled variants · 6 scheduled runs", report)
+        self.assertIn("| Example | 2 | 2 | 0 |", report)
+        self.assertIn("| Missing | 0 | 0 | 0 |", report)
+        for variant in self.families["Example"]:
+            self.assertIn(f"### {variant.removeprefix('kinder/')}", report)
         self.assertIn("| 2 | 1 | 50.0% | 3.00 | 1 |", report)
         self.assertIn("**Unsolved seeds** 1", report)
         self.assertIn("Seed 2 — RuntimeError No route", report)
@@ -96,6 +110,26 @@ class PlannerSuiteTests(unittest.TestCase):
         self.assertEqual([c.args[0] for c in make.call_args_list], self.families["Example"])
         self.assertEqual([c.args[2] for c in run.call_args_list], [8, 12, 8, 12])
         self.assertTrue(all(c.args[0].closed for c in run.call_args_list))
+        self.assertIn("| Example | 2 | 2 | 2 |", self.output.read_text())
+
+    def test_agent_can_request_public_variant_id(self):
+        received = []
+
+        class GoalPlanner(ExamplePlanner):
+            def __init__(self, *, env_id, **kwargs):
+                received.append(env_id)
+                super().__init__(**kwargs)
+
+        def make(env_id, **kwargs):
+            env = SmallEnv()
+            env.spec = gym.envs.registration.EnvSpec(id=env_id)
+            return env
+
+        with patch.object(suite, "planner_families", return_value=["Example"]), patch.object(
+            suite, "load_agent", return_value=GoalPlanner
+        ), patch("kinder.make", side_effect=make):
+            self.command("--num-seeds", "1", "--output", str(self.output))
+        self.assertEqual(received, self.families["Example"])
 
     def test_slow_episode_does_not_block_later_benchmarks(self):
         # Hold the first seed until a different benchmark finishes. The queue

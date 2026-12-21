@@ -1,4 +1,4 @@
-"""Top-down pick and place for KinDER's three-book KinematicShelf3D task."""
+"""Top-down pick and place for KinDER's KinematicShelf3D task."""
 
 from collections import deque
 from dataclasses import dataclass
@@ -57,8 +57,6 @@ PLACE = Posture(0.39368310, -0.75, 0.56741989, 0.00134606)
 class Agent:
     """Servo to each pickup, shelf approach, release, and withdrawal in turn."""
 
-    benchmark_env_id = "kinder/KinematicShelf3D-o3-v0"
-
     def __init__(self, *, observation_space, action_space, seed):
         self.observation_space = observation_space
         self.action_space = action_space
@@ -70,17 +68,18 @@ class Agent:
 
         shelf_x, shelf_y = xy(state.get_object_from_name("shelf"))
         books = sorted(xy(obj) for obj in state if obj.name.startswith("cube"))
-        if len(books) > 3:
-            raise ValueError("This planner has top-shelf slots for at most three books")
-
-        # Match books left-to-right. The wrist clears the shelf before it
-        # turns back toward the next pickup. The final release ends the task.
+        # Fill the far row first so the arm can always withdraw toward the
+        # front of the shelf. The 10 x 5 cm books fit five across each row.
+        columns = min(len(books), 5)
+        pitch = min(0.18, 0.46 / max(1, columns - 1))
         for i, (x, y) in enumerate(books):
-            slot_x = shelf_x + (i - (len(books) - 1) / 2) * 0.18
+            row, column = divmod(i, columns)
+            slot_x = shelf_x + (column - (columns - 1) / 2) * pitch
+            slot_y = shelf_y + (0.075 if len(books) > 5 and row == 0 else -0.08)
             hover = HOVER.at(slot_x, shelf_y - 0.18)
             self.waypoints.append((PICK.at(x, y, pickup=True), -1))
             self.waypoints.append((hover, 0))
-            self.waypoints.append((PLACE.at(slot_x, shelf_y - 0.08), 1))
+            self.waypoints.append((PLACE.at(slot_x, slot_y), 1))
             if i + 1 < len(books):
                 self.waypoints.append((hover, 0))
 
