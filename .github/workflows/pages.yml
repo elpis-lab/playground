@@ -12,33 +12,58 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
+  pages: write
 
 concurrency:
   group: github-pages
   cancel-in-progress: false
 
 jobs:
-  build:
+  publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
       - name: Package the gallery and linked assets
         run: python3 tools/build_pages.py
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          path: build/pages
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Update the configured publishing branch
+        run: |
+          git fetch origin gh-pages
+          git worktree add --detach build/publish FETCH_HEAD
+          python3 - <<'PY'
+          from pathlib import Path
+          import shutil
+          destination = Path('build/publish')
+          for path in destination.iterdir():
+              if path.name == '.git':
+                  continue
+              if path.is_dir():
+                  shutil.rmtree(path)
+              else:
+                  path.unlink()
+          shutil.copytree('build/pages', destination, dirs_exist_ok=True)
+          PY
+          git -C build/publish add --all
+          if ! git -C build/publish diff --cached --quiet; then
+            git -C build/publish -c user.name='github-actions[bot]' -c user.email='github-actions[bot]@users.noreply.github.com' commit -m "Update gallery from ${GITHUB_SHA}"
+            git push origin "$(git -C build/publish rev-parse HEAD):refs/heads/gh-pages"
+          fi
+      # GITHUB_TOKEN pushes do not trigger Pages automatically. Explicitly
+      # request the native build, which deploys from the allowed gh-pages ref.
+      - name: Request GitHub Pages deployment
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          url = f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/pages/builds"
+          request = urllib.request.Request(url, data=b'{}', method='POST', headers={
+              'Authorization': f"Bearer {os.environ['GITHUB_TOKEN']}",
+              'Accept': 'application/vnd.github+json',
+              'Content-Type': 'application/json',
+              'X-GitHub-Api-Version': '2026-03-10',
+          })
+          with urllib.request.urlopen(request, timeout=60) as response:
+              result = json.load(response)
+          print(f"Pages deployment requested: {result['status']}")
+          PY

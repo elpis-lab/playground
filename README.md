@@ -5,10 +5,12 @@ The [outcome video gallery](https://elpis-lab.github.io/playground/) presents al
 The original [gallery URL](https://elpis-lab.github.io/playground/vidoes/outcomes.html)
 and benchmark anchors also work on GitHub Pages.
 
-The [Pages workflow](.github/workflows/pages.yml) publishes gallery, report, and
-benchmark updates from `main`. It packages the existing HTML and its linked
-assets without running benchmarks or generating videos. To build the same site
-locally, run `python3 tools/build_pages.py`; the output is `build/pages/`.
+The [Pages workflow](https://github.com/elpis-lab/playground/blob/main/.github/workflows/pages.yml)
+packages gallery, report, and benchmark updates from `main`, updates the
+`gh-pages` publishing branch, and requests GitHub's Pages deployment. It copies
+the existing HTML and its linked assets without running benchmarks or generating
+videos. To build the same site locally, run `python3 tools/build_pages.py`; the
+output is `build/pages/`.
 
 Each [benchmark folder](benchmarks/) owns its agents and results. KinDER 0.2.5
 provides 33 families with 125 variants, including the optional Vega environments.
