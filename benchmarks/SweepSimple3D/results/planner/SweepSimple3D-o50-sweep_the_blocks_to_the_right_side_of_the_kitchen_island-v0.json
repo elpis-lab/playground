@@ -1,0 +1,43 @@
+{
+  "environment": "kinder/SweepSimple3D-o50-sweep_the_blocks_to_the_right_side_of_the_kitchen_island-v0",
+  "kindergarden": "0.2.5",
+  "agent": "planner",
+  "first_seed": 0,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "max_steps": 7000,
+  "workers": 3,
+  "summary": {
+    "episodes": 3,
+    "average_reward": -4876.333333333333,
+    "reward_std": 137.5168676522589,
+    "success_rate": 1.0,
+    "average_steps": 4876.333333333333
+  },
+  "episodes": [
+    {
+      "seed": 0,
+      "reward": -4980.0,
+      "steps": 4980,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 1,
+      "reward": -4967.0,
+      "steps": 4967,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 2,
+      "reward": -4682.0,
+      "steps": 4682,
+      "terminated": true,
+      "truncated": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "environment": "kinder/ConstrainedCupboard3D-o1-v0",
+  "kindergarden": "0.2.5",
+  "agent": "planner",
+  "first_seed": 0,
+  "seeds": [
+    0
+  ],
+  "max_steps": 1000,
+  "workers": 1,
+  "summary": {
+    "episodes": 1,
+    "average_reward": -332.0,
+    "reward_std": 0.0,
+    "success_rate": 1.0,
+    "average_steps": 332.0
+  },
+  "episodes": [
+    {
+      "seed": 0,
+      "reward": -332.0,
+      "steps": 332,
+      "terminated": true,
+      "truncated": false
+    }
+  ]
+}

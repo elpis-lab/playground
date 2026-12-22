@@ -1,0 +1,99 @@
+{
+  "environment": "kinder/KinematicShelf3D-o3-v0",
+  "kindergarden": "0.2.5",
+  "agent": "planner",
+  "first_seed": 0,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "max_steps": 100,
+  "workers": 1,
+  "summary": {
+    "episodes": 10,
+    "average_reward": -70.7,
+    "reward_std": 0.9,
+    "success_rate": 1.0,
+    "average_steps": 70.7
+  },
+  "episodes": [
+    {
+      "seed": 0,
+      "reward": -71.0,
+      "steps": 71,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 1,
+      "reward": -70.0,
+      "steps": 70,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 2,
+      "reward": -73.0,
+      "steps": 73,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 3,
+      "reward": -71.0,
+      "steps": 71,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 4,
+      "reward": -71.0,
+      "steps": 71,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 5,
+      "reward": -70.0,
+      "steps": 70,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 6,
+      "reward": -70.0,
+      "steps": 70,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 7,
+      "reward": -71.0,
+      "steps": 71,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 8,
+      "reward": -70.0,
+      "steps": 70,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 9,
+      "reward": -70.0,
+      "steps": 70,
+      "terminated": true,
+      "truncated": false
+    }
+  ]
+}

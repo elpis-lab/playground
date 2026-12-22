@@ -1,0 +1,67 @@
+{
+  "scope": "Final bounded Scoop-only search: variants o50 and o100, seeds 6-7 only; excludes original and other extended searches",
+  "settings": {
+    "seeds": [
+      6,
+      7
+    ],
+    "max_steps": 7000,
+    "timeout_seconds": 420,
+    "workers": 2,
+    "stop_variant_on_success": true
+  },
+  "records": [
+    {
+      "environment": "kinder/ScoopPour3D-o50-v0",
+      "seed": 6,
+      "terminated": false,
+      "steps": 3463,
+      "timed_out": true,
+      "truncated": true,
+      "return_code": 0,
+      "wall_seconds": 423.819,
+      "report": "reports/video_seed_search/ScoopPour3D-o50-v0_planner_seed-6.json",
+      "log": "reports/video_seed_search/ScoopPour3D-o50-v0_planner_seed-6.log"
+    },
+    {
+      "environment": "kinder/ScoopPour3D-o100-v0",
+      "seed": 6,
+      "terminated": false,
+      "steps": 2180,
+      "timed_out": true,
+      "truncated": true,
+      "return_code": 0,
+      "wall_seconds": 428.126,
+      "report": "reports/video_seed_search/ScoopPour3D-o100-v0_planner_seed-6.json",
+      "log": "reports/video_seed_search/ScoopPour3D-o100-v0_planner_seed-6.log"
+    },
+    {
+      "environment": "kinder/ScoopPour3D-o50-v0",
+      "seed": 7,
+      "terminated": false,
+      "steps": 3441,
+      "timed_out": true,
+      "truncated": true,
+      "return_code": 0,
+      "wall_seconds": 423.612,
+      "report": "reports/video_seed_search/ScoopPour3D-o50-v0_planner_seed-7.json",
+      "log": "reports/video_seed_search/ScoopPour3D-o50-v0_planner_seed-7.log"
+    },
+    {
+      "environment": "kinder/ScoopPour3D-o100-v0",
+      "seed": 7,
+      "terminated": false,
+      "steps": 2104,
+      "timed_out": true,
+      "truncated": true,
+      "return_code": 0,
+      "wall_seconds": 427.272,
+      "report": "reports/video_seed_search/ScoopPour3D-o100-v0_planner_seed-7.json",
+      "log": "reports/video_seed_search/ScoopPour3D-o100-v0_planner_seed-7.log"
+    }
+  ],
+  "finished_variants": [
+    "ScoopPour3D-o50-v0",
+    "ScoopPour3D-o100-v0"
+  ]
+}

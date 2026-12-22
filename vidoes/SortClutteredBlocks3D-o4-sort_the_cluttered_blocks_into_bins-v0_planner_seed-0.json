@@ -1,0 +1,27 @@
+{
+  "environment": "kinder/SortClutteredBlocks3D-o4-sort_the_cluttered_blocks_into_bins-v0",
+  "kindergarden": "0.2.5",
+  "agent": "planner",
+  "first_seed": 0,
+  "seeds": [
+    0
+  ],
+  "max_steps": 1000,
+  "workers": 1,
+  "summary": {
+    "episodes": 1,
+    "average_reward": -426.0,
+    "reward_std": 0.0,
+    "success_rate": 1.0,
+    "average_steps": 426.0
+  },
+  "episodes": [
+    {
+      "seed": 0,
+      "reward": -426.0,
+      "steps": 426,
+      "terminated": true,
+      "truncated": false
+    }
+  ]
+}

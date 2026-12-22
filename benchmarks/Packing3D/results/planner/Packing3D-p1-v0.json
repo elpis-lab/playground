@@ -1,0 +1,43 @@
+{
+  "environment": "kinder/Packing3D-p1-v0",
+  "kindergarden": "0.2.5",
+  "agent": "planner",
+  "first_seed": 0,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "max_steps": 1000,
+  "workers": 3,
+  "summary": {
+    "episodes": 3,
+    "average_reward": -11.0,
+    "reward_std": 0.0,
+    "success_rate": 1.0,
+    "average_steps": 11.0
+  },
+  "episodes": [
+    {
+      "seed": 0,
+      "reward": -11.0,
+      "steps": 11,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 1,
+      "reward": -11.0,
+      "steps": 11,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 2,
+      "reward": -11.0,
+      "steps": 11,
+      "terminated": true,
+      "truncated": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "environment": "kinder/DynPushT2D-t1-v0",
+  "kindergarden": "0.2.5",
+  "agent": "planner",
+  "first_seed": 0,
+  "seeds": [
+    0
+  ],
+  "max_steps": 2000,
+  "workers": 1,
+  "summary": {
+    "episodes": 1,
+    "average_reward": -260.0,
+    "reward_std": 0.0,
+    "success_rate": 1.0,
+    "average_steps": 260.0
+  },
+  "episodes": [
+    {
+      "seed": 0,
+      "reward": -260.0,
+      "steps": 260,
+      "terminated": true,
+      "truncated": false
+    }
+  ]
+}

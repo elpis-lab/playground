@@ -1,0 +1,46 @@
+{
+  "environment": "kinder/SweepSimple3D-o1-sweep_the_blocks_to_the_left_side_of_the_kitchen_island-v0",
+  "kindergarden": "0.2.5",
+  "agent": "planner",
+  "first_seed": 0,
+  "seeds": [
+    0
+  ],
+  "max_steps": 7000,
+  "workers": 1,
+  "summary": {
+    "episodes": 1,
+    "average_reward": -153.0,
+    "reward_std": 0.0,
+    "success_rate": 1.0,
+    "average_steps": 153.0
+  },
+  "episodes": [
+    {
+      "seed": 0,
+      "reward": -153.0,
+      "steps": 153,
+      "terminated": true,
+      "truncated": false,
+      "timed_out": false
+    }
+  ],
+  "expected_outcome": "success",
+  "actual_outcome": "success",
+  "recording": {
+    "video": "SweepSimple3D-o1-sweep_the_blocks_to_the_left_side_of_the_kitchen_island-v0_planner_seed-0.mp4",
+    "fps": 60,
+    "stop_after_steps": null,
+    "outcome_matches_expected": true,
+    "computation_seconds": 3.3111965352436528,
+    "elapsed_seconds": 10.533433175995015,
+    "timeout_seconds": 420.0,
+    "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+    "source": {
+      "report": "reports/planner_results_all_variants.md",
+      "outcome": "success",
+      "timeout_seconds": 420.0
+    }
+  },
+  "timeout_seconds": 420.0
+}

@@ -1,0 +1,46 @@
+{
+  "environment": "kinder/ScoopPour3D-o20-v0",
+  "kindergarden": "0.2.5",
+  "agent": "planner",
+  "first_seed": 2,
+  "seeds": [
+    2
+  ],
+  "max_steps": 7000,
+  "workers": 1,
+  "summary": {
+    "episodes": 1,
+    "average_reward": -7000.0,
+    "reward_std": 0.0,
+    "success_rate": 0.0,
+    "average_steps": 7000.0
+  },
+  "episodes": [
+    {
+      "seed": 2,
+      "reward": -7000.0,
+      "steps": 7000,
+      "terminated": false,
+      "truncated": true,
+      "timed_out": false
+    }
+  ],
+  "expected_outcome": "failure",
+  "actual_outcome": "step_limit",
+  "recording": {
+    "video": "ScoopPour3D-o20-v0_planner_seed-2.mp4",
+    "fps": 60,
+    "stop_after_steps": null,
+    "outcome_matches_expected": true,
+    "computation_seconds": 313.89556349179475,
+    "elapsed_seconds": 595.4784192969673,
+    "timeout_seconds": 420.0,
+    "timeout_accounting": "Reset, agent construction, planning, validation and simulation; excludes rendering and encoding.",
+    "source": {
+      "report": "reports/planner_results_all_variants.md",
+      "outcome": "scene_timeout",
+      "timeout_seconds": 420.0
+    }
+  },
+  "timeout_seconds": 420.0
+}

@@ -1,0 +1,27 @@
+{
+  "environment": "kinder/PushPullHook2D-v0",
+  "kindergarden": "0.2.5",
+  "agent": "planner",
+  "first_seed": 0,
+  "seeds": [
+    0
+  ],
+  "max_steps": 1000,
+  "workers": 1,
+  "summary": {
+    "episodes": 1,
+    "average_reward": -38.0,
+    "reward_std": 0.0,
+    "success_rate": 1.0,
+    "average_steps": 39.0
+  },
+  "episodes": [
+    {
+      "seed": 0,
+      "reward": -38.0,
+      "steps": 39,
+      "terminated": true,
+      "truncated": false
+    }
+  ]
+}

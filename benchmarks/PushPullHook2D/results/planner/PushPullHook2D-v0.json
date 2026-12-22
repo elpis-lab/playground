@@ -1,0 +1,99 @@
+{
+  "environment": "kinder/PushPullHook2D-v0",
+  "kindergarden": "0.2.5",
+  "agent": "planner",
+  "first_seed": 0,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "max_steps": 100,
+  "workers": 1,
+  "summary": {
+    "episodes": 10,
+    "average_reward": -34.6,
+    "reward_std": 19.09031167896428,
+    "success_rate": 1.0,
+    "average_steps": 35.6
+  },
+  "episodes": [
+    {
+      "seed": 0,
+      "reward": -38.0,
+      "steps": 39,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 1,
+      "reward": -41.0,
+      "steps": 42,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 2,
+      "reward": -18.0,
+      "steps": 19,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 3,
+      "reward": -22.0,
+      "steps": 23,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 4,
+      "reward": -76.0,
+      "steps": 77,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 5,
+      "reward": -45.0,
+      "steps": 46,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 6,
+      "reward": -27.0,
+      "steps": 28,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 7,
+      "reward": -20.0,
+      "steps": 21,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 8,
+      "reward": -7.0,
+      "steps": 8,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 9,
+      "reward": -52.0,
+      "steps": 53,
+      "terminated": true,
+      "truncated": false
+    }
+  ]
+}
